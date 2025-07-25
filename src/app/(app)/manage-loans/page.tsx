@@ -28,7 +28,8 @@ export default function ManageLoansPage() {
       totalLoanValue: '',
       monthlyEmi: '',
       remainingPrincipal: '',
-      totalInterest: ''
+      totalInterest: '',
+      totalInterestRemaining: ''
   });
 
 
@@ -37,7 +38,7 @@ export default function ManageLoansPage() {
     const r = parseFloat(interestRate) / 100 / 12;
     const n = parseFloat(tenure);
 
-    if (isNaN(p) || isNaN(r) || isNaN(n) || p <= 0 || r <= 0 || n <= 0) {
+    if (isNaN(p) || isNaN(r) || isNaN(n) || p <= 0 || r < 0 || n <= 0) {
       setCalculatedEmi('Invalid input');
       setRepaymentSchedule([]);
       return;
@@ -49,29 +50,45 @@ export default function ManageLoansPage() {
     let balance = parseFloat(outstandingBalance) || p;
     const schedule: RepaymentScheduleItem[] = [];
     let totalInterestPaid = 0;
+    
+    // Create a temporary balance to calculate total interest without affecting the main balance
+    let tempBalance = p;
+    let totalInterestCalculated = 0;
+    for (let i = 0; i < n; i++) {
+        const interest = tempBalance * r;
+        const principalPayment = emi - interest;
+        totalInterestCalculated += interest;
+        tempBalance -= principalPayment;
+    }
+
 
     for (let i = 1; i <= n; i++) {
       const interestPaid = balance * r;
       const principalPaid = emi - interestPaid;
-      balance -= principalPaid;
       totalInterestPaid += interestPaid;
-
-      if (i <= 5 || i > n - 5 ) { // To avoid generating a huge table, show first and last 5
-        schedule.push({
+      balance -= principalPaid;
+      
+      schedule.push({
           month: i,
           principalPaid: principalPaid.toFixed(2),
           interestPaid: interestPaid.toFixed(2),
           outstandingBalance: balance > 0 ? balance.toFixed(2) : '0.00',
-        });
-      }
+      });
     }
      setRepaymentSchedule(schedule);
+
+     const remainingPrincipal = balance > 0 ? balance.toFixed(2) : '0.00';
+     const totalInterestPaidSoFar = (p - (parseFloat(outstandingBalance) || p));
+     
+     // This is a simplified calculation for remaining interest
+     const remainingInterest = totalInterestCalculated - totalInterestPaidSoFar;
 
      setLoanSummary({
         totalLoanValue: p.toFixed(2),
         monthlyEmi: emi.toFixed(2),
-        remainingPrincipal: balance > 0 ? balance.toFixed(2) : '0.00',
-        totalInterest: totalInterestPaid.toFixed(2)
+        remainingPrincipal: remainingPrincipal,
+        totalInterest: totalInterestPaid.toFixed(2),
+        totalInterestRemaining: remainingInterest > 0 ? remainingInterest.toFixed(2) : '0.00'
      });
   };
 
@@ -115,38 +132,42 @@ export default function ManageLoansPage() {
           </CardContent>
         </Card>
 
-        <Card>
-            <CardHeader>
-                <CardTitle>EMI Details</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <div className="grid gap-2">
-                    <Label htmlFor="calculated-emi">Calculated EMI (₹)</Label>
-                    <Input id="calculated-emi" value={calculatedEmi} readOnly className="font-bold text-lg" />
-                </div>
-            </CardContent>
-            <CardHeader>
-                <CardTitle>Loan Summary</CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-4">
-                 <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <p className="text-sm text-muted-foreground">Total Loan Value</p>
-                    <p className="text-xl font-bold">₹{loanSummary.totalLoanValue || '0.00'}</p>
-                </div>
-                 <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <p className="text-sm text-muted-foreground">Monthly EMI</p>
-                    <p className="text-xl font-bold">₹{loanSummary.monthlyEmi || '0.00'}</p>
-                </div>
-                 <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <p className="text-sm text-muted-foreground">Remaining Principal</p>
-                    <p className="text-xl font-bold">₹{loanSummary.remainingPrincipal || '0.00'}</p>
-                </div>
-                 <div className="flex flex-col gap-1 rounded-lg border p-4">
-                    <p className="text-sm text-muted-foreground">Total Interest</p>
-                    <p className="text-xl font-bold">₹{loanSummary.totalInterest || '0.00'}</p>
-                </div>
-            </CardContent>
-        </Card>
+        <div className='space-y-6'>
+            <Card>
+                <CardHeader>
+                    <CardTitle>EMI Details</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="calculated-emi">Calculated EMI (₹)</Label>
+                        <Input id="calculated-emi" value={calculatedEmi ? `₹${calculatedEmi}` : ''} readOnly className="font-bold text-lg" />
+                    </div>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Loan Summary</CardTitle>
+                </CardHeader>
+                <CardContent className="grid grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1 rounded-lg border p-4">
+                        <p className="text-sm text-muted-foreground">Total Loan Value</p>
+                        <p className="text-xl font-bold">₹{loanSummary.totalLoanValue || '0.00'}</p>
+                    </div>
+                    <div className="flex flex-col gap-1 rounded-lg border p-4">
+                        <p className="text-sm text-muted-foreground">Monthly EMI</p>
+                        <p className="text-xl font-bold">₹{loanSummary.monthlyEmi || '0.00'}</p>
+                    </div>
+                    <div className="flex flex-col gap-1 rounded-lg border p-4">
+                        <p className="text-sm text-muted-foreground">Remaining Principal</p>
+                        <p className="text-xl font-bold">₹{loanSummary.remainingPrincipal || '0.00'}</p>
+                    </div>
+                    <div className="flex flex-col gap-1 rounded-lg border p-4">
+                        <p className="text-sm text-muted-foreground">Total Interest Paid / Remaining</p>
+                        <p className="text-xl font-bold">₹{loanSummary.totalInterest || '0.00'} / ₹{loanSummary.totalInterestRemaining || '0.00'}</p>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
       </div>
 
         <Card>
@@ -166,12 +187,12 @@ export default function ManageLoansPage() {
                     </TableHeader>
                     <TableBody>
                         {repaymentSchedule.length > 0 ? (
-                            repaymentSchedule.map((item) => (
+                            repaymentSchedule.slice(0, 5).map((item) => (
                                 <TableRow key={item.month}>
                                     <TableCell>{item.month}</TableCell>
-                                    <TableCell>{item.principalPaid}</TableCell>
-                                    <TableCell>{item.interestPaid}</TableCell>
-                                    <TableCell>{item.outstandingBalance}</TableCell>
+                                    <TableCell>₹{item.principalPaid}</TableCell>
+                                    <TableCell>₹{item.interestPaid}</TableCell>
+                                    <TableCell>₹{item.outstandingBalance}</TableCell>
                                 </TableRow>
                             ))
                         ) : (
@@ -181,7 +202,7 @@ export default function ManageLoansPage() {
                                 </TableCell>
                             </TableRow>
                         )}
-                         {repaymentSchedule.length > 10 && (
+                         {repaymentSchedule.length > 5 && (
                             <TableRow>
                                 <TableCell colSpan={4} className="text-center font-bold">... and so on ...</TableCell>
                             </TableRow>
@@ -190,7 +211,6 @@ export default function ManageLoansPage() {
                 </Table>
             </CardContent>
         </Card>
-
     </div>
   );
 }
