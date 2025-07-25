@@ -38,7 +38,15 @@ const bankLogos: { [key: string]: string } = {
     provider_canara: 'https://upload.wikimedia.org/wikipedia/en/3/31/Canara_Bank_logo.svg',
     provider_kotak: 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Kotak_Mahindra_Bank_logo.svg',
     provider_bandhan: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Bandhan_Bank_logo.svg',
-    provider_bajaj: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Bajaj_Finserv_Logo.svg'
+    provider_bajaj: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Bajaj_Finserv_Logo.svg',
+    provider_indusind: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/IndusInd_Bank_logo.svg',
+    provider_yes: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Yes_Bank_logo.svg',
+    provider_union: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Union_Bank_of_India_logo.svg',
+    provider_boi: 'https://upload.wikimedia.org/wikipedia/commons/8/80/Bank_of_India_logo.svg',
+    provider_cbi: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Central_Bank_of_India_logo.svg',
+    provider_iob: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Indian_Overseas_Bank_logo.svg',
+    provider_uco: 'https://upload.wikimedia.org/wikipedia/commons/8/84/UCO_Bank_logo.svg',
+    provider_bom: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Bank_of_Maharashtra_logo.svg'
 };
 
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
