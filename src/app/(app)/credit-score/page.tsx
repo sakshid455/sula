@@ -1,12 +1,14 @@
 
 'use client';
 
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { CreditScoreForm } from '@/components/credit-score-form';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { getCreditScoreAction } from '@/lib/actions';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const scoreHistoryData = [
   { month: 'Jan', score: 680 },
@@ -23,9 +25,33 @@ const scoreHistoryData = [
   { month: 'Dec', score: 760 },
 ];
 
+interface CreditScoreData {
+  score: number;
+  provider: string;
+  lastUpdated: string;
+}
+
 export default function CreditScorePage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
+  const [creditScoreData, setCreditScoreData] = useState<CreditScoreData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchCreditScore() {
+      setIsLoading(true);
+      setError(null);
+      const result = await getCreditScoreAction({ userId: 'user-123' }); // Using a mock user ID
+      if (result.success && result.data) {
+        setCreditScoreData(result.data);
+      } else {
+        setError(result.error || 'Failed to fetch credit score.');
+      }
+      setIsLoading(false);
+    }
+    fetchCreditScore();
+  }, []);
 
   return (
     <div className="flex flex-col gap-6">
@@ -41,9 +67,21 @@ export default function CreditScorePage() {
               <CardTitle>{t.creditScore_yourScore}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center justify-center text-center p-6">
-               <div className="text-7xl font-bold text-primary">760</div>
-               <p className="font-semibold text-green-600">{t.creditScore_excellent}</p>
-               <p className="text-xs text-muted-foreground">{t.creditScore_updatedOn}</p>
+              {isLoading ? (
+                <div className="space-y-2 flex flex-col items-center">
+                  <Skeleton className="h-20 w-32 rounded-md" />
+                  <Skeleton className="h-6 w-24 rounded-md" />
+                  <Skeleton className="h-4 w-40 rounded-md" />
+                </div>
+              ) : error ? (
+                 <div className="text-destructive">{error}</div>
+              ) : creditScoreData ? (
+                <>
+                  <div className="text-7xl font-bold text-primary">{creditScoreData.score}</div>
+                  <p className="font-semibold text-green-600">{t.creditScore_excellent}</p>
+                  <p className="text-xs text-muted-foreground">{`${t.creditScore_updatedOn.replace('1st December, 2024', creditScoreData.lastUpdated)} via ${creditScoreData.provider}`}</p>
+                </>
+              ) : null}
             </CardContent>
           </Card>
 
