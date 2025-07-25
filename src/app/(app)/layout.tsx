@@ -10,7 +10,8 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { User } from 'lucide-react';
+import { User, Search } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
@@ -25,7 +26,16 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                         <SidebarTrigger />
                     </div>
                     <div className="w-full flex-1">
-                        {/* Can be used for a global search bar in the future */}
+                       <form>
+                          <div className="relative">
+                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input
+                              type="search"
+                              placeholder={t.search + '...'}
+                              className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
+                            />
+                          </div>
+                        </form>
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
