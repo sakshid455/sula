@@ -173,8 +173,8 @@ export default function SchemesPage() {
         {isLoading ? (
             Array.from({ length: 3 }).map((_, index) => (
                 <Card key={index} className="flex flex-col md:flex-row items-stretch">
-                    <div className="p-6 flex items-center justify-center">
-                        <Skeleton className="size-8 rounded-md" />
+                    <div className="md:w-1/3 p-6 pr-0">
+                         <Skeleton className="w-full h-full object-cover rounded-md min-h-[200px]" />
                     </div>
                     <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
                         <div>
@@ -203,11 +203,11 @@ export default function SchemesPage() {
                 </CardContent>
             </Card>
         ) : filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
-          <Card key={index} className="flex flex-col md:flex-row items-stretch">
-            <div className="p-6 flex items-center justify-center">
-                <SchemeIcon categoryKey={scheme.categoryKey} className="size-8 text-primary" />
-            </div>
-            <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
+          <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
+             <div className="md:w-1/3 relative min-h-[200px]">
+                <Image src={scheme.image} alt={scheme.title} layout="fill" objectFit="cover" data-ai-hint={scheme.hint} />
+             </div>
+             <div className="p-6 flex-grow flex flex-col justify-between gap-4">
                 <div>
                     <CardTitle className="text-lg">{scheme.title}</CardTitle>
                     <div className="flex gap-2 pt-2 flex-wrap">
@@ -236,7 +236,7 @@ export default function SchemesPage() {
                         <a href={scheme.applicationUrl} target="_blank" rel="noopener noreferrer">{t.schemes_viewDetails}</a>
                     </Button>
                 </CardFooter>
-            </CardContent>
+            </div>
           </Card>
         )) : (
             <Card>
@@ -249,5 +249,3 @@ export default function SchemesPage() {
     </div>
   );
 }
-
-    
