@@ -1,129 +1,127 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { User, Bell, Text, Eye, Moon, HelpCircle, Headset } from "lucide-react"
+import Link from "next/link"
 
 export default function SettingsPage() {
+  const settingsItems = [
+    {
+      title: "Personal Details",
+      description: "Update your personal details",
+      icon: <User className="size-6" />,
+      href: "/settings/profile"
+    },
+    {
+      title: "Notification Settings",
+      description: "Manage your notification preferences",
+      icon: <Bell className="size-6" />,
+      href: "/settings/notifications"
+    }
+  ]
+
+  const appSettingsItems = [
+     {
+      title: "Font Size",
+      description: "Adjust font size for better readability",
+      icon: <Text className="size-6" />,
+    },
+    {
+      title: "Accessibility",
+      description: "Enable high contrast mode for improved visibility",
+      icon: <Eye className="size-6" />,
+    },
+  ]
+
+  const helpAndSupportItems = [
+    {
+      title: "Help Center",
+      description: "Get assistance with the app",
+      icon: <HelpCircle className="size-6" />,
+    },
+    {
+      title: "Contact Support",
+      description: "Contact our support team",
+      icon: <Headset className="size-6" />,
+    },
+  ]
+
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl font-bold font-headline">Settings</h1>
 
-      <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="preferences">Preferences</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
-        </TabsList>
-        <TabsContent value="profile">
-          <Card>
-            <CardHeader>
-              <CardTitle>Personal Information</CardTitle>
-              <CardDescription>Update your personal details here.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input id="name" defaultValue="Arjun Sharma" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue="arjun.sharma@example.com" disabled />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="profession">Profession</Label>
-                  <Input id="profession" defaultValue="Software Engineer" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="income">Annual Income (₹)</Label>
-                  <Input id="income" type="number" defaultValue="1500000" />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                 <div className="space-y-2">
-                  <Label htmlFor="age">Age</Label>
-                  <Input id="age" type="number" defaultValue="32" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="location">Location</Label>
-                  <Input id="location" defaultValue="Mumbai, India" />
-                </div>
-              </div>
-              <Button>Save Changes</Button>
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="preferences">
-          <Card>
-            <CardHeader>
-              <CardTitle>Preferences</CardTitle>
-              <CardDescription>Customize your app experience.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center justify-between rounded-lg border p-4">
-                  <div>
-                    <Label htmlFor="language">Language</Label>
-                    <p className="text-sm text-muted-foreground">Choose your preferred language.</p>
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Personal Information</CardTitle>
+          </CardHeader>
+          <CardContent className="divide-y divide-border">
+            {settingsItems.map(item => (
+              <Link href={item.href} key={item.title}>
+                <div className="flex items-center gap-4 py-4 hover:bg-muted/50 -mx-6 px-6 cursor-pointer">
+                  <div className="flex items-center justify-center rounded-lg bg-muted shrink-0 size-12 text-muted-foreground">
+                    {item.icon}
                   </div>
-                  <Select defaultValue="en">
-                    <SelectTrigger className="w-[180px]">
-                      <SelectValue placeholder="Select language" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="en">English</SelectItem>
-                      <SelectItem value="hi">हिन्दी (Hindi)</SelectItem>
-                      <SelectItem value="mr">मराठी (Marathi)</SelectItem>
-                    </SelectContent>
-                  </Select>
-              </div>
-               <div className="flex items-center justify-between rounded-lg border p-4">
-                  <div>
-                    <Label>Appearance</Label>
-                    <p className="text-sm text-muted-foreground">Toggle between light and dark mode.</p>
+                  <div className="flex flex-col justify-center">
+                    <p className="text-base font-medium leading-normal line-clamp-1">{item.title}</p>
+                    <p className="text-sm text-muted-foreground leading-normal line-clamp-2">{item.description}</p>
                   </div>
-                  <ThemeToggle />
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="notifications">
-          <Card>
-            <CardHeader>
-              <CardTitle>Notifications</CardTitle>
-              <CardDescription>Manage your notification preferences.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center justify-between rounded-lg border p-4">
-                <div>
-                  <Label>EMI Reminders</Label>
-                  <p className="text-sm text-muted-foreground">Get notified 3 days before your EMI is due.</p>
                 </div>
-                <Switch defaultChecked />
-              </div>
-              <div className="flex items-center justify-between rounded-lg border p-4">
-                <div>
-                  <Label>New Scheme Alerts</Label>
-                  <p className="text-sm text-muted-foreground">Receive updates on new government schemes.</p>
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader>
+            <CardTitle>App Settings</CardTitle>
+          </CardHeader>
+          <CardContent className="divide-y divide-border">
+            {appSettingsItems.map(item => (
+                <div className="flex items-center gap-4 py-4" key={item.title}>
+                  <div className="flex items-center justify-center rounded-lg bg-muted shrink-0 size-12 text-muted-foreground">
+                    {item.icon}
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <p className="text-base font-medium leading-normal line-clamp-1">{item.title}</p>
+                    <p className="text-sm text-muted-foreground leading-normal line-clamp-2">{item.description}</p>
+                  </div>
                 </div>
-                <Switch defaultChecked />
-              </div>
-               <div className="flex items-center justify-between rounded-lg border p-4">
-                <div>
-                  <Label>Promotional Offers</Label>
-                  <p className="text-sm text-muted-foreground">Get special loan offers from our partners.</p>
+            ))}
+             <div className="flex items-center gap-4 py-4 justify-between">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center justify-center rounded-lg bg-muted shrink-0 size-12 text-muted-foreground">
+                  <Moon className="size-6" />
                 </div>
-                <Switch />
+                <div className="flex flex-col justify-center">
+                  <p className="text-base font-medium leading-normal line-clamp-1">Dark Mode</p>
+                  <p className="text-sm text-muted-foreground leading-normal line-clamp-2">Switch between light and dark themes</p>
+                </div>
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+              <Switch />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Help & Support</CardTitle>
+          </CardHeader>
+          <CardContent className="divide-y divide-border">
+            {helpAndSupportItems.map(item => (
+                <div className="flex items-center gap-4 py-4" key={item.title}>
+                  <div className="flex items-center justify-center rounded-lg bg-muted shrink-0 size-12 text-muted-foreground">
+                    {item.icon}
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <p className="text-base font-medium leading-normal line-clamp-1">{item.title}</p>
+                    <p className="text-sm text-muted-foreground leading-normal line-clamp-2">{item.description}</p>
+                  </div>
+                </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }

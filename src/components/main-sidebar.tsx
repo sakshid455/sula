@@ -11,13 +11,12 @@ import {
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import {
-  Landmark,
-  LayoutDashboard,
-  Wallet,
-  Building2,
-  LineChart,
-  BookOpen,
+  Home,
+  HandCoins,
+  PresentationChart,
+  GraduationCap,
   Settings,
+  LineChart,
 } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
@@ -27,11 +26,11 @@ export function MainSidebar() {
   const pathname = usePathname();
   
   const menuItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/loans', label: 'Loan Aggregation', icon: Wallet },
-    { href: '/schemes', label: 'Government Schemes', icon: Building2 },
+    { href: '/dashboard', label: 'Dashboard', icon: Home },
+    { href: '/loans', label: 'Loan Aggregation', icon: HandCoins },
+    { href: '/schemes', label: 'Government Schemes', icon: PresentationChart },
     { href: '/credit-score', label: 'Credit Score', icon: LineChart },
-    { href: '/learn', label: 'Learn', icon: BookOpen },
+    { href: '/learn', label: 'Learn', icon: GraduationCap },
   ];
 
   return (
