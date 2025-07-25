@@ -2,6 +2,8 @@
 
 import { getCreditScoreImprovementTips, type CreditScoreImprovementTipsInput, type CreditScoreImprovementTipsOutput } from '@/ai/flows/credit-score-improvement-tips';
 import { getAssistantResponse, type AssistantInput, type AssistantOutput } from '@/ai/flows/assistant-flow';
+import { textToSpeech, type TextToSpeechInput, type TextToSpeechOutput } from '@/ai/flows/text-to-speech-flow';
+
 
 export async function getCreditScoreImprovementTipsAction(
   input: CreditScoreImprovementTipsInput
@@ -30,5 +32,20 @@ export async function getAssistantResponseAction(
   } catch (e: any) {
     console.error(e);
     return { success: false, error: e.message || 'Failed to get response from AI model.' };
+  }
+}
+
+export async function textToSpeechAction(
+  input: TextToSpeechInput
+): Promise<{ success: boolean; data?: TextToSpeechOutput; error?: string }> {
+  try {
+    const output = await textToSpeech(input);
+    if (!output || !output.audioDataUri) {
+      return { success: false, error: 'Could not generate audio. Please try again.' };
+    }
+    return { success: true, data: output };
+  } catch (e: any) {
+    console.error(e);
+    return { success: false, error: e.message || 'Failed to generate audio.' };
   }
 }
