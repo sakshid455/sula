@@ -199,15 +199,15 @@ export const translations = {
     manageLoans_enterDetailsPrompt: 'Enter loan details and click "Calculate & Track" to see the repayment schedule.',
     
     // Schemes Page
-    schemes_title: 'Government Schemes',
-    schemes_description: 'Explore financial schemes and benefits from the government.',
+    schemes_title: 'Government & Bank Schemes',
+    schemes_description: 'Explore financial schemes and benefits from the government and banks.',
     schemes_searchPlaceholder: 'Search for schemes...',
     schemes_category: 'Category',
     schemes_allCategories: 'All Categories',
     schemes_beneficiaryGroup: 'Beneficiary Group',
     schemes_allBeneficiaries: 'All Beneficiaries',
-    schemes_location: 'Location',
-    schemes_allLocations: 'All Locations',
+    schemes_location: 'Location / Provider',
+    schemes_allLocations: 'All',
     schemes_benefits: 'Benefits:',
     schemes_deadline: 'Deadline:',
     schemes_documents: 'Documents:',
@@ -222,6 +222,7 @@ export const translations = {
     schemeCategory_scholarship: 'Scholarship',
     schemeCategory_grant: 'Grant',
     schemeCategory_subsidy: 'Subsidy',
+    schemeCategory_savings: 'Savings',
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'All Citizens',
@@ -231,6 +232,7 @@ export const translations = {
     schemeBeneficiary_students: 'Students',
     schemeBeneficiary_farmers: 'Farmers',
     schemeBeneficiary_girlChild: 'Girl Child',
+    schemeBeneficiary_seniors: 'Senior Citizens',
     
     // Credit Score Page
     creditScore_title: 'Credit Score',
@@ -572,15 +574,15 @@ export const translations = {
     manageLoans_enterDetailsPrompt: 'चुकौती अनुसूची देखने के लिए ऋण विवरण दर्ज करें और "गणना करें और ट्रैक करें" पर क्लिक करें।',
 
     // Schemes Page
-    schemes_title: 'सरकारी योजनाएं',
-    schemes_description: 'सरकार से वित्तीय योजनाओं और लाभों का अन्वेषण करें।',
+    schemes_title: 'सरकारी और बैंक योजनाएं',
+    schemes_description: 'सरकार और बैंकों से वित्तीय योजनाओं और लाभों का अन्वेषण करें।',
     schemes_searchPlaceholder: 'योजनाओं के लिए खोजें...',
     schemes_category: 'श्रेणी',
     schemes_allCategories: 'सभी श्रेणियां',
     schemes_beneficiaryGroup: 'लाभार्थी समूह',
     schemes_allBeneficiaries: 'सभी लाभार्थी',
-    schemes_location: 'स्थान',
-    schemes_allLocations: 'सभी स्थान',
+    schemes_location: 'स्थान / प्रदाता',
+    schemes_allLocations: 'सभी',
     schemes_benefits: 'लाभ:',
     schemes_deadline: 'समय सीमा:',
     schemes_documents: 'दस्तावेज़:',
@@ -595,6 +597,7 @@ export const translations = {
     schemeCategory_scholarship: 'छात्रवृत्ति',
     schemeCategory_grant: 'अनुदान',
     schemeCategory_subsidy: 'सब्सिडी',
+    schemeCategory_savings: 'बचत',
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'सभी नागरिक',
@@ -604,6 +607,7 @@ export const translations = {
     schemeBeneficiary_students: 'छात्र',
     schemeBeneficiary_farmers: 'किसान',
     schemeBeneficiary_girlChild: 'बालिका',
+    schemeBeneficiary_seniors: 'वरिष्ठ नागरिक',
     
     // Credit Score Page
     creditScore_title: 'क्रेडिट स्कोर',
@@ -945,15 +949,15 @@ export const translations = {
     manageLoans_enterDetailsPrompt: 'கடன் விவரங்களை உள்ளிட்டு, திருப்பிச் செலுத்தும் அட்டவணையைப் பார்க்க "கணக்கிட்டு கண்காணிக்கவும்" என்பதைக் கிளிக் செய்க.',
 
     // Schemes Page
-    schemes_title: 'அரசு திட்டங்கள்',
-    schemes_description: 'அரசாங்கத்திலிருந்து நிதி திட்டங்கள் மற்றும் சலுகைகளை ஆராயுங்கள்.',
+    schemes_title: 'அரசு மற்றும் வங்கி திட்டங்கள்',
+    schemes_description: 'அரசாங்கம் மற்றும் வங்கிகளிடமிருந்து நிதி திட்டங்கள் மற்றும் சலுகைகளை ஆராயுங்கள்.',
     schemes_searchPlaceholder: 'திட்டங்களைத் தேடுங்கள்...',
     schemes_category: 'வகை',
     schemes_allCategories: 'அனைத்து வகைகள்',
     schemes_beneficiaryGroup: 'பயனாளி குழு',
     schemes_allBeneficiaries: 'அனைத்து பயனாளிகள்',
-    schemes_location: 'இடம்',
-    schemes_allLocations: 'அனைத்து இடங்கள்',
+    schemes_location: 'இடம் / வழங்குநர்',
+    schemes_allLocations: 'அனைத்தும்',
     schemes_benefits: 'நன்மைகள்:',
     schemes_deadline: 'காலக்கெடு:',
     schemes_documents: 'ஆவணங்கள்:',
@@ -968,6 +972,8 @@ export const translations = {
     schemeCategory_scholarship: 'கல்வி உதவித்தொகை',
     schemeCategory_grant: 'மானியம்',
     schemeCategory_subsidy: 'மானியம்',
+    schemeCategory_savings: 'சேமிப்பு',
+
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'அனைத்து குடிமக்கள்',
@@ -977,6 +983,7 @@ export const translations = {
     schemeBeneficiary_students: 'மாணவர்கள்',
     schemeBeneficiary_farmers: 'விவசாயிகள்',
     schemeBeneficiary_girlChild: 'பெண் குழந்தை',
+    schemeBeneficiary_seniors: 'மூத்த குடிமக்கள்',
     
     // Credit Score Page
     creditScore_title: 'கடன் மதிப்பெண்',
@@ -1318,15 +1325,15 @@ export const translations = {
     manageLoans_enterDetailsPrompt: 'कर्ज तपशील प्रविष्ट करा आणि परतफेड वेळापत्रक पाहण्यासाठी "गणना करा आणि ट्रॅक करा" वर क्लिक करा.',
 
     // Schemes Page
-    schemes_title: 'सरकारी योजना',
-    schemes_description: 'सरकारकडून आर्थिक योजना आणि लाभांचा शोध घ्या.',
+    schemes_title: 'सरकारी आणि बँक योजना',
+    schemes_description: 'सरकार आणि बँकांकडून आर्थिक योजना आणि लाभांचा शोध घ्या.',
     schemes_searchPlaceholder: 'योजनांसाठी शोधा...',
     schemes_category: 'श्रेणी',
     schemes_allCategories: 'सर्व श्रेणी',
     schemes_beneficiaryGroup: 'लाभार्थी गट',
     schemes_allBeneficiaries: 'सर्व लाभार्थी',
-    schemes_location: 'स्थान',
-    schemes_allLocations: 'सर्व स्थाने',
+    schemes_location: 'स्थान / प्रदाता',
+    schemes_allLocations: 'सर्व',
     schemes_benefits: 'फायदे:',
     schemes_deadline: 'अंतिम मुदत:',
     schemes_documents: 'कागदपत्रे:',
@@ -1341,6 +1348,7 @@ export const translations = {
     schemeCategory_scholarship: 'शिष्यवृत्ती',
     schemeCategory_grant: 'अनुदान',
     schemeCategory_subsidy: 'अनुदान',
+    schemeCategory_savings: 'बचत',
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'सर्व नागरिक',
@@ -1350,6 +1358,7 @@ export const translations = {
     schemeBeneficiary_students: 'विद्यार्थी',
     schemeBeneficiary_farmers: 'शेतकरी',
     schemeBeneficiary_girlChild: 'मुलगी',
+    schemeBeneficiary_seniors: 'ज्येष्ठ नागरिक',
     
     // Credit Score Page
     creditScore_title: 'क्रेडिट स्कोर',

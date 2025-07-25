@@ -154,6 +154,45 @@ const getLoanOptionsFromApi = ai.defineTool(
             hint: 'shopping bags',
             locationKey: 'location_national'
         },
+        {
+            titleKey: 'loanType_agriculture',
+            providerKey: 'provider_sbi',
+            interestRate: '7.0% onwards (with interest subvention)',
+            maxAmount: 'Up to ₹3,00,000 (KCC)',
+            tenure: 'Up to 5 years (for term loans)',
+            eligibility: 'Farmers, individuals engaged in allied agricultural activities.',
+            documents: 'Land records, KYC documents, Proof of farming.',
+            applicationUrl: 'https://sbi.co.in/web/agri-rural/agriculture-banking/crop-finance',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'tractor field',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_loanAgainstProperty',
+            providerKey: 'provider_icici',
+            interestRate: '9.75% onwards',
+            maxAmount: 'Up to ₹5,00,00,000',
+            tenure: 'Up to 15 years',
+            eligibility: 'Salaried or self-employed individuals owning a property.',
+            documents: 'Property documents, Income proof, KYC documents.',
+            applicationUrl: 'https://www.icicibank.com/personal-banking/loans/loan-against-property',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'house keys',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_microfinance',
+            providerKey: 'provider_axis',
+            interestRate: 'Varies by MFI partner',
+            maxAmount: 'Typically up to ₹1,00,000',
+            tenure: '1 - 2 years',
+            eligibility: 'Individuals from low-income households, often in a Joint Liability Group.',
+            documents: 'Aadhaar card, Voter ID, Bank account details.',
+            applicationUrl: 'https://www.axisbank.com/business-banking/loans/microfinance-loans',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'village women',
+            locationKey: 'location_national'
+        },
     ],
     };
   }

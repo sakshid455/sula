@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen } from 'lucide-react';
+import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
@@ -22,7 +22,7 @@ const allSchemes = [
       benefits: 'Zero balance bank account, RuPay debit card, and accident insurance cover of ₹2 lakh.',
       deadline: 'Ongoing',
       documents: 'Aadhaar Card, Passport-sized photographs.',
-      applicationUrl: '#',
+      applicationUrl: 'https://pmjdy.gov.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'bank passbook',
       icon: <Landmark className="size-8 text-primary" />
@@ -36,7 +36,7 @@ const allSchemes = [
       benefits: 'Loans under three categories: Shishu (up to ₹50,000), Kishore (₹50,001 to ₹5 lakh), and Tarun (₹5 lakh to ₹10 lakh).',
       deadline: 'Ongoing',
       documents: 'Business plan, KYC documents, and application form from a lending institution.',
-      applicationUrl: '#',
+      applicationUrl: 'https://www.mudra.org.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'small shop',
       icon: <Briefcase className="size-8 text-primary" />
@@ -50,7 +50,7 @@ const allSchemes = [
       benefits: 'Composite loan for setting up a new enterprise in manufacturing, services, or the trading sector.',
       deadline: 'Ongoing',
       documents: 'Caste/Tribe certificate (if applicable), Business plan, and bank application forms.',
-      applicationUrl: '#',
+      applicationUrl: 'https://www.standupmitra.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'woman entrepreneur',
       icon: <Briefcase className="size-8 text-primary" />
@@ -64,10 +64,38 @@ const allSchemes = [
       benefits: 'Fixed monthly pension for the subscriber, and after their death, to the spouse.',
       deadline: 'Ongoing',
       documents: 'Aadhaar linked bank account.',
-      applicationUrl: '#',
+      applicationUrl: 'https://www.npscra.nsdl.co.in/scheme-details.php',
       image: 'https://placehold.co/300x200.png',
       hint: 'elderly couple',
       icon: <IndianRupee className="size-8 text-primary" />
+    },
+     { 
+      title: 'SBI Recurring Deposit', 
+      categoryKey: 'schemeCategory_savings', 
+      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
+      stateKey: 'provider_sbi',
+      description: 'A product to provide a person with an opportunity to build up capital through regular monthly deposits of fixed sum over a period of time.',
+      benefits: 'Higher interest rates than savings accounts. Flexible tenure options.',
+      deadline: 'Ongoing',
+      documents: 'KYC documents for new customers.',
+      applicationUrl: 'https://retail.onlinesbi.sbi/retail/login.htm',
+      image: 'https://placehold.co/300x200.png',
+      hint: 'piggy bank',
+      icon: <PiggyBank className="size-8 text-primary" />
+    },
+    { 
+      title: 'HDFC Bank Senior Citizen FD', 
+      categoryKey: 'schemeCategory_savings', 
+      beneficiaryKey: 'schemeBeneficiary_seniors', 
+      stateKey: 'provider_hdfc',
+      description: 'Fixed Deposit scheme for senior citizens offering higher interest rates.',
+      benefits: 'Preferential interest rates for individuals above 60 years of age.',
+      deadline: 'Ongoing',
+      documents: 'Age proof, KYC documents.',
+      applicationUrl: 'https://www.hdfcbank.com/personal/save/deposits/fixed-deposit/senior-citizen-fixed-deposit',
+      image: 'https://placehold.co/300x200.png',
+      hint: 'happy senior citizen',
+      icon: <Sparkles className="size-8 text-primary" />
     },
     { 
       title: 'National Scholarship Portal (NSP)', 
@@ -78,7 +106,7 @@ const allSchemes = [
       benefits: 'Varies by scheme, includes financial assistance for pre-matric, post-matric, and higher education.',
       deadline: 'Varies by scheme (typically between July-December)',
       documents: 'Educational certificates, Domicile certificate, Caste/income certificate as per scheme.',
-      applicationUrl: '#',
+      applicationUrl: 'https://scholarships.gov.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'students studying',
       icon: <Award className="size-8 text-primary" />
@@ -92,7 +120,7 @@ const allSchemes = [
       benefits: '₹6,000 per year in three equal installments of ₹2,000 each.',
       deadline: 'Ongoing',
       documents: 'Land records, Aadhaar card, Bank account details.',
-      applicationUrl: '#',
+      applicationUrl: 'https://pmkisan.gov.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'farmer in field',
       icon: <Hand className="size-8 text-primary" />
@@ -106,7 +134,7 @@ const allSchemes = [
       benefits: 'Financial assistance at various stages of a girl\'s life, from birth to graduation.',
       deadline: 'Varies',
       documents: 'Birth certificate, Domicile of Bihar, Educational documents.',
-      applicationUrl: '#',
+      applicationUrl: 'https://ekalyan.bih.nic.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'girl smiling',
       icon: <BookOpen className="size-8 text-primary" />
@@ -120,7 +148,7 @@ const allSchemes = [
       benefits: 'Insurance cover at a premium of just ₹20 per year.',
       deadline: 'Ongoing (enrollment period usually May)',
       documents: 'Bank account with auto-debit facility.',
-      applicationUrl: '#',
+      applicationUrl: 'https://www.jansuraksha.gov.in/',
       image: 'https://placehold.co/300x200.png',
       hint: 'insurance document',
       icon: <ShieldCheck className="size-8 text-primary" />
@@ -144,7 +172,23 @@ export default function SchemesPage() {
     const matchesSearch = scheme.title.toLowerCase().includes(searchTerm.toLowerCase()) || scheme.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = category === 'all' || scheme.categoryKey.toLowerCase().replace('schemecategory_', '') === category;
     const matchesBeneficiary = beneficiary === 'all' || scheme.beneficiaryKey.toLowerCase().replace('schemebeneficiary_', '').replace('scstwomen', 'sc/st/women') === beneficiary;
-    const matchesLocation = location === 'all' || scheme.stateKey.toLowerCase().replace('location_', '') === location || locationText === 'National' || locationText === 'राष्ट्रीय';
+    
+    const isNationalScheme = scheme.stateKey === 'location_national';
+    const isProviderScheme = scheme.stateKey.startsWith('provider_');
+    const selectedLocationIsProvider = location.startsWith('provider_');
+    const selectedLocationIsState = !selectedLocationIsProvider && location !== 'all' && location !== 'national';
+
+    let matchesLocation = false;
+    if (location === 'all') {
+        matchesLocation = true;
+    } else if (location === 'national') {
+        matchesLocation = isNationalScheme;
+    } else if (selectedLocationIsProvider) {
+        matchesLocation = isProviderScheme && scheme.stateKey === location;
+    } else if (selectedLocationIsState) {
+        matchesLocation = scheme.stateKey === `location_${location}`;
+    }
+
 
     return matchesSearch && matchesCategory && matchesBeneficiary && matchesLocation;
   });
@@ -175,6 +219,7 @@ export default function SchemesPage() {
               <SelectItem value="scholarship">{t.schemeCategory_scholarship}</SelectItem>
               <SelectItem value="grant">{t.schemeCategory_grant}</SelectItem>
               <SelectItem value="subsidy">{t.schemeCategory_subsidy}</SelectItem>
+              <SelectItem value="savings">{t.schemeCategory_savings}</SelectItem>
             </SelectContent>
           </Select>
           <Select onValueChange={setBeneficiary} defaultValue="all">
@@ -190,6 +235,7 @@ export default function SchemesPage() {
               <SelectItem value="students">{t.schemeBeneficiary_students}</SelectItem>
               <SelectItem value="farmers">{t.schemeBeneficiary_farmers}</SelectItem>
               <SelectItem value="girlchild">{t.schemeBeneficiary_girlChild}</SelectItem>
+              <SelectItem value="seniors">{t.schemeBeneficiary_seniors}</SelectItem>
             </SelectContent>
           </Select>
            <Select onValueChange={setLocation} defaultValue="all">
@@ -200,6 +246,8 @@ export default function SchemesPage() {
               <SelectItem value="all">{t.schemes_allLocations}</SelectItem>
               <SelectItem value="national">{t.location_national}</SelectItem>
               <SelectItem value="bihar">{t.location_bihar}</SelectItem>
+              <SelectItem value="provider_sbi">{t.provider_sbi}</SelectItem>
+              <SelectItem value="provider_hdfc">{t.provider_hdfc}</SelectItem>
             </SelectContent>
           </Select>
       </div>
