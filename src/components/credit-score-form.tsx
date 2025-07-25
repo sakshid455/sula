@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -49,8 +50,8 @@ export function CreditScoreForm() {
   return (
     <Card className="h-full flex flex-col">
       <CardHeader>
-        <div className="flex items-center gap-2">
-            <Lightbulb className="h-6 w-6 text-primary" />
+        <div className="flex items-start gap-2">
+            <Lightbulb className="h-6 w-6 text-primary mt-1" />
             <div>
                 <CardTitle>Get Improvement Tips</CardTitle>
                 <CardDescription>Receive AI-powered tips to boost your score.</CardDescription>
@@ -77,8 +78,31 @@ export function CreditScoreForm() {
                 </FormItem>
               )}
             />
+             {tips && (
+                <div className='mt-4'>
+                    <Alert>
+                        <ListChecks className="h-4 w-4" />
+                        <AlertTitle>Your Personalized Tips</AlertTitle>
+                        <AlertDescription>
+                            <ul className="mt-2 list-disc pl-5 space-y-1">
+                                {tips.map((tip, index) => (
+                                    <li key={index}>{tip}</li>
+                                ))}
+                            </ul>
+                        </AlertDescription>
+                    </Alert>
+                </div>
+            )}
+            {error && (
+              <div className="mt-4">
+                <Alert variant="destructive">
+                  <AlertTitle>Error</AlertTitle>
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              </div>
+            )}
           </CardContent>
-          <CardFooter className="flex-col items-stretch gap-4">
+          <CardFooter className="flex-col items-stretch gap-4 pt-4">
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
                 <>
@@ -89,30 +113,9 @@ export function CreditScoreForm() {
                 'Get Tips'
               )}
             </Button>
-            {error && (
-              <Alert variant="destructive">
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
           </CardFooter>
         </form>
       </Form>
-      {tips && (
-        <CardContent>
-            <Alert>
-                <ListChecks className="h-4 w-4" />
-                <AlertTitle>Your Personalized Tips</AlertTitle>
-                <AlertDescription>
-                    <ul className="mt-2 list-disc pl-5 space-y-1">
-                        {tips.map((tip, index) => (
-                            <li key={index}>{tip}</li>
-                        ))}
-                    </ul>
-                </AlertDescription>
-            </Alert>
-        </CardContent>
-      )}
     </Card>
   );
 }
