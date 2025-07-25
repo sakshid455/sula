@@ -4,13 +4,13 @@
 import { type PropsWithChildren, useContext } from 'react';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/main-sidebar';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { User } from 'lucide-react';
 
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
@@ -30,10 +30,7 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="secondary" size="icon" className="rounded-full">
-                          <Avatar>
-                            <AvatarImage src={"https://placehold.co/40x40"} alt="User Avatar" />
-                            <AvatarFallback>{'U'}</AvatarFallback>
-                          </Avatar>
+                          <User className="h-5 w-5" />
                           <span className="sr-only">Toggle user menu</span>
                         </Button>
                       </DropdownMenuTrigger>
