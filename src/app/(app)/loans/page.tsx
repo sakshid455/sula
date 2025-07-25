@@ -60,7 +60,7 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
             height={40}
             className="rounded-full object-contain bg-white p-1"
             data-ai-hint={hint}
-            unoptimized // Required for SVG logos from external URLs
+            unoptimized
         />
     )
 };
