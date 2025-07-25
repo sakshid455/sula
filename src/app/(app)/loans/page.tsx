@@ -27,7 +27,7 @@ const LoanIcon = ({ type, className }: { type: string; className: string }) => {
   }
 };
 
-const loanOptions = [
+const allLoanOptions = [
     { 
       bankKey: 'provider_sbi', 
       interest: '8.50% - 9.85%', 
@@ -118,13 +118,31 @@ const loanOptions = [
     },
 ];
 
-type LoanOption = typeof loanOptions[0];
+type LoanOption = typeof allLoanOptions[0];
 
 export default function LoansPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
+
+  const [loanType, setLoanType] = useState('all');
+  const [loanAmount, setLoanAmount] = useState('');
+  const [tenure, setTenure] = useState('');
+  
+  const [filteredLoans, setFilteredLoans] = useState(allLoanOptions);
   const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleSearch = () => {
+    let loans = allLoanOptions;
+
+    if (loanType !== 'all') {
+      loans = loans.filter(loan => loan.typeKey.toLowerCase().includes(loanType.toLowerCase().split('_')[1]));
+    }
+    // Note: We are not filtering by amount or tenure for now as the loan data is not structured for it.
+    // This can be added later if needed.
+
+    setFilteredLoans(loans);
+  };
 
   const handleDetailsClick = (loan: LoanOption) => {
     setSelectedLoan(loan);
@@ -143,40 +161,41 @@ export default function LoansPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="grid gap-2">
               <Label htmlFor="loan-type">{t.loans_loanType}</Label>
-              <Select>
+              <Select onValueChange={setLoanType} defaultValue="all">
                 <SelectTrigger id="loan-type">
                   <SelectValue placeholder={t.loans_selectLoanType} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="gold">{t.loanType_gold}</SelectItem>
-                  <SelectItem value="home">{t.loanType_home}</SelectItem>
-                  <SelectItem value="education">{t.loanType_education}</SelectItem>
-                  <SelectItem value="personal">{t.loanType_personal}</SelectItem>
-                  <SelectItem value="business">{t.loanType_business}</SelectItem>
-                  <SelectItem value="vehicle">{t.loanType_vehicle}</SelectItem>
-                  <SelectItem value="agriculture">{t.loanType_agriculture}</SelectItem>
-                  <SelectItem value="loan-against-property">{t.loanType_loanAgainstProperty}</SelectItem>
-                  <SelectItem value="microfinance">{t.loanType_microfinance}</SelectItem>
+                  <SelectItem value="all">{t.compareLoans_allLoanTypes}</SelectItem>
+                  <SelectItem value="loanType_gold">{t.loanType_gold}</SelectItem>
+                  <SelectItem value="loanType_home">{t.loanType_home}</SelectItem>
+                  <SelectItem value="loanType_education">{t.loanType_education}</SelectItem>
+                  <SelectItem value="loanType_personal">{t.loanType_personal}</SelectItem>
+                  <SelectItem value="loanType_business">{t.loanType_business}</SelectItem>
+                  <SelectItem value="loanType_vehicle">{t.loanType_vehicle}</SelectItem>
+                  <SelectItem value="loanType_agriculture">{t.loanType_agriculture}</SelectItem>
+                  <SelectItem value="loanType_loanAgainstProperty">{t.loanType_loanAgainstProperty}</SelectItem>
+                  <SelectItem value="loanType_microfinance">{t.loanType_microfinance}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid gap-2">
               <Label htmlFor="amount">{t.loans_loanAmount}</Label>
-              <Input id="amount" placeholder="e.g., 500000" />
+              <Input id="amount" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="tenure">{t.loans_tenure}</Label>
-              <Input id="tenure" placeholder="e.g., 5" />
+              <Input id="tenure" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} />
             </div>
             <div className="flex items-end">
-              <Button className="w-full">{t.loans_searchLoans}</Button>
+              <Button className="w-full" onClick={handleSearch}>{t.loans_searchLoans}</Button>
             </div>
           </div>
         </CardContent>
       </Card>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {loanOptions.map((loan, index) => (
+        {filteredLoans.map((loan, index) => (
           <Card key={index}>
             <CardHeader>
               <div className="flex items-start justify-between">
