@@ -12,7 +12,7 @@ const firebaseConfig = {
   messagingSenderId: "771634313976"
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
 
