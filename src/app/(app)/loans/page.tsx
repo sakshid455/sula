@@ -7,9 +7,26 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Landmark } from 'lucide-react';
+import { Landmark, Car, User, BookOpen, Briefcase } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+
+const LoanIcon = ({ type, className }: { type: string; className: string }) => {
+  switch (type) {
+    case 'car':
+      return <Car className={className} />;
+    case 'user':
+      return <User className={className} />;
+    case 'book-open':
+      return <BookOpen className={className} />;
+    case 'briefcase':
+      return <Briefcase className={className} />;
+    case 'landmark':
+    default:
+      return <Landmark className={className} />;
+  }
+};
+
 
 export default function LoansPage() {
   const { language } = useContext(LanguageContext);
@@ -78,7 +95,7 @@ export default function LoansPage() {
                   <CardDescription>{t[loan.typeKey as keyof typeof t]}</CardDescription>
                 </div>
                  <div className="p-2 bg-muted rounded-full">
-                    <Landmark className="size-6 text-muted-foreground" />
+                    <LoanIcon type={loan.logo} className="size-6 text-muted-foreground" />
                   </div>
               </div>
             </CardHeader>
