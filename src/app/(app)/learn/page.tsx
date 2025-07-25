@@ -3,17 +3,35 @@
 
 import { useContext, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Volume2, Loader2 } from "lucide-react"
+import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Volume2, Loader2, BookOpen } from "lucide-react"
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Button } from '@/components/ui/button';
-import { textToSpeechAction } from '@/lib/actions';
+import { textToSpeechAction, getAssistantResponseAction } from '@/lib/actions';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog"
+
+interface LearnItem {
+    title: string;
+    description: string;
+    icon: React.ReactNode;
+}
 
 export default function LearnPage() {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
     const [loadingAudio, setLoadingAudio] = useState<string | null>(null);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [selectedTopic, setSelectedTopic] = useState<LearnItem | null>(null);
+    const [detailedExplanation, setDetailedExplanation] = useState<string>('');
+    const [isLoadingExplanation, setIsLoadingExplanation] = useState(false);
     
     const handleListen = async (title: string, description: string) => {
         setLoadingAudio(title);
@@ -27,6 +45,24 @@ export default function LearnPage() {
         }
         setLoadingAudio(null);
     };
+
+    const handleCardClick = async (item: LearnItem) => {
+        setSelectedTopic(item);
+        setIsDialogOpen(true);
+        setIsLoadingExplanation(true);
+        setDetailedExplanation('');
+
+        const prompt = `Explain the concept of "${item.title}" in simple terms for someone new to finance. The current description is: "${item.description}". Elaborate on this.`;
+        const result = await getAssistantResponseAction({ query: prompt });
+
+        if (result.success && result.data?.response) {
+            setDetailedExplanation(result.data.response);
+        } else {
+            setDetailedExplanation(t.learn_explanationError);
+        }
+        setIsLoadingExplanation(false);
+    };
+
 
     const understandingLoans = [
         {
@@ -100,6 +136,24 @@ export default function LearnPage() {
         }
     ];
 
+    const renderCard = (item: LearnItem, index: number) => (
+        <Card key={index} className="flex flex-col cursor-pointer hover:shadow-lg transition-shadow" onClick={() => handleCardClick(item)}>
+            <CardHeader>
+                {item.icon}
+            </CardHeader>
+            <CardContent className="flex-grow">
+                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
+                <CardDescription>{item.description}</CardDescription>
+            </CardContent>
+             <div className="p-6 pt-0">
+                <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); handleListen(item.title, item.description); }} disabled={loadingAudio === item.title}>
+                    {loadingAudio === item.title ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
+                    {loadingAudio === item.title ? t.loading : t.listen}
+                </Button>
+            </div>
+        </Card>
+    );
+
     return (
         <div className="flex flex-col gap-6">
             <div className="space-y-1">
@@ -116,94 +170,55 @@ export default function LearnPage() {
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_understandingLoans}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {understandingLoans.map((item, index) => (
-                        <Card key={index} className="flex flex-col">
-                            <CardHeader>
-                                {item.icon}
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
-                                <CardDescription>{item.description}</CardDescription>
-                            </CardContent>
-                             <div className="p-6 pt-0">
-                                <Button variant="outline" size="sm" onClick={() => handleListen(item.title, item.description)} disabled={loadingAudio === item.title}>
-                                    {loadingAudio === item.title ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                                    {loadingAudio === item.title ? t.loading : t.listen}
-                                </Button>
-                            </div>
-                        </Card>
-                    ))}
+                    {understandingLoans.map(renderCard)}
                 </div>
             </div>
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_creditScoreEducation}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {creditScoreEducation.map((item, index) => (
-                         <Card key={index} className="flex flex-col">
-                            <CardHeader>
-                                {item.icon}
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
-                                <CardDescription>{item.description}</CardDescription>
-                            </CardContent>
-                             <div className="p-6 pt-0">
-                                <Button variant="outline" size="sm" onClick={() => handleListen(item.title, item.description)} disabled={loadingAudio === item.title}>
-                                    {loadingAudio === item.title ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                                    {loadingAudio === item.title ? t.loading : t.listen}
-                                </Button>
-                            </div>
-                        </Card>
-                    ))}
+                    {creditScoreEducation.map(renderCard)}
                 </div>
             </div>
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_governmentSchemes}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {governmentSchemes.map((item, index) => (
-                         <Card key={index} className="flex flex-col">
-                            <CardHeader>
-                                {item.icon}
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
-                                <CardDescription>{item.description}</CardDescription>
-                            </CardContent>
-                            <div className="p-6 pt-0">
-                                <Button variant="outline" size="sm" onClick={() => handleListen(item.title, item.description)} disabled={loadingAudio === item.title}>
-                                    {loadingAudio === item.title ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                                    {loadingAudio === item.title ? t.loading : t.listen}
-                                </Button>
-                            </div>
-                        </Card>
-                    ))}
+                    {governmentSchemes.map(renderCard)}
                 </div>
             </div>
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_financialPlanning}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {financialPlanning.map((item, index) => (
-                        <Card key={index} className="flex flex-col">
-                            <CardHeader>
-                                {item.icon}
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
-                                <CardDescription>{item.description}</CardDescription>
-                            </CardContent>
-                            <div className="p-6 pt-0">
-                                <Button variant="outline" size="sm" onClick={() => handleListen(item.title, item.description)} disabled={loadingAudio === item.title}>
-                                    {loadingAudio === item.title ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                                    {loadingAudio === item.title ? t.loading : t.listen}
-                                </Button>
-                            </div>
-                        </Card>
-                    ))}
+                    {financialPlanning.map(renderCard)}
                 </div>
             </div>
+
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogContent className="sm:max-w-[600px]">
+                    <DialogHeader>
+                        <DialogTitle className="text-2xl flex items-center gap-2">
+                           {selectedTopic?.icon} {selectedTopic?.title}
+                        </DialogTitle>
+                    </DialogHeader>
+                    <div className="py-4 max-h-[60vh] overflow-y-auto pr-4">
+                        {isLoadingExplanation ? (
+                            <div className="flex items-center justify-center gap-2">
+                                <Loader2 className="h-5 w-5 animate-spin" />
+                                <span>{t.loading}</span>
+                            </div>
+                        ) : (
+                            <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+                                {detailedExplanation}
+                            </p>
+                        )}
+                    </div>
+                    <DialogFooter>
+                        <Button onClick={() => setIsDialogOpen(false)}>{t.close}</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </div>
     )
 }

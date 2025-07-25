@@ -13,6 +13,7 @@ export const translations = {
     all: 'All',
     listen: 'Listen',
     loading: 'Loading...',
+    close: 'Close',
 
     // Sidebar
     sidebar_dashboard: 'Dashboard',
@@ -284,6 +285,7 @@ export const translations = {
     learn_investmentBasicsDesc: 'Introduction to different investment options and risk management.',
     learn_budgetingTips: 'Budgeting Tips',
     learn_budgetingTipsDesc: 'Create and manage a budget to track expenses and save effectively.',
+    learn_explanationError: 'Sorry, I could not fetch a detailed explanation. Please try again later.',
     
     // AI Assistant Page
     aiAssistant_title: 'AI Assistant',
@@ -373,6 +375,7 @@ export const translations = {
     all: 'सभी',
     listen: 'सुनो',
     loading: 'लोड हो रहा है...',
+    close: 'बंद करें',
     
     // Sidebar
     sidebar_dashboard: 'डैशबोर्ड',
@@ -644,6 +647,7 @@ export const translations = {
     learn_investmentBasicsDesc: 'विभिन्न निवेश विकल्पों और जोखिम प्रबंधन का परिचय।',
     learn_budgetingTips: 'बजट युक्तियाँ',
     learn_budgetingTipsDesc: 'खर्चों को ट्रैक करने और प्रभावी ढंग से बचाने के लिए एक बजट बनाएं और प्रबंधित करें।',
+    learn_explanationError: 'क्षमा करें, मुझे विस्तृत स्पष्टीकरण नहीं मिल सका। कृपया बाद में पुनः प्रयास करें।',
 
     // AI Assistant Page
     aiAssistant_title: 'एआई सहायक',
@@ -733,6 +737,7 @@ export const translations = {
     all: 'அனைத்தும்',
     listen: 'கேள்',
     loading: 'ஏற்றுகிறது...',
+    close: 'மூடு',
 
     // Sidebar
     sidebar_dashboard: 'டாஷ்போர்டு',
@@ -1004,6 +1009,7 @@ export const translations = {
     learn_investmentBasicsDesc: 'பல்வேறு முதலீட்டு விருப்பங்கள் மற்றும் இடர் மேலாண்மைக்கான அறிமுகம்.',
     learn_budgetingTips: 'பட்ஜெட் உதவிக்குறிப்புகள்',
     learn_budgetingTipsDesc: 'செலவுகளைக் கண்காணிக்கவும் திறம்பட சேமிக்கவும் ஒரு பட்ஜெட்டை உருவாக்கி நிர்வகிக்கவும்.',
+    learn_explanationError: 'மன்னிக்கவும், விரிவான விளக்கத்தைப் பெற முடியவில்லை. தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்.',
 
     // AI Assistant Page
     aiAssistant_title: 'AI உதவியாளர்',
@@ -1093,6 +1099,7 @@ export const translations = {
     all: 'सर्व',
     listen: 'ऐका',
     loading: 'लोड होत आहे...',
+    close: 'बंद करा',
 
     // Sidebar
     sidebar_dashboard: 'डॅशबोर्ड',
@@ -1364,6 +1371,7 @@ export const translations = {
     learn_investmentBasicsDesc: 'विविध गुंतवणूक पर्याय आणि जोखीम व्यवस्थापनाची ओळख.',
     learn_budgetingTips: 'बजेटिंग टिपा',
     learn_budgetingTipsDesc: 'खर्च ट्रॅक करण्यासाठी आणि प्रभावीपणे बचत करण्यासाठी बजेट तयार करा आणि व्यवस्थापित करा.',
+    learn_explanationError: 'क्षमस्व, मला तपशीलवार स्पष्टीकरण मिळू शकले नाही. कृपया नंतर पुन्हा प्रयत्न करा.',
 
     // AI Assistant Page
     aiAssistant_title: 'एआय सहाय्यक',
