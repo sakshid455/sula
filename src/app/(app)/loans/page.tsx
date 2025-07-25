@@ -53,14 +53,13 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
     const logoUrl = bankLogos[bankKey] || 'https://placehold.co/40x40.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
     return (
-        <Image
+        <img
             src={logoUrl}
             alt={`${bankName} Logo`}
             width={40}
             height={40}
             className="rounded-full object-contain bg-white p-1"
             data-ai-hint={hint}
-            unoptimized
         />
     )
 };
@@ -276,3 +275,5 @@ export default function LoansPage() {
     </div>
   );
 }
+
+    
