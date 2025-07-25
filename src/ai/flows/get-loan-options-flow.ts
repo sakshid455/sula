@@ -182,17 +182,30 @@ const getLoanOptionsFromApi = ai.defineTool(
         },
         {
             titleKey: 'loanType_microfinance',
-            providerKey: 'provider_axis',
-            interestRate: 'Varies by MFI partner',
-            maxAmount: 'Typically up to ₹1,00,000',
+            providerKey: 'provider_bandhan',
+            interestRate: '18.95% onwards',
+            maxAmount: 'Typically up to ₹1,25,000',
             tenure: '1 - 2 years',
             eligibility: 'Individuals from low-income households, often in a Joint Liability Group.',
             documents: 'Aadhaar card, Voter ID, Bank account details.',
-            applicationUrl: 'https://www.axisbank.com/business-banking/loans/microfinance-loans',
+            applicationUrl: 'https://www.bandhanbank.com/micro-banking-loan',
             image: 'https://placehold.co/300x200.png',
             hint: 'village women',
             locationKey: 'location_national'
         },
+        {
+            titleKey: 'loanType_consumerDurables',
+            providerKey: 'provider_bajaj',
+            interestRate: '0% (No Cost EMI on many products)',
+            maxAmount: 'Up to ₹5,00,000',
+            tenure: '3 - 24 months',
+            eligibility: 'Varies by product, generally requires a good credit history.',
+            documents: 'KYC, Bank details, PAN card.',
+            applicationUrl: 'https://www.bajajfinserv.in/insta-emi-card',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'electronics appliances',
+            locationKey: 'location_national'
+        }
     ],
     };
   }
@@ -229,3 +242,5 @@ const getLoanOptionsFlow = ai.defineFlow(
 export async function getLoanOptions(input: GetLoanOptionsInput): Promise<GetLoanOptionsOutput> {
   return getLoanOptionsFlow(input);
 }
+
+    

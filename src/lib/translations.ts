@@ -133,6 +133,7 @@ export const translations = {
     loanType_agriculture: 'Agriculture Loan',
     loanType_loanAgainstProperty: 'Loan Against Property',
     loanType_microfinance: 'Microfinance',
+    loanType_consumerDurables: 'Consumer Durables Loan',
 
     // Providers
     provider_sbi: 'State Bank of India',
@@ -151,6 +152,8 @@ export const translations = {
     provider_iob: 'Indian Overseas Bank',
     provider_uco: 'UCO Bank',
     provider_bom: 'Bank of Maharashtra',
+    provider_bandhan: 'Bandhan Bank',
+    provider_bajaj: 'Bajaj Finserv',
 
     // Locations
     location_ny: 'New York',
@@ -158,6 +161,7 @@ export const translations = {
     location_chicago: 'Chicago',
     location_national: 'National',
     location_bihar: 'Bihar',
+    location_odisha: 'Odisha',
 
     // Loans Page
     loans_title: 'Find the Best Loan',
@@ -224,6 +228,7 @@ export const translations = {
     schemeCategory_grant: 'Grant',
     schemeCategory_subsidy: 'Subsidy',
     schemeCategory_savings: 'Savings',
+    schemeCategory_investment: 'Investment',
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'All Citizens',
@@ -234,6 +239,7 @@ export const translations = {
     schemeBeneficiary_farmers: 'Farmers',
     schemeBeneficiary_girlChild: 'Girl Child',
     schemeBeneficiary_seniors: 'Senior Citizens',
+    schemeBeneficiary_unorganizedSector: 'Unorganized Sector',
     
     // Credit Score Page
     creditScore_title: 'Credit Score',
@@ -509,6 +515,7 @@ export const translations = {
     loanType_agriculture: 'कृषि ऋण',
     loanType_loanAgainstProperty: 'संपत्ति पर ऋण',
     loanType_microfinance: 'माइक्रोफाइनेंस',
+    loanType_consumerDurables: 'उपभोक्ता टिकाऊ वस्तु ऋण',
 
     // Providers
     provider_sbi: 'भारतीय स्टेट बँक',
@@ -527,6 +534,8 @@ export const translations = {
     provider_iob: 'इंडियन ओव्हरसीज बँक',
     provider_uco: 'युको बँक',
     provider_bom: 'बँक ऑफ महाराष्ट्र',
+    provider_bandhan: 'बंधन बैंक',
+    provider_bajaj: 'बजाज फिनसर्व',
 
     // Locations
     location_ny: 'न्यूयॉर्क',
@@ -534,6 +543,7 @@ export const translations = {
     location_chicago: 'शिकागो',
     location_national: 'राष्ट्रीय',
     location_bihar: 'बिहार',
+    location_odisha: 'ओडिशा',
 
     // Loans Page
     loans_title: 'सबसे अच्छा ऋण खोजें',
@@ -600,6 +610,7 @@ export const translations = {
     schemeCategory_grant: 'अनुदान',
     schemeCategory_subsidy: 'सब्सिडी',
     schemeCategory_savings: 'बचत',
+    schemeCategory_investment: 'निवेश',
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'सभी नागरिक',
@@ -610,6 +621,7 @@ export const translations = {
     schemeBeneficiary_farmers: 'किसान',
     schemeBeneficiary_girlChild: 'बालिका',
     schemeBeneficiary_seniors: 'वरिष्ठ नागरिक',
+    schemeBeneficiary_unorganizedSector: 'असंगठित क्षेत्र',
     
     // Credit Score Page
     creditScore_title: 'क्रेडिट स्कोर',
@@ -885,6 +897,7 @@ export const translations = {
     loanType_agriculture: 'விவசாய கடன்',
     loanType_loanAgainstProperty: 'சொத்து மீதான கடன்',
     loanType_microfinance: 'நுண்நிதி',
+    loanType_consumerDurables: 'நுகர்வோர் நீடித்த கடன்',
 
     // Providers
     provider_sbi: 'பாரத ஸ்டேட் வங்கி',
@@ -903,6 +916,8 @@ export const translations = {
     provider_iob: 'இந்தியன் ஓவர்சீஸ் வங்கி',
     provider_uco: 'யூகோ வங்கி',
     provider_bom: 'பேங்க் ஆஃப் மகாராஷ்டிரா',
+    provider_bandhan: 'பந்தன் வங்கி',
+    provider_bajaj: 'பஜாஜ் ஃபின்சர்வ்',
 
     // Locations
     location_ny: 'நியூயார்க்',
@@ -910,6 +925,7 @@ export const translations = {
     location_chicago: 'சிகாகோ',
     location_national: 'தேசிய',
     location_bihar: 'பீகார்',
+    location_odisha: 'ஒடிசா',
 
     // Loans Page
     loans_title: 'சிறந்த கடனைக் கண்டறியவும்',
@@ -976,6 +992,7 @@ export const translations = {
     schemeCategory_grant: 'மானியம்',
     schemeCategory_subsidy: 'மானியம்',
     schemeCategory_savings: 'சேமிப்பு',
+    schemeCategory_investment: 'முதலீடு',
 
 
     // Scheme Beneficiaries
@@ -987,6 +1004,7 @@ export const translations = {
     schemeBeneficiary_farmers: 'விவசாயிகள்',
     schemeBeneficiary_girlChild: 'பெண் குழந்தை',
     schemeBeneficiary_seniors: 'மூத்த குடிமக்கள்',
+    schemeBeneficiary_unorganizedSector: 'ஒழுங்கமைக்கப்படாத துறை',
     
     // Credit Score Page
     creditScore_title: 'கடன் மதிப்பெண்',
@@ -1262,6 +1280,7 @@ export const translations = {
     loanType_agriculture: 'कृषी कर्ज',
     loanType_loanAgainstProperty: 'मालमत्तेवर कर्ज',
     loanType_microfinance: 'मायक्रोफायनान्स',
+    loanType_consumerDurables: 'ग्राहक टिकाऊ वस्तू कर्ज',
 
     // Providers
     provider_sbi: 'भारतीय स्टेट बँक',
@@ -1280,6 +1299,8 @@ export const translations = {
     provider_iob: 'इंडियन ओव्हरसीज बँक',
     provider_uco: 'युको बँक',
     provider_bom: 'बँक ऑफ महाराष्ट्र',
+    provider_bandhan: 'बंधन बँक',
+    provider_bajaj: 'बजाज फिनसर्व्ह',
 
     // Locations
     location_ny: 'न्यूयॉर्क',
@@ -1287,6 +1308,7 @@ export const translations = {
     location_chicago: 'शिकागो',
     location_national: 'राष्ट्रीय',
     location_bihar: 'बिहार',
+    location_odisha: 'ओडिशा',
 
     // Loans Page
     loans_title: 'सर्वोत्तम कर्ज शोधा',
@@ -1353,6 +1375,7 @@ export const translations = {
     schemeCategory_grant: 'अनुदान',
     schemeCategory_subsidy: 'अनुदान',
     schemeCategory_savings: 'बचत',
+    schemeCategory_investment: 'गुंतवणूक',
 
     // Scheme Beneficiaries
     schemeBeneficiary_allCitizens: 'सर्व नागरिक',
@@ -1363,6 +1386,7 @@ export const translations = {
     schemeBeneficiary_farmers: 'शेतकरी',
     schemeBeneficiary_girlChild: 'मुलगी',
     schemeBeneficiary_seniors: 'ज्येष्ठ नागरिक',
+    schemeBeneficiary_unorganizedSector: 'असंघटित क्षेत्र',
     
     // Credit Score Page
     creditScore_title: 'क्रेडिट स्कोर',
@@ -1506,3 +1530,5 @@ export const translations = {
     profile_selectLanguage: 'भाषा निवडा',
   },
 };
+
+    

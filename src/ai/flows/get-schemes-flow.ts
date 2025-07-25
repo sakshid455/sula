@@ -92,7 +92,7 @@ const getSchemesFromApi = ai.defineTool(
         { 
           title: 'Atal Pension Yojana (APY)', 
           categoryKey: 'schemeCategory_pension', 
-          beneficiaryKey: 'schemeBeneficiary_allCitizens', 
+          beneficiaryKey: 'schemeBeneficiary_unorganizedSector', 
           stateKey: 'location_national',
           description: 'A pension scheme mainly for the unorganized sector workers, providing a guaranteed minimum monthly pension of ₹1,000 to ₹5,000 after the age of 60.',
           benefits: 'Fixed monthly pension for the subscriber, and after their death, to the spouse.',
@@ -180,6 +180,32 @@ const getSchemesFromApi = ai.defineTool(
           image: 'https://placehold.co/300x200.png',
           hint: 'insurance document',
         },
+        { 
+          title: 'Sovereign Gold Bond Scheme', 
+          categoryKey: 'schemeCategory_investment', 
+          beneficiaryKey: 'schemeBeneficiary_allCitizens', 
+          stateKey: 'location_national',
+          description: 'Government securities denominated in grams of gold. They are substitutes for holding physical gold.',
+          benefits: 'Earns interest of 2.50% per annum, no storage risk, and tax benefits on redemption.',
+          deadline: 'Issued in tranches by RBI.',
+          documents: 'PAN Card, KYC documents.',
+          applicationUrl: 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52495',
+          image: 'https://placehold.co/300x200.png',
+          hint: 'gold coins',
+        },
+        { 
+          title: 'Kalia Yojana', 
+          categoryKey: 'schemeCategory_subsidy', 
+          beneficiaryKey: 'schemeBeneficiary_farmers', 
+          stateKey: 'location_odisha',
+          description: 'Krushak Assistance for Livelihood and Income Augmentation scheme by the Government of Odisha.',
+          benefits: 'Financial support to farmers and landless agricultural laborers.',
+          deadline: 'Ongoing',
+          documents: 'Aadhaar, Land records, Bank account details.',
+          applicationUrl: 'https://kalia.odisha.gov.in/',
+          image: 'https://placehold.co/300x200.png',
+          hint: 'rice paddy',
+        },
       ],
     };
   }
@@ -216,3 +242,5 @@ const getSchemesFlow = ai.defineFlow(
 export async function getSchemes(input: GetSchemesInput): Promise<GetSchemesOutput> {
   return getSchemesFlow(input);
 }
+
+    

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles } from 'lucide-react';
+import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles, Coins } from 'lucide-react';
 import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
@@ -38,6 +38,7 @@ const SchemeIcon = ({ categoryKey, className }: { categoryKey: string; className
         case 'schemeCategory_grant': return <BookOpen className={className} />;
         case 'schemeCategory_subsidy': return <Hand className={className} />;
         case 'schemeCategory_savings': return <PiggyBank className={className} />;
+        case 'schemeCategory_investment': return <Coins className={className} />;
         default: return <Sparkles className={className} />;
     }
 };
@@ -126,6 +127,7 @@ export default function SchemesPage() {
               <SelectItem value="grant">{t.schemeCategory_grant}</SelectItem>
               <SelectItem value="subsidy">{t.schemeCategory_subsidy}</SelectItem>
               <SelectItem value="savings">{t.schemeCategory_savings}</SelectItem>
+              <SelectItem value="investment">{t.schemeCategory_investment}</SelectItem>
             </SelectContent>
           </Select>
           <Select onValueChange={setBeneficiary} defaultValue="all">
@@ -142,6 +144,7 @@ export default function SchemesPage() {
               <SelectItem value="farmers">{t.schemeBeneficiary_farmers}</SelectItem>
               <SelectItem value="girlchild">{t.schemeBeneficiary_girlChild}</SelectItem>
               <SelectItem value="seniors">{t.schemeBeneficiary_seniors}</SelectItem>
+              <SelectItem value="unorganizedsector">{t.schemeBeneficiary_unorganizedSector}</SelectItem>
             </SelectContent>
           </Select>
            <Select onValueChange={setLocation} defaultValue="all">
@@ -152,6 +155,7 @@ export default function SchemesPage() {
               <SelectItem value="all">{t.schemes_allLocations}</SelectItem>
               <SelectItem value="national">{t.location_national}</SelectItem>
               <SelectItem value="bihar">{t.location_bihar}</SelectItem>
+              <SelectItem value="odisha">{t.location_odisha}</SelectItem>
               <SelectItem value="provider_sbi">{t.provider_sbi}</SelectItem>
               <SelectItem value="provider_hdfc">{t.provider_hdfc}</SelectItem>
             </SelectContent>
@@ -238,3 +242,5 @@ export default function SchemesPage() {
     </div>
   );
 }
+
+    

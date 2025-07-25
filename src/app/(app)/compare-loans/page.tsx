@@ -114,6 +114,7 @@ export default function CompareLoansPage() {
                                 <SelectItem value="loanType_agriculture">{t.loanType_agriculture}</SelectItem>
                                 <SelectItem value="loanType_loanAgainstProperty">{t.loanType_loanAgainstProperty}</SelectItem>
                                 <SelectItem value="loanType_microfinance">{t.loanType_microfinance}</SelectItem>
+                                <SelectItem value="loanType_consumerDurables">{t.loanType_consumerDurables}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -142,6 +143,8 @@ export default function CompareLoansPage() {
                                 <SelectItem value="provider_iob">{t.provider_iob}</SelectItem>
                                 <SelectItem value="provider_uco">{t.provider_uco}</SelectItem>
                                 <SelectItem value="provider_bom">{t.provider_bom}</SelectItem>
+                                <SelectItem value="provider_bandhan">{t.provider_bandhan}</SelectItem>
+                                <SelectItem value="provider_bajaj">{t.provider_bajaj}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -247,3 +250,5 @@ export default function CompareLoansPage() {
         </div>
     );
 }
+
+    
