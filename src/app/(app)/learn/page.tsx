@@ -83,7 +83,7 @@ export default function LearnPage() {
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">Understanding Loans</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
                     {understandingLoans.map((item, index) => (
                         <Card key={index}>
                             <CardHeader>
@@ -100,7 +100,7 @@ export default function LearnPage() {
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">Credit Score Education</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
                     {creditScoreEducation.map((item, index) => (
                         <Card key={index}>
                             <CardHeader>
@@ -117,7 +117,7 @@ export default function LearnPage() {
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">Government Schemes</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
                     {governmentSchemes.map((item, index) => (
                         <Card key={index}>
                             <CardHeader>
@@ -134,7 +134,7 @@ export default function LearnPage() {
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">Financial Planning</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
                     {financialPlanning.map((item, index) => (
                         <Card key={index}>
                             <CardHeader>
