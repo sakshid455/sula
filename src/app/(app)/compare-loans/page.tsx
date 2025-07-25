@@ -44,6 +44,24 @@ const loanOptions = [
         image: 'https://placehold.co/300x200.png',
         hint: 'new car'
     },
+    {
+        title: 'Agriculture Loan',
+        description: 'Interest Rate: 4.0% - 9.0% Max Amount: Varies based on land holding Tenure: Up to 5 years Eligibility: Based on land ownership and agricultural activity',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'farm tractor'
+    },
+    {
+        title: 'Loan Against Property',
+        description: 'Interest Rate: 9.0% - 14.0% Max Amount: Up to 60% of property value Tenure: Up to 15 years Eligibility: Based on property value and ownership',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'house keys'
+    },
+    {
+        title: 'Microfinance',
+        description: 'Interest Rate: 15.0% - 25.0% Max Amount: Up to $10,000 Tenure: 6 months - 2 years Eligibility: Group lending, minimal documentation',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'community group'
+    }
 ];
 
 export default function CompareLoansPage() {
@@ -77,6 +95,9 @@ export default function CompareLoansPage() {
                                 <SelectItem value="personal">Personal Loan</SelectItem>
                                 <SelectItem value="business">Business Loan</SelectItem>
                                 <SelectItem value="vehicle">Vehicle Loan</SelectItem>
+                                <SelectItem value="agriculture">Agriculture Loan</SelectItem>
+                                <SelectItem value="property">Loan Against Property</SelectItem>
+                                <SelectItem value="microfinance">Microfinance</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
