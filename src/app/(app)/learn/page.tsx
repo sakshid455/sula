@@ -1,33 +1,77 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import Image from "next/image"
+import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar } from "lucide-react"
 
 export default function LearnPage() {
-    const modules = [
+    const understandingLoans = [
         {
-            title: "Understanding Your Credit Score",
-            content: "Your credit score is a number that represents your creditworthiness. It's used by lenders to decide whether to lend you money. Learn about the factors that affect your score, such as payment history, credit utilization, and length of credit history.",
-            image: "https://placehold.co/300x200.png",
-            hint: "chart graph"
+            title: "EMI Explained",
+            description: "Learn about Equated Monthly Installments and how they work.",
+            icon: <DollarSign className="size-6" />
         },
         {
-            title: "Types of Loans Explained",
-            content: "From personal loans to mortgages, there are many different types of loans available. This module breaks down the most common types, explaining their purposes, terms, and what you need to qualify for each.",
-            image: "https://placehold.co/300x200.png",
-            hint: "documents money"
+            title: "Loan Processing Fees",
+            description: "Understand the fees associated with loan applications.",
+            icon: <FileText className="size-6" />
         },
         {
-            title: "Budgeting 101: Managing Your Money",
-            content: "A budget is a plan for how you will spend your money. Creating a budget can help you control your spending, save for your goals, and avoid debt. Discover simple techniques and tools to create a budget that works for you.",
-            image: "https://placehold.co/300x200.png",
-            hint: "piggybank calculator"
+            title: "Interest Rates",
+            description: "Explore different types of interest rates and their impact.",
+            icon: <Percent className="size-6" />
+        }
+    ];
+
+    const creditScoreEducation = [
+        {
+            title: "What is a Credit Score?",
+            description: "Discover the importance of your credit score in financial decisions.",
+            icon: <ShieldCheck className="size-6" />
         },
         {
-            title: "Navigating Government Financial Schemes",
-            content: "Governments offer various schemes to help citizens with housing, education, business, and more. Learn how to find schemes you're eligible for and understand the application process to take full advantage of these opportunities.",
-            image: "https://placehold.co/300x200.png",
-            hint: "government building"
+            title: "Improving Your Credit Score",
+            description: "Tips and strategies to boost your creditworthiness.",
+            icon: <History className="size-6" />
         },
+        {
+            title: "Credit Score Factors",
+            description: "Learn about the key elements that influence your credit score.",
+            icon: <CreditCard className="size-6" />
+        }
+    ];
+
+    const governmentSchemes = [
+        {
+            title: "Housing Schemes",
+            description: "Explore government initiatives to help you own a home.",
+            icon: <Home className="size-6" />
+        },
+        {
+            title: "Business Loans",
+            description: "Find out about schemes supporting small and medium businesses.",
+            icon: <Briefcase className="size-6" />
+        },
+        {
+            title: "Education Loans",
+            description: "Learn about financial aid options for higher education.",
+            icon: <GraduationCap className="size-6" />
+        }
+    ];
+
+    const financialPlanning = [
+        {
+            title: "Savings Strategies",
+            description: "Effective ways to save money and achieve your financial goals.",
+            icon: <PiggyBank className="size-6" />
+        },
+        {
+            title: "Investment Basics",
+            description: "Introduction to different investment options and risk management.",
+            icon: <LineChart className="size-6" />
+        },
+        {
+            title: "Budgeting Tips",
+            description: "Create and manage a budget to track expenses and save effectively.",
+            icon: <Calendar className="size-6" />
+        }
     ];
 
     return (
@@ -37,34 +81,69 @@ export default function LearnPage() {
                 <p className="text-muted-foreground">Empower yourself with financial knowledge.</p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2">
-                <div className="flex flex-col">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Learning Modules</CardTitle>
-                            <CardDescription>Select a topic below to get started.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Accordion type="single" collapsible className="w-full">
-                                {modules.map((module, index) => (
-                                     <AccordionItem value={`item-${index}`} key={index}>
-                                        <AccordionTrigger>{module.title}</AccordionTrigger>
-                                        <AccordionContent>
-                                            {module.content}
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                ))}
-                            </Accordion>
-                        </CardContent>
-                    </Card>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                    {modules.map((module, index) => (
-                         <Card key={index} className="overflow-hidden">
-                            <Image src={module.image} alt={module.title} width={300} height={200} className="w-full h-32 object-cover" data-ai-hint={module.hint} />
-                            <CardHeader className="p-4">
-                               <CardTitle className="text-base">{module.title}</CardTitle>
+            <div>
+                <h2 className="text-2xl font-bold font-headline mb-4">Understanding Loans</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {understandingLoans.map((item, index) => (
+                        <Card key={index}>
+                            <CardHeader>
+                                {item.icon}
                             </CardHeader>
+                            <CardContent>
+                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
+                                <CardDescription>{item.description}</CardDescription>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <h2 className="text-2xl font-bold font-headline mb-4">Credit Score Education</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {creditScoreEducation.map((item, index) => (
+                        <Card key={index}>
+                            <CardHeader>
+                                {item.icon}
+                            </CardHeader>
+                            <CardContent>
+                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
+                                <CardDescription>{item.description}</CardDescription>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <h2 className="text-2xl font-bold font-headline mb-4">Government Schemes</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {governmentSchemes.map((item, index) => (
+                        <Card key={index}>
+                            <CardHeader>
+                                {item.icon}
+                            </CardHeader>
+                            <CardContent>
+                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
+                                <CardDescription>{item.description}</CardDescription>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <h2 className="text-2xl font-bold font-headline mb-4">Financial Planning</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {financialPlanning.map((item, index) => (
+                        <Card key={index}>
+                            <CardHeader>
+                                {item.icon}
+                            </CardHeader>
+                            <CardContent>
+                                <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
+                                <CardDescription>{item.description}</CardDescription>
+                            </CardContent>
                         </Card>
                     ))}
                 </div>
