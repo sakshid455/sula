@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -60,25 +60,35 @@ export default function CompareLoansPage() {
         fetchLoanOptions();
     }, []);
 
-    const filteredLoans = loanOptions.filter(loan => {
-        const title = t[loan.titleKey as keyof typeof t] as string;
-        const providerName = t[loan.providerKey as keyof typeof t] as string;
-        const matchesSearch = title.toLowerCase().includes(searchTerm.toLowerCase()) || providerName.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchesLoanType = loanType === 'all' || loan.titleKey === loanType;
-        const matchesProvider = provider === 'all' || loan.providerKey === provider;
-        const matchesLocation = location === 'all' || loan.locationKey === location;
-        
-        const maxInterest = parseFloat(loan.interestRate.split('-')[1] || loan.interestRate.replace(/[^0-9.]/g, ''));
-        const matchesInterestRate = interestRate === 40 || maxInterest <= interestRate;
+    const filteredLoans = useMemo(() => {
+        return loanOptions.filter(loan => {
+            const title = t[loan.titleKey as keyof typeof t] as string;
+            const providerName = t[loan.providerKey as keyof typeof t] as string;
+            
+            const matchesSearch = searchTerm === '' || title.toLowerCase().includes(searchTerm.toLowerCase()) || providerName.toLowerCase().includes(searchTerm.toLowerCase());
+            const matchesLoanType = loanType === 'all' || loan.titleKey === loanType;
+            const matchesProvider = provider === 'all' || loan.providerKey === provider;
+            const matchesLocation = location === 'all' || loan.locationKey === location;
+            
+            const getNumericValue = (str: string) => {
+                const cleaned = str.replace(/[^0-9.]/g, '');
+                return parseFloat(cleaned);
+            }
 
-        const maxTenure = parseInt(loan.tenure.replace(/[^0-9]/g, ''));
-        const matchesTenure = tenure === 30 || maxTenure <= tenure;
+            const interestRateParts = loan.interestRate.split('-').map(part => getNumericValue(part.trim()));
+            const maxInterest = interestRateParts.length > 1 ? interestRateParts[1] : interestRateParts[0];
+            const matchesInterestRate = interestRate === 40 || maxInterest <= interestRate;
 
-        const maxAmount = parseInt(loan.maxAmount.replace(/[^0-9]/g, ''));
-        const matchesLoanAmount = loanAmount === 10000000 || maxAmount >= loanAmount;
+            const maxTenureYears = getNumericValue(loan.tenure);
+            const matchesTenure = tenure === 30 || maxTenureYears <= tenure;
 
-        return matchesSearch && matchesLoanType && matchesProvider && matchesLocation && matchesInterestRate && matchesTenure && matchesLoanAmount;
-    });
+            const maxLoanAmount = getNumericValue(loan.maxAmount) * (loan.maxAmount.toLowerCase().includes('crore') || loan.maxAmount.toLowerCase().includes('cr') ? 10000000 : (loan.maxAmount.toLowerCase().includes('lakh') ? 100000 : 1));
+            const matchesLoanAmount = loanAmount === 10000000 || maxLoanAmount >= loanAmount;
+
+            return matchesSearch && matchesLoanType && matchesProvider && matchesLocation && matchesInterestRate && matchesTenure && matchesLoanAmount;
+        });
+    }, [loanOptions, searchTerm, loanType, provider, location, interestRate, tenure, loanAmount, t]);
+
 
     return (
         <div className="flex flex-col gap-6">
@@ -164,15 +174,15 @@ export default function CompareLoansPage() {
 
                     <div className="grid gap-4 col-span-1 md:col-span-2 lg:col-span-3">
                         <div className="grid gap-2">
-                            <Label>{t.compareLoans_maxInterestRate}: {interestRate}%</Label>
+                            <Label>{t.compareLoans_maxInterestRate}: {interestRate === 40 ? t.all : `${interestRate}%`}</Label>
                             <Slider defaultValue={[interestRate]} max={40} step={1} onValueChange={(value) => setInterestRate(value[0])} />
                         </div>
                         <div className="grid gap-2">
-                            <Label>{t.compareLoans_maxTenure}: {tenure} {t.compareLoans_years}</Label>
+                            <Label>{t.compareLoans_maxTenure}: {tenure === 30 ? t.all : `${tenure} ${t.compareLoans_years}`}</Label>
                             <Slider defaultValue={[tenure]} max={30} step={1} onValueChange={(value) => setTenure(value[0])} />
                         </div>
                         <div className="grid gap-2">
-                            <Label>{t.compareLoans_maxLoanAmount}: ₹{loanAmount.toLocaleString()}</Label>
+                            <Label>{t.compareLoans_maxLoanAmount}: {loanAmount === 10000000 ? t.all : `₹${loanAmount.toLocaleString()}`}</Label>
                             <Slider defaultValue={[loanAmount]} min={100000} max={10000000} step={100000} onValueChange={(value) => setLoanAmount(value[0])} />
                         </div>
                     </div>
@@ -250,5 +260,3 @@ export default function CompareLoansPage() {
         </div>
     );
 }
-
-    
