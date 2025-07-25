@@ -55,9 +55,6 @@ export function AiAssistant() {
               <Bot className="h-6 w-6 text-primary" />
               <CardTitle className="text-lg">AI Financial Assistant</CardTitle>
             </div>
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
-              <X className="h-4 w-4" />
-            </Button>
           </CardHeader>
           <CardContent className="flex-grow">
             <ScrollArea className="h-72 pr-4">
