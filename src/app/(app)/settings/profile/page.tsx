@@ -83,7 +83,8 @@ export default function ProfilePage() {
                 <SelectContent>
                   <SelectItem value="en">English</SelectItem>
                   <SelectItem value="hi">Hindi</SelectItem>
-                  <SelectItem value="es">Spanish</SelectItem>
+                  <SelectItem value="ta">Tamil</SelectItem>
+                  <SelectItem value="mr">Marathi</SelectItem>
                 </SelectContent>
               </Select>
             </div>

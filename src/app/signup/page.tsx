@@ -71,9 +71,10 @@ export default function RegisterPage() {
                                 <SelectValue placeholder="Select language" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="en">English</SelectItem>
-                                <SelectItem value="hi">Hindi</SelectItem>
-                                <SelectItem value="es">Spanish</SelectItem>
+                                  <SelectItem value="en">English</SelectItem>
+                                  <SelectItem value="hi">Hindi</SelectItem>
+                                  <SelectItem value="ta">Tamil</SelectItem>
+                                  <SelectItem value="mr">Marathi</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -127,9 +128,10 @@ export default function RegisterPage() {
                                 <SelectValue placeholder="Select language" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="en">English</SelectItem>
-                                <SelectItem value="hi">Hindi</SelectItem>
-                                <SelectItem value="es">Spanish</SelectItem>
+                                  <SelectItem value="en">English</SelectItem>
+                                  <SelectItem value="hi">Hindi</SelectItem>
+                                  <SelectItem value="ta">Tamil</SelectItem>
+                                  <SelectItem value="mr">Marathi</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
