@@ -17,7 +17,7 @@ export default function LoansPage() {
 
   const loanOptions = [
     { bankKey: 'provider_nirmanBank', interest: '8.5%', tenure: '20 Years', processingFee: '0.5%', typeKey: 'loanType_home', logo: 'landmark' },
-    { bankKey: 'provider_gatiFinance', interest: '10.2%', tenure: '7 Years', processingFee: '1.0%', typeKey: 'loanType_car', logo: 'car' },
+    { bankKey: 'provider_gatiFinance', interest: '10.2%', tenure: '7 Years', processingFee: '1.0%', typeKey: 'loanType_vehicle', logo: 'car' },
     { bankKey: 'provider_avasarCapital', interest: '12.5%', tenure: '5 Years', processingFee: '2.0%', typeKey: 'loanType_personal', logo: 'user' },
     { bankKey: 'provider_shikshaCorp', interest: '9.1%', tenure: '10 Years', processingFee: '0.25%', typeKey: 'loanType_education', logo: 'book-open' },
     { bankKey: 'provider_vyaparSolutions', interest: '11.8%', tenure: '5 Years', processingFee: '1.5%', typeKey: 'loanType_business', logo: 'briefcase' },
@@ -41,10 +41,15 @@ export default function LoansPage() {
                   <SelectValue placeholder={t.loans_selectLoanType} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="personal">{t.loanType_personal}</SelectItem>
+                  <SelectItem value="gold">{t.loanType_gold}</SelectItem>
                   <SelectItem value="home">{t.loanType_home}</SelectItem>
-                  <SelectItem value="car">{t.loanType_car}</SelectItem>
                   <SelectItem value="education">{t.loanType_education}</SelectItem>
+                  <SelectItem value="personal">{t.loanType_personal}</SelectItem>
+                  <SelectItem value="business">{t.loanType_business}</SelectItem>
+                  <SelectItem value="vehicle">{t.loanType_vehicle}</SelectItem>
+                  <SelectItem value="agriculture">{t.loanType_agriculture}</SelectItem>
+                  <SelectItem value="loan-against-property">{t.loanType_loanAgainstProperty}</SelectItem>
+                  <SelectItem value="microfinance">{t.loanType_microfinance}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -99,5 +104,3 @@ export default function LoansPage() {
     </div>
   );
 }
-
-    
