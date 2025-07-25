@@ -12,31 +12,31 @@ const loanOptions = [
         title: 'Gold Loan',
         description: 'Interest Rate: 7.5% - 12.5% Max Amount: Up to $50,000 Tenure: 6 months - 3 years Eligibility: Minimal documentation, based on gold value',
         image: 'https://placehold.co/300x200.png',
-        hint: 'gold coins'
+        hint: 'gold bars'
     },
     {
         title: 'Home Loan',
         description: "Interest Rate: 6.5% - 9.5% Max Amount: Up to $500,000 Tenure: Up to 30 years Eligibility: Based on income, credit score, and property value",
         image: 'https://placehold.co/300x200.png',
-        hint: 'house keys'
+        hint: 'modern house'
     },
     {
         title: 'Education Loan',
         description: "Interest Rate: 8.0% - 11.0% Max Amount: Up to $100,000 Tenure: Up to 15 years Eligibility: Based on academic record and co-applicant's income",
         image: 'https://placehold.co/300x200.png',
-        hint: 'graduation cap'
+        hint: 'student graduation'
     },
     {
         title: 'Personal Loan',
         description: 'Interest Rate: 10.0% - 20.0% Max Amount: Up to $50,000 Tenure: 1 - 5 years Eligibility: Based on income and credit score',
         image: 'https://placehold.co/300x200.png',
-        hint: 'personal finance'
+        hint: 'happy person'
     },
     {
         title: 'Business Loan',
         description: 'Interest Rate: 12.0% - 25.0% Max Amount: Up to $250,000 Tenure: 1 - 10 years Eligibility: Based on business plan and financial history',
         image: 'https://placehold.co/300x200.png',
-        hint: 'office building'
+        hint: 'small business'
     },
     {
         title: 'Vehicle Loan',
