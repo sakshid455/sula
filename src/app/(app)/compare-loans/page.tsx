@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,117 +12,30 @@ import Image from 'next/image';
 import { Search } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { getLoanOptionsAction } from '@/lib/actions';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const loanOptions = [
-    {
-        titleKey: 'loanType_home',
-        providerKey: 'provider_sbi',
-        interestRate: '8.5% - 9.85%',
-        maxAmount: 'Up to ₹10,00,00,000',
-        tenure: 'Up to 30 years',
-        eligibility: 'Based on income, credit score, and property value. Salaried and self-employed eligible.',
-        documents: 'Income proof, Property documents, Credit report, KYC documents.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'modern house',
-        locationKey: 'location_national'
-    },
-    {
-        titleKey: 'loanType_personal',
-        providerKey: 'provider_hdfc',
-        interestRate: '10.5% - 21.0%',
-        maxAmount: 'Up to ₹40,00,000',
-        tenure: '1 - 5 years',
-        eligibility: 'Based on income and credit score. Salaried individuals preferred.',
-        documents: 'ID proof, Address proof, Bank statements, Salary slips.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'happy person',
-        locationKey: 'location_national'
-    },
-    {
-        titleKey: 'loanType_vehicle',
-        providerKey: 'provider_icici',
-        interestRate: '9.0% - 12.75%',
-        maxAmount: 'Up to 100% of ex-showroom price',
-        tenure: '1 - 7 years',
-        eligibility: 'Based on income and credit score.',
-        documents: 'Proforma invoice, Income proof, ID and address proof.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'new car',
-        locationKey: 'location_national'
-    },
-    {
-        titleKey: 'loanType_education',
-        providerKey: 'provider_pnb',
-        interestRate: '8.2% - 11.25%',
-        maxAmount: 'Up to ₹1,50,00,000',
-        tenure: 'Up to 15 years',
-        eligibility: 'Based on academic record and co-applicant\'s income.',
-        documents: 'Admission letter, Fee structure, Co-applicant income proof.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'student graduation',
-        locationKey: 'location_national'
-    },
-     {
-        titleKey: 'loanType_business',
-        providerKey: 'provider_axis',
-        interestRate: '11.0% - 22.0%',
-        maxAmount: 'Up to ₹50,00,000',
-        tenure: '1 - 5 years',
-        eligibility: 'Based on business plan and financial history. Minimum 3 years in operation.',
-        documents: 'Business registration, Financial statements, Tax returns, KYC of promoters.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'small business',
-        locationKey: 'location_national'
-    },
-    {
-        titleKey: 'loanType_gold',
-        providerKey: 'provider_bob',
-        interestRate: '7.8% - 9.5%',
-        maxAmount: 'Up to ₹50,00,000',
-        tenure: 'Up to 3 years',
-        eligibility: 'Minimal documentation, based on gold value. Must be over 18.',
-        documents: 'ID proof, Address proof, Gold items.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'gold bars',
-        locationKey: 'location_national'
-    },
-    {
-        titleKey: 'loanType_home',
-        providerKey: 'provider_canara',
-        interestRate: '8.4% - 10.35%',
-        maxAmount: 'Need-based',
-        tenure: 'Up to 30 years',
-        eligibility: 'Resident Indian, good credit score, stable income source.',
-        documents: 'Application form, KYC, Income proof, Property documents.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'family home',
-        locationKey: 'location_national'
-    },
-    {
-        titleKey: 'loanType_personal',
-        providerKey: 'provider_kotak',
-        interestRate: '10.99% onwards',
-        maxAmount: 'Up to ₹25,00,000',
-        tenure: '1 - 5 years',
-        eligibility: 'Salaried individuals with a minimum monthly income.',
-        documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'shopping bags',
-        locationKey: 'location_national'
-    },
-];
+interface LoanOption {
+    titleKey: string;
+    providerKey: string;
+    interestRate: string;
+    maxAmount: string;
+    tenure: string;
+    eligibility: string;
+    documents: string;
+    applicationUrl: string;
+    image: string;
+    hint: string;
+    locationKey: string;
+}
 
 export default function CompareLoansPage() {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
+
+    const [loanOptions, setLoanOptions] = useState<LoanOption[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     const [searchTerm, setSearchTerm] = useState('');
     const [loanType, setLoanType] = useState('all');
@@ -131,6 +44,21 @@ export default function CompareLoansPage() {
     const [interestRate, setInterestRate] = useState(40);
     const [tenure, setTenure] = useState(30);
     const [loanAmount, setLoanAmount] = useState(1000000);
+
+    useEffect(() => {
+        async function fetchLoanOptions() {
+            setIsLoading(true);
+            setError(null);
+            const result = await getLoanOptionsAction({});
+            if (result.success && result.data) {
+                setLoanOptions(result.data.loans);
+            } else {
+                setError(result.error || 'Failed to fetch loan options.');
+            }
+            setIsLoading(false);
+        }
+        fetchLoanOptions();
+    }, []);
 
     const filteredLoans = loanOptions.filter(loan => {
         const title = t[loan.titleKey as keyof typeof t] as string;
@@ -243,7 +171,36 @@ export default function CompareLoansPage() {
             <div>
                 <h2 className="text-xl font-bold font-headline mb-4">{t.compareLoans_loanOptions}</h2>
                 <div className="grid gap-6 md:grid-cols-1">
-                    {filteredLoans.length > 0 ? filteredLoans.map((loan, index) => (
+                    {isLoading ? (
+                         Array.from({ length: 3 }).map((_, index) => (
+                            <Card key={index} className="flex flex-col md:flex-row items-stretch">
+                                <div className="md:w-1/3 p-6 pr-0">
+                                     <Skeleton className="w-full h-full object-cover rounded-md min-h-[200px]" />
+                                </div>
+                                <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
+                                    <div>
+                                        <Skeleton className="h-6 w-3/4 mb-4" />
+                                        <div className="space-y-2">
+                                            <Skeleton className="h-4 w-1/2" />
+                                            <Skeleton className="h-4 w-1/2" />
+                                            <Skeleton className="h-4 w-1/2" />
+                                        </div>
+                                        <Skeleton className="h-10 w-full mt-4" />
+                                         <Skeleton className="h-10 w-full mt-2" />
+                                    </div>
+                                    <CardFooter className="p-0">
+                                         <Skeleton className="h-10 w-24" />
+                                    </CardFooter>
+                                </CardContent>
+                            </Card>
+                        ))
+                    ) : error ? (
+                        <Card>
+                           <CardContent className="p-6 text-center text-destructive">
+                                <p>{error}</p>
+                            </CardContent>
+                        </Card>
+                    ) : filteredLoans.length > 0 ? filteredLoans.map((loan, index) => (
                         <Card key={index} className="flex flex-col md:flex-row items-stretch">
                             <div className="md:w-1/3 p-6 pr-0">
                                 <Image src={loan.image} alt={t[loan.titleKey as keyof typeof t] as string} width={300} height={200} className="w-full h-full object-cover rounded-md" data-ai-hint={loan.hint} />

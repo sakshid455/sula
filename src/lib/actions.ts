@@ -5,6 +5,7 @@ import { getCreditScoreImprovementTips, type CreditScoreImprovementTipsInput, ty
 import { getAssistantResponse, type AssistantInput, type AssistantOutput } from '@/ai/flows/assistant-flow';
 import { textToSpeech, type TextToSpeechInput, type TextToSpeechOutput } from '@/ai/flows/text-to-speech-flow';
 import { getCreditScore, type GetCreditScoreInput, type GetCreditScoreOutput } from '@/ai/flows/get-credit-score-flow';
+import { getLoanOptions, type GetLoanOptionsInput, type GetLoanOptionsOutput } from '@/ai/flows/get-loan-options-flow';
 
 
 export async function getCreditScoreImprovementTipsAction(
@@ -65,4 +66,19 @@ export async function getCreditScoreAction(
     console.error(e);
     return { success: false, error: e.message || 'Failed to get credit score from the API.' };
   }
+}
+
+export async function getLoanOptionsAction(
+  input: GetLoanOptionsInput
+): Promise<{ success: boolean; data?: GetLoanOptionsOutput; error?: string }> {
+    try {
+        const output = await getLoanOptions(input);
+        if (!output || !output.loans) {
+            return { success: false, error: 'Could not get a response. Please try again.' };
+        }
+        return { success: true, data: output };
+    } catch (e: any) {
+        console.error(e);
+        return { success: false, error: e.message || 'Failed to get loan options from the API.' };
+    }
 }

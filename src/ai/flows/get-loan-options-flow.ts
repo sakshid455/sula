@@ -1,0 +1,192 @@
+
+'use server';
+
+/**
+ * @fileOverview A flow for fetching loan options from various providers.
+ * 
+ * - getLoanOptions - A function that fetches available loan options.
+ * - GetLoanOptionsInput - The input type for the getLoanOptions function.
+ * - GetLoanOptionsOutput - The return type for the getLoanOptions function.
+ */
+
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
+
+const GetLoanOptionsInputSchema = z.object({
+  // In the future, we can add filters like loanType, amount, etc.
+});
+export type GetLoanOptionsInput = z.infer<typeof GetLoanOptionsInputSchema>;
+
+const LoanOptionSchema = z.object({
+    titleKey: z.string(),
+    providerKey: z.string(),
+    interestRate: z.string(),
+    maxAmount: z.string(),
+    tenure: z.string(),
+    eligibility: z.string(),
+    documents: z.string(),
+    applicationUrl: z.string(),
+    image: z.string(),
+    hint: z.string(),
+    locationKey: z.string(),
+});
+
+const GetLoanOptionsOutputSchema = z.object({
+  loans: z.array(LoanOptionSchema).describe('A list of available loan options.'),
+});
+export type GetLoanOptionsOutput = z.infer<typeof GetLoanOptionsOutputSchema>;
+
+
+const getLoanOptionsFromApi = ai.defineTool(
+  {
+    name: 'getLoanOptionsFromApi',
+    description: "Fetches available loan options from various providers.",
+    inputSchema: GetLoanOptionsInputSchema,
+    outputSchema: GetLoanOptionsOutputSchema,
+  },
+  async (input) => {
+    // In a real application, this would make parallel calls to different bank APIs.
+    // For this example, we are returning a mock, static list.
+    console.log(`Fetching loan options with input: ${JSON.stringify(input)}`);
+    return {
+      loans: [
+        {
+            titleKey: 'loanType_home',
+            providerKey: 'provider_sbi',
+            interestRate: '8.5% - 9.85%',
+            maxAmount: 'Up to ₹10,00,00,000',
+            tenure: 'Up to 30 years',
+            eligibility: 'Based on income, credit score, and property value. Salaried and self-employed eligible.',
+            documents: 'Income proof, Property documents, Credit report, KYC documents.',
+            applicationUrl: 'https://homeloans.sbi/apply-now',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'modern house',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_personal',
+            providerKey: 'provider_hdfc',
+            interestRate: '10.5% - 21.0%',
+            maxAmount: 'Up to ₹40,00,000',
+            tenure: '1 - 5 years',
+            eligibility: 'Based on income and credit score. Salaried individuals preferred.',
+            documents: 'ID proof, Address proof, Bank statements, Salary slips.',
+            applicationUrl: 'https://www.hdfcbank.com/personal/borrow/popular-loans/personal-loan',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'happy person',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_vehicle',
+            providerKey: 'provider_icici',
+            interestRate: '9.0% - 12.75%',
+            maxAmount: 'Up to 100% of ex-showroom price',
+            tenure: '1 - 7 years',
+            eligibility: 'Based on income and credit score.',
+            documents: 'Proforma invoice, Income proof, ID and address proof.',
+            applicationUrl: 'https://www.icicibank.com/personal-banking/loans/car-loan',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'new car',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_education',
+            providerKey: 'provider_pnb',
+            interestRate: '8.2% - 11.25%',
+            maxAmount: 'Up to ₹1,50,00,000',
+            tenure: 'Up to 15 years',
+            eligibility: 'Based on academic record and co-applicant\'s income.',
+            documents: 'Admission letter, Fee structure, Co-applicant income proof.',
+            applicationUrl: 'https://www.pnbindia.in/education-loan.html',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'student graduation',
+            locationKey: 'location_national'
+        },
+         {
+            titleKey: 'loanType_business',
+            providerKey: 'provider_axis',
+            interestRate: '11.0% - 22.0%',
+            maxAmount: 'Up to ₹50,00,000',
+            tenure: '1 - 5 years',
+            eligibility: 'Based on business plan and financial history. Minimum 3 years in operation.',
+            documents: 'Business registration, Financial statements, Tax returns, KYC of promoters.',
+            applicationUrl: 'https://www.axisbank.com/business-banking/loans/business-loan/features-benefits',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'small business',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_gold',
+            providerKey: 'provider_bob',
+            interestRate: '7.8% - 9.5%',
+            maxAmount: 'Up to ₹50,00,000',
+            tenure: 'Up to 3 years',
+            eligibility: 'Minimal documentation, based on gold value. Must be over 18.',
+            documents: 'ID proof, Address proof, Gold items.',
+            applicationUrl: 'https://www.bankofbaroda.in/personal-banking/loans/gold-loan',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'gold bars',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_home',
+            providerKey: 'provider_canara',
+            interestRate: '8.4% - 10.35%',
+            maxAmount: 'Need-based',
+            tenure: 'Up to 30 years',
+            eligibility: 'Resident Indian, good credit score, stable income source.',
+            documents: 'Application form, KYC, Income proof, Property documents.',
+            applicationUrl: 'https://canarabank.com/loans/retail-loans/housing-loan',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'family home',
+            locationKey: 'location_national'
+        },
+        {
+            titleKey: 'loanType_personal',
+            providerKey: 'provider_kotak',
+            interestRate: '10.99% onwards',
+            maxAmount: 'Up to ₹25,00,000',
+            tenure: '1 - 5 years',
+            eligibility: 'Salaried individuals with a minimum monthly income.',
+            documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
+            applicationUrl: 'https://www.kotak.com/en/personal-banking/loans/personal-loan.html',
+            image: 'https://placehold.co/300x200.png',
+            hint: 'shopping bags',
+            locationKey: 'location_national'
+        },
+    ],
+    };
+  }
+);
+
+
+const getLoanOptionsFlow = ai.defineFlow(
+    {
+        name: 'getLoanOptionsFlow',
+        inputSchema: GetLoanOptionsInputSchema,
+        outputSchema: GetLoanOptionsOutputSchema,
+    },
+    async (input) => {
+        const { output } = await ai.generate({
+            prompt: `Fetch all loan options based on the following criteria: ${JSON.stringify(input)}`,
+            tools: [getLoanOptionsFromApi],
+            toolChoice: "required",
+        });
+
+        if (!output) {
+            throw new Error('Could not fetch loan options.');
+        }
+
+        const toolResponse = output.toolResponses?.[0];
+        if (toolResponse?.name !== 'getLoanOptionsFromApi' || !toolResponse.output) {
+            throw new Error('Loan options tool did not return a valid response.');
+        }
+
+        return toolResponse.output as GetLoanOptionsOutput;
+    }
+);
+
+
+export async function getLoanOptions(input: GetLoanOptionsInput): Promise<GetLoanOptionsOutput> {
+  return getLoanOptionsFlow(input);
+}
