@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -55,17 +55,20 @@ function RegisterPageContent() {
   const setupRecaptcha = () => {
     if (!window.recaptchaVerifier) {
       window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-        size: 'invisible',
-        callback: (response: any) => {
+        'size': 'invisible',
+        'callback': (response: any) => {
           // reCAPTCHA solved
         },
       });
     }
   };
+  
+  useEffect(() => {
+    setupRecaptcha();
+  }, []);
 
   const handlePhoneSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    setupRecaptcha();
     try {
       const appVerifier = window.recaptchaVerifier;
       const result = await signInWithPhoneNumber(auth, `+${phone}`, appVerifier);
