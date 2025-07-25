@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useContext, useState } from 'react';
+import { useContext, useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,12 +11,28 @@ import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { getLoanOptionsAction } from '@/lib/actions';
+import { Skeleton } from '@/components/ui/skeleton';
+
+interface LoanOption {
+    titleKey: string;
+    providerKey: string;
+    interestRate: string;
+    maxAmount: string;
+    tenure: string;
+    eligibility: string;
+    documents: string;
+    applicationUrl: string;
+    image: string;
+    hint: string;
+    locationKey: string;
+}
 
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
     const hint = `${bankKey.replace('provider_', '')} logo`;
     return (
-        <Image 
-            src={`https://placehold.co/40x40.png`} 
+        <Image
+            src={`https://placehold.co/40x40.png`}
             alt={`${bankName} Logo`}
             width={40}
             height={40}
@@ -26,122 +42,43 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
     )
 };
 
-const allLoanOptions = [
-    { 
-      bankKey: 'provider_sbi', 
-      interest: '8.50% - 9.85%', 
-      tenure: 'Up to 30 Years', 
-      processingFee: '0.35%', 
-      typeKey: 'loanType_home', 
-      logo: 'home',
-      applicationUrl: 'https://homeloans.sbi/apply-now',
-      eligibility: 'Resident Indian, minimum age 18, good credit score.',
-      documents: 'ID, Address proof, Income proof, Property documents.'
-    },
-    { 
-      bankKey: 'provider_hdfc', 
-      interest: '9.40% - 9.95%', 
-      tenure: 'Up to 7 Years', 
-      processingFee: 'Up to 1.5%', 
-      typeKey: 'loanType_vehicle', 
-      logo: 'vehicle',
-      applicationUrl: 'https://www.hdfcbank.com/personal/borrow/popular-loans/new-car-loan/apply-online',
-      eligibility: 'Salaried or self-employed, minimum age 21, stable income.',
-      documents: 'ID, Address proof, Income proof, Vehicle quotation.'
-    },
-    { 
-      bankKey: 'provider_icici', 
-      interest: '10.75% onwards', 
-      tenure: '1 - 6 Years', 
-      processingFee: 'Up to 2.50%', 
-      typeKey: 'loanType_personal', 
-      logo: 'personal',
-      applicationUrl: 'https://www.icicibank.com/personal-banking/loans/personal-loan',
-      eligibility: 'Salaried individuals, minimum age 23, good credit history.',
-      documents: 'KYC documents, Salary slips, Bank statements.'
-    },
-    { 
-      bankKey: 'provider_pnb', 
-      interest: '8.55% onwards', 
-      tenure: 'Up to 15 Years', 
-      processingFee: '1.00%', 
-      typeKey: 'loanType_education', 
-      logo: 'education',
-      applicationUrl: 'https://www.pnbindia.in/education-loan.html',
-      eligibility: 'Indian national, secured admission in a recognized institution.',
-      documents: 'Admission letter, Fee structure, KYC of applicant and co-applicant.'
-    },
-    { 
-      bankKey: 'provider_axis', 
-      interest: '11.00% onwards', 
-      tenure: 'Up to 5 Years', 
-      processingFee: 'Up to 2.00%', 
-      typeKey: 'loanType_business', 
-      logo: 'business',
-      applicationUrl: 'https://www.axisbank.com/business-banking/loans/business-loan/features-benefits',
-      eligibility: 'Businesses with a minimum operational history, good financial standing.',
-      documents: 'Business registration, Financial statements, Tax returns.'
-    },
-    { 
-      bankKey: 'provider_bob', 
-      interest: '8.85% - 10.60%', 
-      tenure: 'Up to 30 Years', 
-      processingFee: 'Nil (for a limited time)', 
-      typeKey: 'loanType_home', 
-      logo: 'home',
-      applicationUrl: 'https://www.bankofbaroda.in/personal-banking/loans/home-loan',
-      eligibility: 'Resident/NRI, minimum age 21, regular income source.',
-      documents: 'Application form, KYC, Income proof, Property papers.'
-    },
-    { 
-      bankKey: 'provider_union', 
-      interest: '7.00% onwards', 
-      tenure: 'Up to 10 Years', 
-      processingFee: 'Varies', 
-      typeKey: 'loanType_agriculture', 
-      logo: 'agriculture',
-      applicationUrl: 'https://www.unionbankofindia.co.in/english/agri-loan.aspx',
-      eligibility: 'Farmers, individuals engaged in allied agricultural activities.',
-      documents: 'Land records, KYC, Proof of farming activity.'
-    },
-    { 
-      bankKey: 'provider_kotak', 
-      interest: '10.99% onwards', 
-      tenure: 'Up to 6 Years', 
-      processingFee: 'Up to 2.99%', 
-      typeKey: 'loanType_personal', 
-      logo: 'personal',
-      applicationUrl: 'https://www.kotak.com/en/personal-banking/loans/personal-loan.html',
-      eligibility: 'Salaried employee at MNC, public or private company, age 21-60.',
-      documents: 'ID proof, Address proof, Salary slips, Bank statements.'
-    },
-];
-
-type LoanOption = typeof allLoanOptions[0];
 
 export default function LoansPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
 
+  const [allLoanOptions, setAllLoanOptions] = useState<LoanOption[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
   const [loanType, setLoanType] = useState('all');
   const [loanAmount, setLoanAmount] = useState('');
   const [tenure, setTenure] = useState('');
   
-  const [filteredLoans, setFilteredLoans] = useState(allLoanOptions);
   const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const handleSearch = () => {
-    let loans = allLoanOptions;
-
-    if (loanType !== 'all') {
-      loans = loans.filter(loan => loan.typeKey.toLowerCase().includes(loanType.toLowerCase().split('_')[1]));
+  useEffect(() => {
+    async function fetchLoanOptions() {
+        setIsLoading(true);
+        setError(null);
+        const result = await getLoanOptionsAction({});
+        if (result.success && result.data) {
+            setAllLoanOptions(result.data.loans);
+        } else {
+            setError(result.error || 'Failed to fetch loan options.');
+        }
+        setIsLoading(false);
     }
-    // Note: We are not filtering by amount or tenure for now as the loan data is not structured for it.
-    // This can be added later if needed.
+    fetchLoanOptions();
+  }, []);
 
-    setFilteredLoans(loans);
-  };
+  const filteredLoans = useMemo(() => {
+      return allLoanOptions.filter(loan => {
+          if (loanType === 'all') return true;
+          return loan.titleKey === loanType;
+      });
+  }, [allLoanOptions, loanType]);
 
   const handleDetailsClick = (loan: LoanOption) => {
     setSelectedLoan(loan);
@@ -180,45 +117,83 @@ export default function LoansPage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="amount">{t.loans_loanAmount}</Label>
-              <Input id="amount" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
+              <Input id="amount" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} disabled />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="tenure">{t.loans_tenure}</Label>
-              <Input id="tenure" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} />
+              <Input id="tenure" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} disabled />
             </div>
             <div className="flex items-end">
-              <Button className="w-full" onClick={handleSearch}>{t.loans_searchLoans}</Button>
+              <Button className="w-full" disabled>{t.loans_searchLoans}</Button>
             </div>
           </div>
         </CardContent>
       </Card>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredLoans.map((loan, index) => (
+        {isLoading ? (
+             Array.from({ length: 6 }).map((_, index) => (
+                <Card key={index}>
+                    <CardHeader>
+                        <div className="flex items-start justify-between">
+                            <div>
+                                <Skeleton className="h-5 w-32 mb-2" />
+                                <Skeleton className="h-4 w-24" />
+                            </div>
+                            <Skeleton className="size-10 rounded-full" />
+                        </div>
+                    </CardHeader>
+                    <CardContent className="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <Skeleton className="h-4 w-full mb-2" />
+                            <Skeleton className="h-5 w-full" />
+                        </div>
+                        <div>
+                            <Skeleton className="h-4 w-full mb-2" />
+                            <Skeleton className="h-5 w-full" />
+                        </div>
+                        <div>
+                            <Skeleton className="h-4 w-full mb-2" />
+                            <Skeleton className="h-5 w-full" />
+                        </div>
+                    </CardContent>
+                    <CardFooter className="flex justify-end gap-2">
+                        <Skeleton className="h-10 w-20" />
+                        <Skeleton className="h-10 w-24" />
+                    </CardFooter>
+                </Card>
+            ))
+        ) : error ? (
+            <Card className="col-span-full">
+               <CardContent className="p-6 text-center text-destructive">
+                    <p>{error}</p>
+                </CardContent>
+            </Card>
+        ) : filteredLoans.map((loan, index) => (
           <Card key={index}>
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div>
-                  <CardTitle>{t[loan.bankKey as keyof typeof t]}</CardTitle>
-                  <CardDescription>{t[loan.typeKey as keyof typeof t]}</CardDescription>
+                  <CardTitle>{t[loan.providerKey as keyof typeof t]}</CardTitle>
+                  <CardDescription>{t[loan.titleKey as keyof typeof t]}</CardDescription>
                 </div>
                  <div className="p-2 bg-muted rounded-full">
-                    <BankLogo bankKey={loan.bankKey} bankName={t[loan.bankKey as keyof typeof t] as string} />
+                    <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
                   </div>
               </div>
             </CardHeader>
             <CardContent className="grid grid-cols-3 gap-4 text-center">
               <div>
                 <p className="text-sm text-muted-foreground">{t.loans_interestRate}</p>
-                <p className="font-semibold">{loan.interest}</p>
+                <p className="font-semibold">{loan.interestRate}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">{t.loans_maxTenure}</p>
                 <p className="font-semibold">{loan.tenure}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">{t.loans_fee}</p>
-                <p className="font-semibold">{loan.processingFee}</p>
+                <p className="text-sm text-muted-foreground">{t.compareLoans_maxAmount}</p>
+                <p className="font-semibold">{loan.maxAmount}</p>
               </div>
             </CardContent>
             <CardFooter className="flex justify-end gap-2">
@@ -234,7 +209,7 @@ export default function LoansPage() {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{selectedLoan ? `${t[selectedLoan.bankKey as keyof typeof t]} - ${t[selectedLoan.typeKey as keyof typeof t]}` : ''}</DialogTitle>
+            <DialogTitle>{selectedLoan ? `${t[selectedLoan.providerKey as keyof typeof t]} - ${t[selectedLoan.titleKey as keyof typeof t]}` : ''}</DialogTitle>
             <DialogDescription>
               Key details for the selected loan option.
             </DialogDescription>
@@ -243,15 +218,15 @@ export default function LoansPage() {
             <div className="grid gap-4 py-4 text-sm">
               <div className="grid grid-cols-[120px_1fr] items-center gap-4">
                 <Label className="text-right text-muted-foreground">{t.compareLoans_interestRate}</Label>
-                <span>{selectedLoan.interest}</span>
+                <span>{selectedLoan.interestRate}</span>
               </div>
               <div className="grid grid-cols-[120px_1fr] items-center gap-4">
                 <Label className="text-right text-muted-foreground">{t.loans_maxTenure}</Label>
                 <span>{selectedLoan.tenure}</span>
               </div>
-              <div className="grid grid-cols-[120px_1fr] items-center gap-4">
-                <Label className="text-right text-muted-foreground">{t.loans_fee}</Label>
-                <span>{selectedLoan.processingFee}</span>
+               <div className="grid grid-cols-[120px_1fr] items-center gap-4">
+                <Label className="text-right text-muted-foreground">{t.compareLoans_maxAmount}</Label>
+                <span>{selectedLoan.maxAmount}</span>
               </div>
               <div className="grid grid-cols-[120px_1fr] items-start gap-4">
                 <Label className="text-right text-muted-foreground">{t.compareLoans_eligibility}</Label>
