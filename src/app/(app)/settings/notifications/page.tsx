@@ -1,4 +1,6 @@
 
+'use client';
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -17,11 +19,12 @@ export default function NotificationsPage() {
       <Card>
         <CardHeader>
           <CardTitle>EMI Reminders</CardTitle>
+          <CardDescription>Customize the timing for your EMI payment reminders.</CardDescription>
         </CardHeader>
         <CardContent>
            <div className="grid max-w-md gap-2">
             <Label htmlFor="reminder-days">Remind me before</Label>
-            <Select>
+            <Select defaultValue="3">
               <SelectTrigger id="reminder-days">
                 <SelectValue placeholder="Select days" />
               </SelectTrigger>
@@ -39,7 +42,8 @@ export default function NotificationsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Notification Preferences</CardTitle>
+          <CardTitle>Notification Channels</CardTitle>
+          <CardDescription>Choose how you want to receive notifications.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center space-x-2">
@@ -60,19 +64,20 @@ export default function NotificationsPage() {
       <Card>
         <CardHeader>
             <CardTitle>Smart Alerts</CardTitle>
+            <CardDescription>Enable or disable automated alerts for important financial events.</CardDescription>
         </CardHeader>
         <CardContent className="divide-y">
             <div className="flex items-center justify-between py-4">
                 <div>
                     <p className="font-medium">Upcoming EMI Due Dates</p>
-                    <p className="text-sm text-muted-foreground">Get notified 2 days before your EMI due date.</p>
+                    <p className="text-sm text-muted-foreground">Get notified before your EMI due date.</p>
                 </div>
                 <Switch defaultChecked/>
             </div>
             <div className="flex items-center justify-between py-4">
                 <div>
                     <p className="font-medium">Scheme Application Deadlines</p>
-                    <p className="text-sm text-muted-foreground">Stay informed about deadlines for government scheme applications.</p>
+                    <p className="text-sm text-muted-foreground">Stay informed about deadlines for government schemes.</p>
                 </div>
                 <Switch defaultChecked/>
             </div>
@@ -85,8 +90,8 @@ export default function NotificationsPage() {
             </div>
              <div className="flex items-center justify-between py-4">
                 <div>
-                    <p className="font-medium">New Relevant Financial Schemes</p>
-                    <p className="text-sm text-muted-foreground">Discover new financial schemes relevant to your profile.</p>
+                    <p className="font-medium">New Relevant Schemes/Loans</p>
+                    <p className="text-sm text-muted-foreground">Discover new financial products relevant to your profile.</p>
                 </div>
                 <Switch defaultChecked/>
             </div>
