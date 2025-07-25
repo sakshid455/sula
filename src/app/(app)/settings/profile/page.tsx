@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useContext } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -10,10 +10,80 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { useAuth } from '@/context/auth-context';
+import { useToast } from '@/hooks/use-toast';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 export default function ProfilePage() {
   const { language, setLanguage } = useContext(LanguageContext);
   const t = translations[language];
+  const { user, loading } = useAuth();
+  const { toast } = useToast();
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [age, setAge] = useState('');
+  const [income, setIncome] = useState('');
+  const [profession, setProfession] = useState('');
+  const [location, setLocation] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      const fetchUserData = async () => {
+        const userDocRef = doc(db, 'users', user.uid);
+        const userDoc = await getDoc(userDocRef);
+        if (userDoc.exists()) {
+          const data = userDoc.data();
+          setName(data.name || user.displayName || '');
+          setPhone(data.phone || user.phoneNumber || '');
+          setAge(data.age || '');
+          setIncome(data.income || '');
+          setProfession(data.profession || '');
+          setLocation(data.location || '');
+          if (data.language) {
+            setLanguage(data.language);
+          }
+        }
+      };
+      fetchUserData();
+    }
+  }, [user, setLanguage]);
+
+  const handleSaveChanges = async () => {
+    if (!user) return;
+    setIsSaving(true);
+    try {
+      const userDocRef = doc(db, 'users', user.uid);
+      await setDoc(userDocRef, {
+        name,
+        phone,
+        age,
+        income,
+        profession,
+        location,
+        language
+      }, { merge: true });
+
+      toast({
+        title: 'Profile Updated',
+        description: 'Your changes have been saved successfully.',
+      });
+    } catch (error: any) {
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to save changes. Please try again.',
+      });
+    }
+    setIsSaving(false);
+  };
+
+
+  if (loading) {
+    return <div>Loading...</div>
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -28,12 +98,12 @@ export default function ProfilePage() {
         </CardHeader>
         <CardContent className="flex items-center gap-4">
           <Avatar className="h-20 w-20">
-            <AvatarImage src="https://placehold.co/80x80" alt="User Avatar" />
-            <AvatarFallback>U</AvatarFallback>
+            <AvatarImage src={user?.photoURL || "https://placehold.co/80x80"} alt="User Avatar" />
+            <AvatarFallback>{user?.email?.[0].toUpperCase() || 'U'}</AvatarFallback>
           </Avatar>
           <div className="flex gap-2">
-            <Button>{t.profile_uploadNew}</Button>
-            <Button variant="outline">{t.profile_remove}</Button>
+            <Button disabled>{t.profile_uploadNew}</Button>
+            <Button variant="outline" disabled>{t.profile_remove}</Button>
           </div>
         </CardContent>
       </Card>
@@ -46,27 +116,27 @@ export default function ProfilePage() {
         <CardContent className="grid gap-6 md:grid-cols-2">
            <div className="grid gap-2">
               <Label htmlFor="name">{t.profile_fullName}</Label>
-              <Input id="name" placeholder={t.profile_fullName} defaultValue="Alex Doe" />
+              <Input id="name" placeholder={t.profile_fullName} value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="email">{t.profile_email}</Label>
-              <Input id="email" type="email" placeholder="m@example.com" defaultValue="alex.doe@example.com" />
+              <Input id="email" type="email" placeholder="m@example.com" value={user?.email || ''} disabled />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="phone">{t.profile_phone}</Label>
-              <Input id="phone" type="tel" placeholder={t.profile_phone} defaultValue="+1 234 567 890" />
+              <Input id="phone" type="tel" placeholder={t.profile_phone} value={phone} onChange={(e) => setPhone(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="age">{t.profile_age}</Label>
-              <Input id="age" type="number" placeholder="e.g., 30" defaultValue="32" />
+              <Input id="age" type="number" placeholder="e.g., 30" value={age} onChange={(e) => setAge(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="income">{t.profile_annualIncome}</Label>
-              <Input id="income" type="number" placeholder="e.g., 500000" defaultValue="750000" />
+              <Input id="income" type="number" placeholder="e.g., 500000" value={income} onChange={(e) => setIncome(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="profession">{t.profile_profession}</Label>
-              <Select defaultValue="salaried">
+              <Select value={profession} onValueChange={setProfession}>
                 <SelectTrigger id="profession">
                   <SelectValue placeholder={t.profile_selectProfession} />
                 </SelectTrigger>
@@ -80,7 +150,7 @@ export default function ProfilePage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="location">{t.profile_location}</Label>
-              <Input id="location" placeholder="e.g., New York" defaultValue="San Francisco" />
+              <Input id="location" placeholder="e.g., New York" value={location} onChange={(e) => setLocation(e.target.value)} />
             </div>
              <div className="grid gap-2">
               <Label htmlFor="language">{t.profile_language}</Label>
@@ -100,7 +170,7 @@ export default function ProfilePage() {
       </Card>
 
       <div className="flex justify-end">
-        <Button>{t.saveChanges}</Button>
+        <Button onClick={handleSaveChanges} disabled={isSaving}>{isSaving ? 'Saving...' : t.saveChanges}</Button>
       </div>
     </div>
   )

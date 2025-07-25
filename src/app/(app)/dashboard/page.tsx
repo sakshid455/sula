@@ -21,10 +21,10 @@ export default function DashboardPage() {
     { id: 'L003', name: t.personalLoan, principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
   ];
 
-  const [loanAmount, setLoanAmount] = useState('');
-  const [interestRate, setInterestRate] = useState('');
-  const [loanTenure, setLoanTenure] = useState('');
-  const [emi, setEmi] = useState<string | null>(null);
+  const [loanAmount, setLoanAmount] = useState('500000');
+  const [interestRate, setInterestRate] = useState('8.5');
+  const [loanTenure, setLoanTenure] = useState('5');
+  const [emi, setEmi] = useState<string | null>('10255.65');
 
   const calculateEmi = () => {
     const p = parseFloat(loanAmount);
