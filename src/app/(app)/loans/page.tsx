@@ -28,16 +28,31 @@ interface LoanOption {
     locationKey: string;
 }
 
+const bankLogos: { [key: string]: string } = {
+    provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
+    provider_hdfc: 'https://upload.wikimedia.org/wikipedia/commons/3/3e/HDFC_Bank_logo.svg',
+    provider_icici: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/ICICI_Bank_Logo.svg',
+    provider_pnb: 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Punjab_National_Bank_logo.svg',
+    provider_axis: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Axis_Bank_logo.svg',
+    provider_bob: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Bank_of_Baroda_logo.svg',
+    provider_canara: 'https://upload.wikimedia.org/wikipedia/en/3/31/Canara_Bank_logo.svg',
+    provider_kotak: 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Kotak_Mahindra_Bank_logo.svg',
+    provider_bandhan: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Bandhan_Bank_logo.svg',
+    provider_bajaj: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Bajaj_Finserv_Logo.svg'
+};
+
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
+    const logoUrl = bankLogos[bankKey] || 'https://placehold.co/40x40.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
     return (
         <Image
-            src={`https://placehold.co/40x40.png`}
+            src={logoUrl}
             alt={`${bankName} Logo`}
             width={40}
             height={40}
-            className="rounded-full"
+            className="rounded-full object-contain"
             data-ai-hint={hint}
+            unoptimized // Required for SVG logos from external URLs
         />
     )
 };
