@@ -3,17 +3,16 @@
 
 import { useContext, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Volume2, Loader2, BookOpen } from "lucide-react"
+import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Loader2 } from "lucide-react"
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Button } from '@/components/ui/button';
-import { textToSpeechAction, getAssistantResponseAction } from '@/lib/actions';
+import { getAssistantResponseAction } from '@/lib/actions';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog"
 
@@ -26,26 +25,11 @@ interface LearnItem {
 export default function LearnPage() {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
-    const [audioUrl, setAudioUrl] = useState<string | null>(null);
-    const [loadingAudio, setLoadingAudio] = useState<string | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [selectedTopic, setSelectedTopic] = useState<LearnItem | null>(null);
     const [detailedExplanation, setDetailedExplanation] = useState<string>('');
     const [isLoadingExplanation, setIsLoadingExplanation] = useState(false);
     
-    const handleListen = async (title: string, description: string) => {
-        setLoadingAudio(title);
-        setAudioUrl(null);
-        const textToRead = `${title}. ${description}`;
-        const result = await textToSpeechAction({ text: textToRead });
-        if(result.success && result.data?.audioDataUri) {
-            setAudioUrl(result.data.audioDataUri);
-        } else {
-            console.error("Failed to generate audio:", result.error);
-        }
-        setLoadingAudio(null);
-    };
-
     const handleCardClick = async (item: LearnItem) => {
         setSelectedTopic(item);
         setIsDialogOpen(true);
@@ -145,12 +129,6 @@ export default function LearnPage() {
                 <CardTitle className="text-lg mb-2">{item.title}</CardTitle>
                 <CardDescription>{item.description}</CardDescription>
             </CardContent>
-             <div className="p-6 pt-0">
-                <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); handleListen(item.title, item.description); }} disabled={loadingAudio === item.title}>
-                    {loadingAudio === item.title ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                    {loadingAudio === item.title ? t.loading : t.listen}
-                </Button>
-            </div>
         </Card>
     );
 
@@ -160,12 +138,6 @@ export default function LearnPage() {
                 <h1 className="text-3xl font-bold font-headline">{t.learn_title}</h1>
                 <p className="text-muted-foreground">{t.learn_description}</p>
             </div>
-            
-            {audioUrl && (
-                <div className="my-4">
-                    <audio src={audioUrl} controls autoPlay className="w-full" />
-                </div>
-            )}
 
             <div>
                 <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_understandingLoans}</h2>
