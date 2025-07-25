@@ -33,12 +33,14 @@ export default function LoansPage() {
   const t = translations[language];
 
   const loanOptions = [
-    { bankKey: 'provider_nirmanBank', interest: '8.5%', tenure: '20 Years', processingFee: '0.5%', typeKey: 'loanType_home', logo: 'landmark' },
-    { bankKey: 'provider_gatiFinance', interest: '10.2%', tenure: '7 Years', processingFee: '1.0%', typeKey: 'loanType_vehicle', logo: 'car' },
-    { bankKey: 'provider_avasarCapital', interest: '12.5%', tenure: '5 Years', processingFee: '2.0%', typeKey: 'loanType_personal', logo: 'user' },
-    { bankKey: 'provider_shikshaCorp', interest: '9.1%', tenure: '10 Years', processingFee: '0.25%', typeKey: 'loanType_education', logo: 'book-open' },
-    { bankKey: 'provider_vyaparSolutions', interest: '11.8%', tenure: '5 Years', processingFee: '1.5%', typeKey: 'loanType_business', logo: 'briefcase' },
-    { bankKey: 'provider_nirmanBank', interest: '11.5%', tenure: '3 Years', processingFee: '1.75%', typeKey: 'loanType_personal', logo: 'landmark' },
+    { bankKey: 'provider_sbi', interest: '8.5%', tenure: '20 Years', processingFee: '0.5%', typeKey: 'loanType_home', logo: 'landmark' },
+    { bankKey: 'provider_hdfc', interest: '10.2%', tenure: '7 Years', processingFee: '1.0%', typeKey: 'loanType_vehicle', logo: 'car' },
+    { bankKey: 'provider_icici', interest: '12.5%', tenure: '5 Years', processingFee: '2.0%', typeKey: 'loanType_personal', logo: 'user' },
+    { bankKey: 'provider_pnb', interest: '9.1%', tenure: '10 Years', processingFee: '0.25%', typeKey: 'loanType_education', logo: 'book-open' },
+    { bankKey: 'provider_axis', interest: '11.8%', tenure: '5 Years', processingFee: '1.5%', typeKey: 'loanType_business', logo: 'briefcase' },
+    { bankKey: 'provider_bob', interest: '11.5%', tenure: '3 Years', processingFee: '1.75%', typeKey: 'loanType_personal', logo: 'landmark' },
+    { bankKey: 'provider_union', interest: '8.7%', tenure: '25 Years', processingFee: '0.45%', typeKey: 'loanType_home', logo: 'landmark' },
+    { bankKey: 'provider_kotak', interest: '10.99%', tenure: '5 Years', processingFee: '1.25%', typeKey: 'loanType_personal', logo: 'user' },
   ];
 
   return (
