@@ -52,8 +52,8 @@ export default function DashboardPage() {
             className="rounded-lg"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center items-start p-12">
-            <h1 className="text-4xl font-bold font-headline text-white shadow-lg">Welcome to your Financial Dashboard</h1>
-            <p className="text-lg text-white/90 mt-2 shadow-md">All your financial needs, in one place.</p>
+            <h1 className="text-4xl font-bold font-headline text-white shadow-lg">{t.appName}</h1>
+            <p className="text-lg text-white/90 mt-2 shadow-md">{t.login_signInToContinue}</p>
         </div>
       </Card>
       
