@@ -20,11 +20,13 @@ import {
   LineChart,
   GitCompareArrows,
   Wallet,
-  Sparkles
+  Sparkles,
+  Languages,
 } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export function MainSidebar() {
   const pathname = usePathname();
@@ -68,6 +70,22 @@ export function MainSidebar() {
       <SidebarFooter>
         <SidebarSeparator />
         <SidebarMenu>
+          <SidebarMenuItem>
+            <div className="w-full flex items-center gap-2 text-sm text-sidebar-foreground p-2 rounded-md hover:bg-sidebar-accent">
+                <Languages className="size-4 shrink-0" />
+                <Select defaultValue="en">
+                    <SelectTrigger className="w-full border-none bg-transparent focus:ring-0 focus:ring-offset-0 h-auto p-0">
+                        <SelectValue placeholder="Language" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="en">English</SelectItem>
+                        <SelectItem value="hi">Hindi</SelectItem>
+                        <SelectItem value="ta">Tamil</SelectItem>
+                        <SelectItem value="mr">Marathi</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+          </SidebarMenuItem>
           <SidebarMenuItem>
              <Link href="/settings" className="w-full">
                 <SidebarMenuButton 
