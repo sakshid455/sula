@@ -38,27 +38,27 @@ export default function ProfilePage() {
         <CardContent className="grid gap-6 md:grid-cols-2">
            <div className="grid gap-2">
               <Label htmlFor="name">Full Name</Label>
-              <Input id="name" placeholder="Enter your full name" />
+              <Input id="name" placeholder="Enter your full name" defaultValue="Alex Doe" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" />
+              <Input id="email" type="email" placeholder="m@example.com" defaultValue="alex.doe@example.com" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="phone">Phone Number</Label>
-              <Input id="phone" type="tel" placeholder="Enter phone number" />
+              <Input id="phone" type="tel" placeholder="Enter phone number" defaultValue="+1 234 567 890" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="age">Age</Label>
-              <Input id="age" type="number" placeholder="e.g., 30" />
+              <Input id="age" type="number" placeholder="e.g., 30" defaultValue="32" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="income">Annual Income (₹)</Label>
-              <Input id="income" type="number" placeholder="e.g., 500000" />
+              <Input id="income" type="number" placeholder="e.g., 500000" defaultValue="750000" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="profession">Profession</Label>
-              <Select>
+              <Select defaultValue="salaried">
                 <SelectTrigger id="profession">
                   <SelectValue placeholder="Select profession" />
                 </SelectTrigger>
@@ -72,11 +72,11 @@ export default function ProfilePage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="location">Location</Label>
-              <Input id="location" placeholder="e.g., New York" />
+              <Input id="location" placeholder="e.g., New York" defaultValue="San Francisco" />
             </div>
              <div className="grid gap-2">
               <Label htmlFor="language">Language</Label>
-              <Select>
+              <Select defaultValue="en">
                 <SelectTrigger id="language">
                   <SelectValue placeholder="Select language" />
                 </SelectTrigger>

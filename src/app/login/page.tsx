@@ -20,22 +20,11 @@ export default function LoginPage() {
             <h2 className="text-3xl font-bold">Welcome Back</h2>
             <p className="text-muted-foreground">Sign in to your account to continue.</p>
           </div>
-          <Tabs defaultValue="phone" className="w-full mt-6">
+          <Tabs defaultValue="email" className="w-full mt-6">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="phone">Login with phone</TabsTrigger>
-              <TabsTrigger value="email">Login with email</TabsTrigger>
+              <TabsTrigger value="email">Login with Email</TabsTrigger>
+              <TabsTrigger value="phone">Login with Phone</TabsTrigger>
             </TabsList>
-            <TabsContent value="phone" className="pt-6">
-              <div className="space-y-4">
-                  <div className="grid gap-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" type="tel" placeholder="Enter phone number" required />
-                  </div>
-                  <Button type="submit" className="w-full h-12 text-base asChild">
-                      <Link href="/dashboard">Send OTP</Link>
-                  </Button>
-              </div>
-            </TabsContent>
             <TabsContent value="email" className="pt-6">
                <div className="grid gap-4">
                   <div className="grid gap-2">
@@ -48,6 +37,17 @@ export default function LoginPage() {
                   </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
                       <Link href="/dashboard">Login</Link>
+                  </Button>
+              </div>
+            </TabsContent>
+            <TabsContent value="phone" className="pt-6">
+              <div className="space-y-4">
+                  <div className="grid gap-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input id="phone" type="tel" placeholder="Enter phone number" required />
+                  </div>
+                  <Button type="submit" className="w-full h-12 text-base asChild">
+                      <Link href="/dashboard">Send OTP</Link>
                   </Button>
               </div>
             </TabsContent>

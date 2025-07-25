@@ -16,48 +16,40 @@ export default function RegisterPage() {
         </div>
       </header>
       <div className="flex flex-1 items-center justify-center py-5">
-        <div className="w-full max-w-md">
-          <h2 className="text-3xl font-bold text-center mb-6">Welcome to FinApp</h2>
-          <Tabs defaultValue="phone" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 bg-transparent border-b rounded-none p-0">
-              <TabsTrigger value="phone" className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:shadow-none rounded-none bg-transparent">Sign up with phone</TabsTrigger>
-              <TabsTrigger value="email" className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:shadow-none rounded-none bg-transparent">Sign up with email</TabsTrigger>
+        <div className="w-full max-w-md p-6">
+          <div className="text-center mb-6">
+            <h2 className="text-3xl font-bold">Welcome to FinApp</h2>
+            <p className="text-muted-foreground">Create an account to get started.</p>
+          </div>
+          <Tabs defaultValue="email" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="email">Sign up with Email</TabsTrigger>
+              <TabsTrigger value="phone">Sign up with Phone</TabsTrigger>
             </TabsList>
-            <TabsContent value="phone" className="pt-6">
-              <div className="space-y-4">
-                  <div className="grid gap-2">
-                      <Input id="phone" type="tel" placeholder="Enter phone number" required className="h-12 bg-secondary border-none" />
-                  </div>
-                  <div className="grid gap-2">
-                      <Input id="otp" placeholder="Enter OTP" required className="h-12 bg-secondary border-none" />
-                  </div>
-                  <Button type="submit" className="w-full h-12 text-base asChild">
-                      <Link href="/dashboard">Send OTP</Link>
-                  </Button>
-              </div>
-            </TabsContent>
             <TabsContent value="email" className="pt-6">
                <div className="grid gap-4">
                   <div className="grid gap-2">
-                      <Input id="email" type="email" placeholder="m@example.com" required className="h-12 bg-secondary border-none"/>
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" type="email" placeholder="m@example.com" required />
                   </div>
                   <div className="grid gap-2">
-                      <Input id="password" type="password" placeholder="Password" required className="h-12 bg-secondary border-none" />
+                      <Label htmlFor="password">Password</Label>
+                      <Input id="password" type="password" placeholder="Password" required />
                   </div>
                    <div className="grid grid-cols-2 gap-4">
                     <div className="grid gap-2">
-                        <Label htmlFor="age">Age</Label>
-                        <Input id="age" type="number" placeholder="e.g., 30" />
+                        <Label htmlFor="age-email">Age</Label>
+                        <Input id="age-email" type="number" placeholder="e.g., 30" />
                     </div>
                     <div className="grid gap-2">
-                        <Label htmlFor="income">Annual Income (₹)</Label>
-                        <Input id="income" type="number" placeholder="e.g., 500000" />
+                        <Label htmlFor="income-email">Annual Income (₹)</Label>
+                        <Input id="income-email" type="number" placeholder="e.g., 500000" />
                     </div>
                    </div>
                    <div className="grid gap-2">
-                        <Label htmlFor="profession">Profession</Label>
+                        <Label htmlFor="profession-email">Profession</Label>
                         <Select>
-                            <SelectTrigger id="profession">
+                            <SelectTrigger id="profession-email">
                                 <SelectValue placeholder="Select profession" />
                             </SelectTrigger>
                             <SelectContent>
@@ -69,13 +61,13 @@ export default function RegisterPage() {
                         </Select>
                     </div>
                     <div className="grid gap-2">
-                        <Label htmlFor="location">Location</Label>
-                        <Input id="location" placeholder="e.g., New York" />
+                        <Label htmlFor="location-email">Location</Label>
+                        <Input id="location-email" placeholder="e.g., New York" />
                     </div>
                     <div className="grid gap-2">
-                        <Label htmlFor="language">Language</Label>
+                        <Label htmlFor="language-email">Language</Label>
                         <Select>
-                            <SelectTrigger id="language">
+                            <SelectTrigger id="language-email">
                                 <SelectValue placeholder="Select language" />
                             </SelectTrigger>
                             <SelectContent>
@@ -90,14 +82,68 @@ export default function RegisterPage() {
                   </Button>
               </div>
             </TabsContent>
+            <TabsContent value="phone" className="pt-6">
+              <div className="space-y-4">
+                  <div className="grid gap-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input id="phone" type="tel" placeholder="Enter phone number" required />
+                  </div>
+                  <div className="grid gap-2">
+                      <Label htmlFor="otp">OTP</Label>
+                      <Input id="otp" placeholder="Enter OTP" required />
+                  </div>
+                   <div className="grid grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="age-phone">Age</Label>
+                        <Input id="age-phone" type="number" placeholder="e.g., 30" />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="income-phone">Annual Income (₹)</Label>
+                        <Input id="income-phone" type="number" placeholder="e.g., 500000" />
+                    </div>
+                   </div>
+                   <div className="grid gap-2">
+                        <Label htmlFor="profession-phone">Profession</Label>
+                        <Select>
+                            <SelectTrigger id="profession-phone">
+                                <SelectValue placeholder="Select profession" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="salaried">Salaried</SelectItem>
+                                <SelectItem value="business">Business</SelectItem>
+                                <SelectItem value="student">Student</SelectItem>
+                                <SelectItem value="other">Other</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="location-phone">Location</Label>
+                        <Input id="location-phone" placeholder="e.g., New York" />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="language-phone">Language</Label>
+                        <Select>
+                            <SelectTrigger id="language-phone">
+                                <SelectValue placeholder="Select language" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="en">English</SelectItem>
+                                <SelectItem value="hi">Hindi</SelectItem>
+                                <SelectItem value="es">Spanish</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                  <Button type="submit" className="w-full h-12 text-base asChild">
+                      <Link href="/dashboard">Verify OTP & Sign Up</Link>
+                  </Button>
+              </div>
+            </TabsContent>
           </Tabs>
           <div className="mt-6 text-center text-sm text-muted-foreground">
-              Already have an account?
-          </div>
-           <div className="px-0 py-3">
-               <Button variant="secondary" className="w-full h-12 text-base asChild">
-                  <Link href="/login">Login</Link>
-              </Button>
+              Already have an account?{' '}
+              <Link href="/login" className="text-primary hover:underline">
+                  Login
+              </Link>
           </div>
         </div>
       </div>
