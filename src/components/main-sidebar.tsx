@@ -17,6 +17,7 @@ import {
   GraduationCap,
   Settings,
   LineChart,
+  GitCompareArrows
 } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
@@ -28,6 +29,7 @@ export function MainSidebar() {
   const menuItems = [
     { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/loans', label: 'Loan Aggregation', icon: HandCoins },
+    { href: '/compare-loans', label: 'Compare Loans', icon: GitCompareArrows },
     { href: '/schemes', label: 'Government Schemes', icon: Presentation },
     { href: '/credit-score', label: 'Credit Score', icon: LineChart },
     { href: '/learn', label: 'Learn', icon: GraduationCap },
