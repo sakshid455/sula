@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import { AiAssistant } from '@/components/ai-assistant';
 
 
 export default function AppLayout({ children }: PropsWithChildren) {
@@ -41,6 +42,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
             </header>
             <main className="flex-1 overflow-auto p-4 sm:p-6">{children}</main>
         </div>
+        <AiAssistant />
     </SidebarProvider>
   );
 }
