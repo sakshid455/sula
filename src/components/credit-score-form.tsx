@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useContext } from 'react';
+import { useState, useContext, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,7 +22,7 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export function CreditScoreForm() {
+export const CreditScoreForm = memo(function CreditScoreForm() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
 
@@ -123,6 +123,4 @@ export function CreditScoreForm() {
       </Form>
     </Card>
   );
-}
-
-    
+});

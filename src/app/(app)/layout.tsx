@@ -1,8 +1,7 @@
 
 'use client';
 
-import type { PropsWithChildren } from 'react';
-import { useContext } from 'react';
+import { type PropsWithChildren, useContext, Suspense, lazy } from 'react';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/main-sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -12,6 +11,9 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { AiAssistantProvider } from '@/context/ai-assistant-provider';
+
+const AiAssistant = lazy(() => import('@/components/ai-assistant').then(m => ({ default: m.AiAssistant })));
 
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
@@ -53,6 +55,9 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                     </DropdownMenu>
                 </header>
                 <main className="flex-1 overflow-auto p-4 sm:p-6">{children}</main>
+                 <Suspense fallback={null}>
+                    <AiAssistant />
+                </Suspense>
             </div>
         </SidebarProvider>
     );
@@ -61,9 +66,9 @@ function AppLayoutContent({ children }: PropsWithChildren) {
 export default function AppLayout({ children }: PropsWithChildren) {
   return (
     <LanguageProvider>
+      <AiAssistantProvider>
         <AppLayoutContent>{children}</AppLayoutContent>
+      </AiAssistantProvider>
     </LanguageProvider>
   );
 }
-
-    

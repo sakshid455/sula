@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useContext } from 'react';
+import { useContext, memo } from 'react';
 import {
   Sidebar,
   SidebarContent,
@@ -30,7 +30,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { LanguageContext, Language } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 
-export function MainSidebar() {
+export const MainSidebar = memo(function MainSidebar() {
   const pathname = usePathname();
   const { language, setLanguage } = useContext(LanguageContext);
   const t = translations[language];
@@ -105,6 +105,4 @@ export function MainSidebar() {
       </SidebarFooter>
     </Sidebar>
   );
-}
-
-    
+});

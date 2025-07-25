@@ -1,21 +1,22 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageCircle, Send, X, Loader2, Bot } from 'lucide-react';
 import { getAssistantResponseAction } from '@/lib/actions';
+import { useAiAssistant } from '@/context/ai-assistant-provider';
 
 interface Message {
   role: 'user' | 'assistant';
   content: string;
 }
 
-export function AiAssistant() {
-  const [isOpen, setIsOpen] = useState(false);
+export const AiAssistant = memo(function AiAssistant() {
+  const { isOpen, setIsOpen } = useAiAssistant();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -44,7 +45,7 @@ export function AiAssistant() {
     <>
       <div className="fixed bottom-6 right-6 z-50">
         <Button size="icon" className="rounded-full w-14 h-14 shadow-lg" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X /> : <MessageCircle />}
+          {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
           <span className="sr-only">Toggle AI Assistant</span>
         </Button>
       </div>
@@ -99,4 +100,4 @@ export function AiAssistant() {
       )}
     </>
   );
-}
+});
