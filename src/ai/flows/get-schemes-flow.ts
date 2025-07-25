@@ -219,22 +219,8 @@ const getSchemesFlow = ai.defineFlow(
         outputSchema: GetSchemesOutputSchema,
     },
     async (input) => {
-        const { output } = await ai.generate({
-            prompt: `Fetch all schemes based on the following criteria: ${JSON.stringify(input)}`,
-            tools: [getSchemesFromApi],
-            toolChoice: "required",
-        });
-
-        if (!output) {
-            throw new Error('Could not fetch schemes.');
-        }
-
-        const toolResponse = output.toolResponses?.[0];
-        if (toolResponse?.name !== 'getSchemesFromApi' || !toolResponse.output) {
-            throw new Error('Schemes tool did not return a valid response.');
-        }
-
-        return toolResponse.output as GetSchemesOutput;
+        // Directly call the tool's function instead of using ai.generate
+        return await getSchemesFromApi(input);
     }
 );
 
@@ -242,5 +228,3 @@ const getSchemesFlow = ai.defineFlow(
 export async function getSchemes(input: GetSchemesInput): Promise<GetSchemesOutput> {
   return getSchemesFlow(input);
 }
-
-    
