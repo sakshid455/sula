@@ -69,7 +69,7 @@ export function MainSidebar() {
           <SidebarMenuItem>
              <Link href="/settings" className="w-full">
                 <SidebarMenuButton 
-                  isActive={pathname === '/settings'}
+                  isActive={pathname.startsWith('/settings')}
                   icon={<Settings />}
                   tooltip={{ children: 'Settings' }}
                 >
@@ -78,9 +78,6 @@ export function MainSidebar() {
             </Link>
           </SidebarMenuItem>
         </SidebarMenu>
-        <div className="mt-auto flex items-center justify-end">
-          <ThemeToggle />
-        </div>
       </SidebarFooter>
     </Sidebar>
   );

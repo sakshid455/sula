@@ -13,7 +13,7 @@ export default function SettingsPage() {
       href: "/settings/profile"
     },
     {
-      title: "Notification Settings",
+      title: "Alerts & Reminders",
       description: "Manage your notification preferences",
       icon: <Bell className="size-6" />,
       href: "/settings/notifications"
@@ -121,6 +121,10 @@ export default function SettingsPage() {
             ))}
           </CardContent>
         </Card>
+
+        <div className="flex justify-end">
+          <Button>Save Settings</Button>
+        </div>
       </div>
     </div>
   )
