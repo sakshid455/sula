@@ -7,24 +7,23 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Landmark, Car, User, BookOpen, Briefcase, Building, Tractor, University, Home } from 'lucide-react';
+import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 
-const LoanIcon = ({ type, className }: { type: string; className: string }) => {
-  switch (type) {
-    case 'home': return <Home className={className} />;
-    case 'vehicle': return <Car className={className} />;
-    case 'personal': return <User className={className} />;
-    case 'education': return <University className={className} />;
-    case 'business': return <Briefcase className={className} />;
-    case 'property': return <Building className={className} />;
-    case 'agriculture': return <Tractor className={className} />;
-    case 'gold':
-    default:
-      return <Landmark className={className} />;
-  }
+const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
+    const hint = `${bankKey.replace('provider_', '')} logo`;
+    return (
+        <Image 
+            src={`https://placehold.co/40x40.png`} 
+            alt={`${bankName} Logo`}
+            width={40}
+            height={40}
+            className="rounded-full"
+            data-ai-hint={hint}
+        />
+    )
 };
 
 const allLoanOptions = [
@@ -204,7 +203,7 @@ export default function LoansPage() {
                   <CardDescription>{t[loan.typeKey as keyof typeof t]}</CardDescription>
                 </div>
                  <div className="p-2 bg-muted rounded-full">
-                    <LoanIcon type={loan.logo} className="size-6 text-muted-foreground" />
+                    <BankLogo bankKey={loan.bankKey} bankName={t[loan.bankKey as keyof typeof t] as string} />
                   </div>
               </div>
             </CardHeader>
