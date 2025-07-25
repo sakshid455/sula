@@ -219,22 +219,8 @@ const getLoanOptionsFlow = ai.defineFlow(
         outputSchema: GetLoanOptionsOutputSchema,
     },
     async (input) => {
-        const { output } = await ai.generate({
-            prompt: `Fetch all loan options based on the following criteria: ${JSON.stringify(input)}`,
-            tools: [getLoanOptionsFromApi],
-            toolChoice: "required",
-        });
-
-        if (!output) {
-            throw new Error('Could not fetch loan options.');
-        }
-
-        const toolResponse = output.toolResponses?.[0];
-        if (toolResponse?.name !== 'getLoanOptionsFromApi' || !toolResponse.output) {
-            throw new Error('Loan options tool did not return a valid response.');
-        }
-
-        return toolResponse.output as GetLoanOptionsOutput;
+        // Directly call the tool's function to prevent loops
+        return await getLoanOptionsFromApi(input);
     }
 );
 
