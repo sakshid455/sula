@@ -15,122 +15,109 @@ import { translations } from '@/lib/translations';
 
 const loanOptions = [
     {
-        titleKey: 'loanType_gold',
-        providerKey: 'provider_nirmanBank',
-        interestRate: '7.5% - 12.5%',
-        maxAmount: 'Up to $50,000',
-        tenure: '6 months - 3 years',
-        eligibility: 'Minimal documentation, based on gold value. Must be over 18.',
-        documents: 'ID proof, Address proof, Gold items.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'gold bars',
-        locationKey: 'location_ny'
-    },
-    {
         titleKey: 'loanType_home',
-        providerKey: 'provider_gatiFinance',
-        interestRate: '6.5% - 9.5%',
-        maxAmount: 'Up to $500,000',
+        providerKey: 'provider_sbi',
+        interestRate: '8.5% - 9.85%',
+        maxAmount: 'Up to ₹10,00,00,000',
         tenure: 'Up to 30 years',
-        eligibility: 'Based on income, credit score, and property value.',
-        documents: 'Income proof, Property documents, Credit report.',
+        eligibility: 'Based on income, credit score, and property value. Salaried and self-employed eligible.',
+        documents: 'Income proof, Property documents, Credit report, KYC documents.',
         applicationUrl: '#',
         image: 'https://placehold.co/300x200.png',
         hint: 'modern house',
-        locationKey: 'location_la'
-    },
-    {
-        titleKey: 'loanType_education',
-        providerKey: 'provider_shikshaCorp',
-        interestRate: '8.0% - 11.0%',
-        maxAmount: 'Up to $100,000',
-        tenure: 'Up to 15 years',
-        eligibility: 'Based on academic record and co-applicant\'s income.',
-        documents: 'Admission letter, Fee structure, Co-applicant income proof.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'student graduation',
-        locationKey: 'location_chicago'
+        locationKey: 'location_national'
     },
     {
         titleKey: 'loanType_personal',
-        providerKey: 'provider_avasarCapital',
-        interestRate: '10.0% - 20.0%',
-        maxAmount: 'Up to $50,000',
+        providerKey: 'provider_hdfc',
+        interestRate: '10.5% - 21.0%',
+        maxAmount: 'Up to ₹40,00,000',
         tenure: '1 - 5 years',
         eligibility: 'Based on income and credit score. Salaried individuals preferred.',
-        documents: 'ID proof, Address proof, Bank statements.',
+        documents: 'ID proof, Address proof, Bank statements, Salary slips.',
         applicationUrl: '#',
         image: 'https://placehold.co/300x200.png',
         hint: 'happy person',
-        locationKey: 'location_ny'
-    },
-    {
-        titleKey: 'loanType_business',
-        providerKey: 'provider_gatiFinance',
-        interestRate: '12.0% - 25.0%',
-        maxAmount: 'Up to $250,000',
-        tenure: '1 - 10 years',
-        eligibility: 'Based on business plan and financial history. Minimum 2 years in operation.',
-        documents: 'Business registration, Financial statements, Tax returns.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'small business',
-        locationKey: 'location_la'
+        locationKey: 'location_national'
     },
     {
         titleKey: 'loanType_vehicle',
-        providerKey: 'provider_nirmanBank',
-        interestRate: '7.0% - 10.0%',
-        maxAmount: 'Up to 90% of vehicle value',
+        providerKey: 'provider_icici',
+        interestRate: '9.0% - 12.75%',
+        maxAmount: 'Up to 100% of ex-showroom price',
         tenure: '1 - 7 years',
         eligibility: 'Based on income and credit score.',
         documents: 'Proforma invoice, Income proof, ID and address proof.',
         applicationUrl: '#',
         image: 'https://placehold.co/300x200.png',
         hint: 'new car',
-        locationKey: 'location_chicago'
+        locationKey: 'location_national'
     },
     {
-        titleKey: 'loanType_agriculture',
-        providerKey: 'provider_avasarCapital',
-        interestRate: '4.0% - 9.0%',
-        maxAmount: 'Varies based on land holding',
-        tenure: 'Up to 5 years',
-        eligibility: 'Based on land ownership and agricultural activity.',
-        documents: 'Land records, Proof of farming activity.',
-        applicationUrl: '#',
-        image: 'https://placehold.co/300x200.png',
-        hint: 'farm tractor',
-        locationKey: 'location_ny'
-    },
-    {
-        titleKey: 'loanType_loanAgainstProperty',
-        providerKey: 'provider_gatiFinance',
-        interestRate: '9.0% - 14.0%',
-        maxAmount: 'Up to 60% of property value',
+        titleKey: 'loanType_education',
+        providerKey: 'provider_pnb',
+        interestRate: '8.2% - 11.25%',
+        maxAmount: 'Up to ₹1,50,00,000',
         tenure: 'Up to 15 years',
-        eligibility: 'Based on property value and ownership.',
-        documents: 'Property documents, Income proof.',
+        eligibility: 'Based on academic record and co-applicant\'s income.',
+        documents: 'Admission letter, Fee structure, Co-applicant income proof.',
         applicationUrl: '#',
         image: 'https://placehold.co/300x200.png',
-        hint: 'house keys',
-        locationKey: 'location_la'
+        hint: 'student graduation',
+        locationKey: 'location_national'
+    },
+     {
+        titleKey: 'loanType_business',
+        providerKey: 'provider_axis',
+        interestRate: '11.0% - 22.0%',
+        maxAmount: 'Up to ₹50,00,000',
+        tenure: '1 - 5 years',
+        eligibility: 'Based on business plan and financial history. Minimum 3 years in operation.',
+        documents: 'Business registration, Financial statements, Tax returns, KYC of promoters.',
+        applicationUrl: '#',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'small business',
+        locationKey: 'location_national'
     },
     {
-        titleKey: 'loanType_microfinance',
-        providerKey: 'provider_shikshaCorp',
-        interestRate: '15.0% - 25.0%',
-        maxAmount: 'Up to $10,000',
-        tenure: '6 months - 2 years',
-        eligibility: 'Group lending, minimal documentation, for small entrepreneurs.',
-        documents: 'Group formation documents, Basic ID.',
+        titleKey: 'loanType_gold',
+        providerKey: 'provider_bob',
+        interestRate: '7.8% - 9.5%',
+        maxAmount: 'Up to ₹50,00,000',
+        tenure: 'Up to 3 years',
+        eligibility: 'Minimal documentation, based on gold value. Must be over 18.',
+        documents: 'ID proof, Address proof, Gold items.',
         applicationUrl: '#',
         image: 'https://placehold.co/300x200.png',
-        hint: 'community group',
-        locationKey: 'location_chicago'
-    }
+        hint: 'gold bars',
+        locationKey: 'location_national'
+    },
+    {
+        titleKey: 'loanType_home',
+        providerKey: 'provider_canara',
+        interestRate: '8.4% - 10.35%',
+        maxAmount: 'Need-based',
+        tenure: 'Up to 30 years',
+        eligibility: 'Resident Indian, good credit score, stable income source.',
+        documents: 'Application form, KYC, Income proof, Property documents.',
+        applicationUrl: '#',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'family home',
+        locationKey: 'location_national'
+    },
+    {
+        titleKey: 'loanType_personal',
+        providerKey: 'provider_kotak',
+        interestRate: '10.99% onwards',
+        maxAmount: 'Up to ₹25,00,000',
+        tenure: '1 - 5 years',
+        eligibility: 'Salaried individuals with a minimum monthly income.',
+        documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
+        applicationUrl: '#',
+        image: 'https://placehold.co/300x200.png',
+        hint: 'shopping bags',
+        locationKey: 'location_national'
+    },
 ];
 
 export default function CompareLoansPage() {
@@ -153,10 +140,10 @@ export default function CompareLoansPage() {
         const matchesProvider = provider === 'all' || loan.providerKey.toLowerCase().replace(' ', '-') === provider;
         const matchesLocation = location === 'all' || loan.locationKey === location;
         
-        const maxInterest = parseFloat(loan.interestRate.split('-')[1]);
+        const maxInterest = parseFloat(loan.interestRate.split('-')[1] || loan.interestRate.replace(/[^0-9.]/g, ''));
         const matchesInterestRate = maxInterest <= interestRate;
 
-        const maxTenure = parseInt(loan.tenure.split(' ')[2]);
+        const maxTenure = parseInt(loan.tenure.split(' ')[0]);
         const matchesTenure = tenure === 30 || maxTenure <= tenure;
 
         const maxAmount = parseInt(loan.maxAmount.replace(/[^0-9]/g, ''));
@@ -211,10 +198,14 @@ export default function CompareLoansPage() {
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">{t.compareLoans_allProviders}</SelectItem>
-                                <SelectItem value="provider_nirmanBank">{t.provider_nirmanBank}</SelectItem>
-                                <SelectItem value="provider_gatiFinance">{t.provider_gatiFinance}</SelectItem>
-                                <SelectItem value="provider_avasarCapital">{t.provider_avasarCapital}</SelectItem>
-                                <SelectItem value="provider_shikshaCorp">{t.provider_shikshaCorp}</SelectItem>
+                                <SelectItem value="provider_sbi">{t.provider_sbi}</SelectItem>
+                                <SelectItem value="provider_pnb">{t.provider_pnb}</SelectItem>
+                                <SelectItem value="provider_bob">{t.provider_bob}</SelectItem>
+                                <SelectItem value="provider_canara">{t.provider_canara}</SelectItem>
+                                <SelectItem value="provider_hdfc">{t.provider_hdfc}</SelectItem>
+                                <SelectItem value="provider_icici">{t.provider_icici}</SelectItem>
+                                <SelectItem value="provider_axis">{t.provider_axis}</SelectItem>
+                                <SelectItem value="provider_kotak">{t.provider_kotak}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -226,10 +217,8 @@ export default function CompareLoansPage() {
                                 <SelectValue placeholder={t.compareLoans_selectLocation} />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">{t.compareLoans_allLocations}</SelectItem>
-                                <SelectItem value="location_ny">{t.location_ny}</SelectItem>
-                                <SelectItem value="location_la">{t.location_la}</SelectItem>
-                                <SelectItem value="location_chicago">{t.location_chicago}</SelectItem>
+                                <SelectItem value="all">{t.schemes_allLocations}</SelectItem>
+                                <SelectItem value="national">{t.location_national}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -293,5 +282,3 @@ export default function CompareLoansPage() {
         </div>
     );
 }
-
-    

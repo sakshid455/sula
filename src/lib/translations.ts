@@ -134,6 +134,14 @@ export const translations = {
     loanType_microfinance: 'Microfinance',
 
     // Providers
+    provider_sbi: 'State Bank of India',
+    provider_pnb: 'Punjab National Bank',
+    provider_bob: 'Bank of Baroda',
+    provider_canara: 'Canara Bank',
+    provider_hdfc: 'HDFC Bank',
+    provider_icici: 'ICICI Bank',
+    provider_axis: 'Axis Bank',
+    provider_kotak: 'Kotak Mahindra Bank',
     provider_nirmanBank: 'Nirman Bank',
     provider_gatiFinance: 'Gati Finance',
     provider_shikshaCorp: 'Shiksha Corp',
@@ -440,7 +448,7 @@ export const translations = {
     totalOutstandingAmount: 'कुल बकाया राशि',
     interestPaidRemaining: 'ब्याज चुकाया / शेष',
     acrossAllLoans: 'सभी ऋणों में',
-    myLoanPortfolio: 'मेरा ऋण पोर्टफोलियो',
+    myLoanPortfolio: 'मेरा ऋण पोर्टफोलिओ',
     myLoanPortfolioDesc: 'आपके सक्रिय ऋणों और आगामी ईएमआई का अवलोकन।',
     loanName: 'ऋण का नाम',
     principal: 'मूलधन',
@@ -496,6 +504,14 @@ export const translations = {
     loanType_microfinance: 'माइक्रोफाइनेंस',
 
     // Providers
+    provider_sbi: 'भारतीय स्टेट बँक',
+    provider_pnb: 'पंजाब नॅशनल बँक',
+    provider_bob: 'बँक ऑफ बडोदा',
+    provider_canara: 'कॅनरा बँक',
+    provider_hdfc: 'एचडीएफसी बँक',
+    provider_icici: 'आयसीआयसीआय बँक',
+    provider_axis: 'अॅक्सिस बँक',
+    provider_kotak: 'कोटक महिंद्रा बँक',
     provider_nirmanBank: 'निर्माण बैंक',
     provider_gatiFinance: 'गति फाइनेंस',
     provider_shikshaCorp: 'शिक्षा कॉर्प',
@@ -582,7 +598,7 @@ export const translations = {
     schemeBeneficiary_students: 'छात्र',
     schemeBeneficiary_farmers: 'किसान',
     schemeBeneficiary_girlChild: 'बालिका',
-
+    
     // Credit Score Page
     creditScore_title: 'क्रेडिट स्कोर',
     creditScore_description: 'अपना वर्तमान क्रेडिट स्कोर देखें और अपने क्रेडिट स्कोर के इतिहास को ट्रैक करें।',
@@ -858,6 +874,14 @@ export const translations = {
     loanType_microfinance: 'நுண்நிதி',
 
     // Providers
+    provider_sbi: 'பாரத ஸ்டேட் வங்கி',
+    provider_pnb: 'பஞ்சாப் நேஷனல் வங்கி',
+    provider_bob: 'பேங்க் ஆஃப் பரோடா',
+    provider_canara: 'கனரா வங்கி',
+    provider_hdfc: 'ஹெச்டிஎஃப்சி வங்கி',
+    provider_icici: 'ஐசிஐசிஐ வங்கி',
+    provider_axis: 'ஆக்சிஸ் வங்கி',
+    provider_kotak: 'கோடக் மஹிந்திரா வங்கி',
     provider_nirmanBank: 'நிர்மான் வங்கி',
     provider_gatiFinance: 'கதி ஃபைனான்ஸ்',
     provider_shikshaCorp: 'ஷிக்ஷா கார்ப்',
@@ -1220,6 +1244,14 @@ export const translations = {
     loanType_microfinance: 'मायक्रोफायनान्स',
 
     // Providers
+    provider_sbi: 'भारतीय स्टेट बँक',
+    provider_pnb: 'पंजाब नॅशनल बँक',
+    provider_bob: 'बँक ऑफ बडोदा',
+    provider_canara: 'कॅनरा बँक',
+    provider_hdfc: 'एचडीएफसी बँक',
+    provider_icici: 'आयसीआयसीआय बँक',
+    provider_axis: 'अॅक्सिस बँक',
+    provider_kotak: 'कोटक महिंद्रा बँक',
     provider_nirmanBank: 'निर्माण बँक',
     provider_gatiFinance: 'गती फायनान्स',
     provider_shikshaCorp: 'शिक्षा कॉर्प',
