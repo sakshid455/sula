@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Search } from 'lucide-react';
+import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen } from 'lucide-react';
 import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
@@ -24,7 +24,8 @@ const allSchemes = [
       documents: 'Aadhaar Card, Passport-sized photographs.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'bank passbook'
+      hint: 'bank passbook',
+      icon: <Landmark className="size-8 text-primary" />
     },
     { 
       title: 'Pradhan Mantri MUDRA Yojana (PMMY)', 
@@ -37,7 +38,8 @@ const allSchemes = [
       documents: 'Business plan, KYC documents, and application form from a lending institution.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'small shop'
+      hint: 'small shop',
+      icon: <Briefcase className="size-8 text-primary" />
     },
     { 
       title: 'Stand-Up India Scheme', 
@@ -50,7 +52,8 @@ const allSchemes = [
       documents: 'Caste/Tribe certificate (if applicable), Business plan, and bank application forms.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'woman entrepreneur'
+      hint: 'woman entrepreneur',
+      icon: <Briefcase className="size-8 text-primary" />
     },
     { 
       title: 'Atal Pension Yojana (APY)', 
@@ -63,7 +66,8 @@ const allSchemes = [
       documents: 'Aadhaar linked bank account.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'elderly couple'
+      hint: 'elderly couple',
+      icon: <IndianRupee className="size-8 text-primary" />
     },
     { 
       title: 'National Scholarship Portal (NSP)', 
@@ -76,7 +80,8 @@ const allSchemes = [
       documents: 'Educational certificates, Domicile certificate, Caste/income certificate as per scheme.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'students studying'
+      hint: 'students studying',
+      icon: <Award className="size-8 text-primary" />
     },
     { 
       title: 'PM-KISAN Scheme', 
@@ -89,7 +94,8 @@ const allSchemes = [
       documents: 'Land records, Aadhaar card, Bank account details.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'farmer in field'
+      hint: 'farmer in field',
+      icon: <Hand className="size-8 text-primary" />
     },
      { 
       title: 'Mukhyamantri Kanya Utthan Yojana', 
@@ -102,7 +108,8 @@ const allSchemes = [
       documents: 'Birth certificate, Domicile of Bihar, Educational documents.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'girl smiling'
+      hint: 'girl smiling',
+      icon: <BookOpen className="size-8 text-primary" />
     },
     { 
       title: 'Pradhan Mantri Suraksha Bima Yojana (PMSBY)', 
@@ -115,7 +122,8 @@ const allSchemes = [
       documents: 'Bank account with auto-debit facility.',
       applicationUrl: '#',
       image: 'https://placehold.co/300x200.png',
-      hint: 'insurance document'
+      hint: 'insurance document',
+      icon: <ShieldCheck className="size-8 text-primary" />
     },
 ];
 
@@ -134,9 +142,9 @@ export default function SchemesPage() {
     const locationText = t[scheme.stateKey as keyof typeof t] as string;
 
     const matchesSearch = scheme.title.toLowerCase().includes(searchTerm.toLowerCase()) || scheme.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = category === 'all' || categoryText.toLowerCase() === category;
-    const matchesBeneficiary = beneficiary === 'all' || beneficiaryText.toLowerCase().replace(' ', '-') === beneficiary;
-    const matchesLocation = location === 'all' || locationText.toLowerCase() === location || locationText === 'National' || locationText === 'राष्ट्रीय';
+    const matchesCategory = category === 'all' || scheme.categoryKey.toLowerCase().replace('schemecategory_', '') === category;
+    const matchesBeneficiary = beneficiary === 'all' || scheme.beneficiaryKey.toLowerCase().replace('schemebeneficiary_', '').replace('scstwomen', 'sc/st/women') === beneficiary;
+    const matchesLocation = location === 'all' || scheme.stateKey.toLowerCase().replace('location_', '') === location || locationText === 'National' || locationText === 'राष्ट्रीय';
 
     return matchesSearch && matchesCategory && matchesBeneficiary && matchesLocation;
   });
@@ -175,13 +183,13 @@ export default function SchemesPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t.schemes_allBeneficiaries}</SelectItem>
-              <SelectItem value="all-citizens">{t.schemeBeneficiary_allCitizens}</SelectItem>
+              <SelectItem value="allcitizens">{t.schemeBeneficiary_allCitizens}</SelectItem>
               <SelectItem value="women">{t.schemeBeneficiary_women}</SelectItem>
               <SelectItem value="sc/st/women">{t.schemeBeneficiary_scStWomen}</SelectItem>
               <SelectItem value="entrepreneurs">{t.schemeBeneficiary_entrepreneurs}</SelectItem>
               <SelectItem value="students">{t.schemeBeneficiary_students}</SelectItem>
               <SelectItem value="farmers">{t.schemeBeneficiary_farmers}</SelectItem>
-              <SelectItem value="girl-child">{t.schemeBeneficiary_girlChild}</SelectItem>
+              <SelectItem value="girlchild">{t.schemeBeneficiary_girlChild}</SelectItem>
             </SelectContent>
           </Select>
            <Select onValueChange={setLocation} defaultValue="all">
@@ -199,6 +207,9 @@ export default function SchemesPage() {
       <div className="grid gap-6 md:grid-cols-1">
         {filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
           <Card key={index} className="flex flex-col md:flex-row items-stretch">
+            <div className="p-6 flex items-center justify-center">
+                {scheme.icon}
+            </div>
             <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
                 <div>
                     <CardTitle className="text-lg">{scheme.title}</CardTitle>
@@ -241,5 +252,3 @@ export default function SchemesPage() {
     </div>
   );
 }
-
-    
