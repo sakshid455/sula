@@ -42,17 +42,18 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card className="relative w-full h-56 overflow-hidden">
+      <Card className="relative w-full h-56 overflow-hidden rounded-lg">
         <Image 
             src="https://placehold.co/1200x300.png" 
             alt="Promotional banner" 
             layout="fill" 
             objectFit="cover"
-            data-ai-hint="digital banking"
+            data-ai-hint="financial planning"
+            className="rounded-lg"
         />
-        <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-start p-12">
-            <h1 className="text-4xl font-bold font-headline text-white">Welcome to your Financial Dashboard</h1>
-            <p className="text-lg text-white/90 mt-2">All your financial needs, in one place.</p>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center items-start p-12">
+            <h1 className="text-4xl font-bold font-headline text-white shadow-lg">Welcome to your Financial Dashboard</h1>
+            <p className="text-lg text-white/90 mt-2 shadow-md">All your financial needs, in one place.</p>
         </div>
       </Card>
       
