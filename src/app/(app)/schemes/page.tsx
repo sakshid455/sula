@@ -73,14 +73,21 @@ export default function SchemesPage() {
   }, []);
 
   const filteredSchemes = allSchemes.filter(scheme => {
-    const categoryText = t[scheme.categoryKey as keyof typeof t] as string;
-    const beneficiaryText = t[scheme.beneficiaryKey as keyof typeof t] as string;
-    const locationText = t[scheme.stateKey as keyof typeof t] as string;
-
     const matchesSearch = scheme.title.toLowerCase().includes(searchTerm.toLowerCase()) || scheme.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = category === 'all' || scheme.categoryKey.toLowerCase().replace('schemecategory_', '') === category;
-    const matchesBeneficiary = beneficiary === 'all' || scheme.beneficiaryKey.toLowerCase().replace('schemebeneficiary_', '').replace('scstwomen', 'sc/st/women') === beneficiary;
     
+    let matchesBeneficiary = beneficiary === 'all';
+    if (!matchesBeneficiary) {
+        const schemeBeneficiary = scheme.beneficiaryKey.toLowerCase().replace('schemebeneficiary_', '');
+        const selectedBeneficiary = beneficiary.toLowerCase().replace(/\s/g, '');
+        
+        if (selectedBeneficiary === 'women') {
+            matchesBeneficiary = schemeBeneficiary.includes('women') || schemeBeneficiary.includes('girl');
+        } else {
+            matchesBeneficiary = schemeBeneficiary.replace('scstwomen', 'sc/st/women') === selectedBeneficiary;
+        }
+    }
+
     const isNationalScheme = scheme.stateKey === 'location_national';
     const isProviderScheme = scheme.stateKey.startsWith('provider_');
     const selectedLocationIsProvider = location.startsWith('provider_');
