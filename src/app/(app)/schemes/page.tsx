@@ -220,9 +220,6 @@ export default function SchemesPage() {
                     </Button>
                 </CardFooter>
             </CardContent>
-            <div className="md:w-1/3 p-6 pt-0 md:pt-6 md:pl-0">
-                <Image src={scheme.image} alt={scheme.title} width={300} height={200} className="w-full h-full object-cover rounded-md" data-ai-hint={scheme.hint} />
-            </div>
           </Card>
         )) : (
             <Card>
@@ -235,4 +232,3 @@ export default function SchemesPage() {
     </div>
   );
 }
-
