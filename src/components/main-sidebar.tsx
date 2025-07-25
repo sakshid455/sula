@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useContext } from 'react';
 import {
   Sidebar,
   SidebarContent,
@@ -27,9 +28,11 @@ import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { LanguageContext, Language } from '@/context/language-context';
 
 export function MainSidebar() {
   const pathname = usePathname();
+  const { language, setLanguage } = useContext(LanguageContext);
   
   const menuItems = [
     { href: '/dashboard', label: 'Dashboard', icon: Home },
@@ -73,7 +76,7 @@ export function MainSidebar() {
           <SidebarMenuItem>
             <div className="w-full flex items-center gap-2 text-sm text-sidebar-foreground p-2 rounded-md hover:bg-sidebar-accent">
                 <Languages className="size-4 shrink-0" />
-                <Select defaultValue="en">
+                <Select value={language} onValueChange={(value) => setLanguage(value as Language)}>
                     <SelectTrigger className="w-full border-none bg-transparent focus:ring-0 focus:ring-offset-0 h-auto p-0">
                         <SelectValue placeholder="Language" />
                     </SelectTrigger>

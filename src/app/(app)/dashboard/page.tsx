@@ -1,19 +1,24 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { DollarSign, Percent, Calendar } from 'lucide-react';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 export default function DashboardPage() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const loans = [
-    { id: 'L001', name: 'Home Loan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
-    { id: 'L002', name: 'Car Loan', principal: '₹8,00,000', nextEmi: '₹15,000', date: '10 Jul, 2024' },
-    { id: 'L003', name: 'Personal Loan', principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
+    { id: 'L001', name: t.homeLoan, principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
+    { id: 'L002', name: t.carLoan, principal: '₹8,00,000', nextEmi: '₹15,000', date: '10 Jul, 2024' },
+    { id: 'L003', name: t.personalLoan, principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
   ];
 
   const [loanAmount, setLoanAmount] = useState('');
@@ -36,47 +41,47 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold font-headline">Dashboard</h1>
+      <h1 className="text-3xl font-bold font-headline">{t.dashboard}</h1>
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Loan Value</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.totalLoanValue}</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">₹60,50,000</div>
-            <p className="text-xs text-muted-foreground">Across 3 active loans</p>
+            <p className="text-xs text-muted-foreground">{t.acrossActiveLoans(3)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Monthly EMI</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.monthlyEMI}</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">₹68,500</div>
-            <p className="text-xs text-muted-foreground">Total for this month</p>
+            <p className="text-xs text-muted-foreground">{t.totalForThisMonth}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Remaining Principal</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.remainingPrincipal}</CardTitle>
             <Percent className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">₹47,72,000</div>
-            <p className="text-xs text-muted-foreground">Total outstanding amount</p>
+            <p className="text-xs text-muted-foreground">{t.totalOutstandingAmount}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Interest Paid / Remaining</CardTitle>
+            <CardTitle className="text-sm font-medium">{t.interestPaidRemaining}</CardTitle>
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">₹12.78L / ₹25.4L</div>
-            <p className="text-xs text-muted-foreground">Across all loans</p>
+            <p className="text-xs text-muted-foreground">{t.acrossAllLoans}</p>
           </CardContent>
         </Card>
       </div>
@@ -84,17 +89,17 @@ export default function DashboardPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>My Loan Portfolio</CardTitle>
-            <CardDescription>Overview of your active loans and upcoming EMIs.</CardDescription>
+            <CardTitle>{t.myLoanPortfolio}</CardTitle>
+            <CardDescription>{t.myLoanPortfolioDesc}</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Loan Name</TableHead>
-                  <TableHead>Principal</TableHead>
-                  <TableHead>Next EMI</TableHead>
-                  <TableHead>Due Date</TableHead>
+                  <TableHead>{t.loanName}</TableHead>
+                  <TableHead>{t.principal}</TableHead>
+                  <TableHead>{t.nextEMI}</TableHead>
+                  <TableHead>{t.dueDate}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -113,26 +118,26 @@ export default function DashboardPage() {
         
         <Card>
           <CardHeader>
-            <CardTitle>EMI Calculator</CardTitle>
-            <CardDescription>Quickly calculate your Equated Monthly Installment.</CardDescription>
+            <CardTitle>{t.emiCalculator}</CardTitle>
+            <CardDescription>{t.emiCalculatorDesc}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-2">
-              <Label htmlFor="loan-amount">Loan Amount (₹)</Label>
+              <Label htmlFor="loan-amount">{t.loanAmount} (₹)</Label>
               <Input id="loan-amount" type="number" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="interest-rate">Interest Rate (%)</Label>
+              <Label htmlFor="interest-rate">{t.interestRate} (%)</Label>
               <Input id="interest-rate" type="number" placeholder="e.g., 8.5" value={interestRate} onChange={(e) => setInterestRate(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="loan-tenure">Loan Tenure (Years)</Label>
+              <Label htmlFor="loan-tenure">{t.loanTenure} (Years)</Label>
               <Input id="loan-tenure" type="number" placeholder="e.g., 5" value={loanTenure} onChange={(e) => setLoanTenure(e.target.value)} />
             </div>
             <div className="flex items-center justify-between">
-              <Button onClick={calculateEmi}>Calculate EMI</Button>
+              <Button onClick={calculateEmi}>{t.calculateEMI}</Button>
               <div className="text-right">
-                <p className="text-sm text-muted-foreground">Your EMI</p>
+                <p className="text-sm text-muted-foreground">{t.yourEMI}</p>
                 <p className="text-2xl font-bold">
                   {emi ? `₹${Number(emi).toLocaleString('en-IN')}` : '₹0'}
                 </p>
