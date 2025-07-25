@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useContext } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
@@ -41,7 +42,19 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold font-headline">{t.dashboard}</h1>
+      <Card className="relative w-full h-56 overflow-hidden">
+        <Image 
+            src="https://placehold.co/1200x300.png" 
+            alt="Promotional banner" 
+            layout="fill" 
+            objectFit="cover"
+            data-ai-hint="digital banking"
+        />
+        <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-start p-12">
+            <h1 className="text-4xl font-bold font-headline text-white">Welcome to your Financial Dashboard</h1>
+            <p className="text-lg text-white/90 mt-2">All your financial needs, in one place.</p>
+        </div>
+      </Card>
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
