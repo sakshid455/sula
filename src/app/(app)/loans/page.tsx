@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import Image from 'next/image';
+import { Landmark } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 
@@ -77,7 +77,9 @@ export default function LoansPage() {
                   <CardTitle>{t[loan.bankKey as keyof typeof t]}</CardTitle>
                   <CardDescription>{t[loan.typeKey as keyof typeof t]}</CardDescription>
                 </div>
-                 <Image src={`https://placehold.co/40x40.png`} width={40} height={40} alt={`${t[loan.bankKey as keyof typeof t]} logo`} className="rounded-full" data-ai-hint="bank logo" />
+                 <div className="p-2 bg-muted rounded-full">
+                    <Landmark className="size-6 text-muted-foreground" />
+                  </div>
               </div>
             </CardHeader>
             <CardContent className="grid grid-cols-3 gap-4 text-center">
