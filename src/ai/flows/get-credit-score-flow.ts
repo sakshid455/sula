@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -55,25 +56,10 @@ const getCreditScoreFlow = ai.defineFlow(
         name: 'getCreditScoreFlow',
         inputSchema: GetCreditScoreInputSchema,
         outputSchema: GetCreditScoreOutputSchema,
-        tools: [getCreditScoreFromApi],
     },
     async (input) => {
-        const { output } = await ai.generate({
-            prompt: `Fetch the credit score for user ${input.userId}.`,
-            tools: [getCreditScoreFromApi],
-            toolChoice: "required",
-        });
-
-        if (!output) {
-            throw new Error('Could not fetch credit score.');
-        }
-
-        const toolResponse = output.toolResponses?.[0];
-        if (toolResponse?.name !== 'getCreditScoreFromApi' || !toolResponse.output) {
-            throw new Error('Credit score tool did not return a valid response.');
-        }
-
-        return toolResponse.output as GetCreditScoreOutput;
+        // Directly call the tool's function to prevent loops
+        return await getCreditScoreFromApi(input);
     }
 );
 
