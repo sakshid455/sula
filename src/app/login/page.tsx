@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { Award } from 'lucide-react';
 
 function LoginPageContent() {
   const { language } = useContext(LanguageContext);
@@ -26,7 +27,7 @@ function LoginPageContent() {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="flex items-center justify-between whitespace-nowrap border-b bg-card px-10 py-3">
         <div className="flex items-center gap-4">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary"><path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path></svg>
+          <Award className="h-6 w-6 text-primary" />
           <h2 className="text-lg font-bold">{t.appName}</h2>
         </div>
       </header>

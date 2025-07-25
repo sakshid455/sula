@@ -23,6 +23,7 @@ import {
   Wallet,
   Sparkles,
   Languages,
+  Award,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -50,7 +51,7 @@ export const MainSidebar = memo(function MainSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary"><path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path></svg>
+          <Award className="h-6 w-6 text-primary" />
           <span className="text-lg font-semibold font-headline">{t.appName}</span>
         </div>
       </SidebarHeader>
