@@ -4,7 +4,7 @@
 import { useContext, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Loader2 } from "lucide-react"
-import { LanguageContext } from '@/context/language-context';
+import { LanguageContext, Language } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Button } from '@/components/ui/button';
 import { getAssistantResponseAction } from '@/lib/actions';
@@ -22,6 +22,13 @@ interface LearnItem {
     icon: React.ReactNode;
 }
 
+const languageMap: Record<Language, string> = {
+    en: 'English',
+    hi: 'Hindi',
+    ta: 'Tamil',
+    mr: 'Marathi'
+};
+
 export default function LearnPage() {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
@@ -36,7 +43,8 @@ export default function LearnPage() {
         setIsLoadingExplanation(true);
         setDetailedExplanation('');
 
-        const prompt = `Explain the concept of "${item.title}" in simple terms for someone new to finance. The current description is: "${item.description}". Elaborate on this.`;
+        const languageName = languageMap[language];
+        const prompt = `Explain the concept of "${item.title}" in simple terms for someone new to finance. The current description is: "${item.description}". Elaborate on this. Please respond in ${languageName}.`;
         const result = await getAssistantResponseAction({ query: prompt });
 
         if (result.success && result.data?.response) {
