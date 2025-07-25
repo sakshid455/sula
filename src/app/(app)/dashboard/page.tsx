@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
@@ -11,6 +15,24 @@ export default function DashboardPage() {
     { id: 'L002', name: 'Car Loan', principal: '₹8,00,000', nextEmi: '₹15,000', date: '10 Jul, 2024' },
     { id: 'L003', name: 'Personal Loan', principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
   ];
+
+  const [loanAmount, setLoanAmount] = useState('');
+  const [interestRate, setInterestRate] = useState('');
+  const [loanTenure, setLoanTenure] = useState('');
+  const [emi, setEmi] = useState<string | null>(null);
+
+  const calculateEmi = () => {
+    const p = parseFloat(loanAmount);
+    const r = parseFloat(interestRate) / 100 / 12;
+    const n = parseFloat(loanTenure) * 12;
+
+    if (p > 0 && r > 0 && n > 0) {
+      const emiValue = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      setEmi(emiValue.toFixed(2));
+    } else {
+      setEmi(null);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -97,21 +119,23 @@ export default function DashboardPage() {
           <CardContent className="space-y-4">
             <div className="grid gap-2">
               <Label htmlFor="loan-amount">Loan Amount (₹)</Label>
-              <Input id="loan-amount" type="number" placeholder="e.g., 500000" />
+              <Input id="loan-amount" type="number" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="interest-rate">Interest Rate (%)</Label>
-              <Input id="interest-rate" type="number" placeholder="e.g., 8.5" />
+              <Input id="interest-rate" type="number" placeholder="e.g., 8.5" value={interestRate} onChange={(e) => setInterestRate(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="loan-tenure">Loan Tenure (Years)</Label>
-              <Input id="loan-tenure" type="number" placeholder="e.g., 5" />
+              <Input id="loan-tenure" type="number" placeholder="e.g., 5" value={loanTenure} onChange={(e) => setLoanTenure(e.target.value)} />
             </div>
             <div className="flex items-center justify-between">
-              <Button>Calculate EMI</Button>
+              <Button onClick={calculateEmi}>Calculate EMI</Button>
               <div className="text-right">
                 <p className="text-sm text-muted-foreground">Your EMI</p>
-                <p className="text-2xl font-bold">₹10,256</p>
+                <p className="text-2xl font-bold">
+                  {emi ? `₹${Number(emi).toLocaleString('en-IN')}` : '₹0'}
+                </p>
               </div>
             </div>
           </CardContent>
