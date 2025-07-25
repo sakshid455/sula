@@ -1,5 +1,8 @@
+
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Link from 'next/link'
 
@@ -25,6 +28,9 @@ export default function RegisterPage() {
                   <div className="grid gap-2">
                       <Input id="phone" type="tel" placeholder="Enter phone number" required className="h-12 bg-secondary border-none" />
                   </div>
+                  <div className="grid gap-2">
+                      <Input id="otp" placeholder="Enter OTP" required className="h-12 bg-secondary border-none" />
+                  </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
                       <Link href="/dashboard">Send OTP</Link>
                   </Button>
@@ -38,6 +44,47 @@ export default function RegisterPage() {
                   <div className="grid gap-2">
                       <Input id="password" type="password" placeholder="Password" required className="h-12 bg-secondary border-none" />
                   </div>
+                   <div className="grid grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="age">Age</Label>
+                        <Input id="age" type="number" placeholder="e.g., 30" />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="income">Annual Income (₹)</Label>
+                        <Input id="income" type="number" placeholder="e.g., 500000" />
+                    </div>
+                   </div>
+                   <div className="grid gap-2">
+                        <Label htmlFor="profession">Profession</Label>
+                        <Select>
+                            <SelectTrigger id="profession">
+                                <SelectValue placeholder="Select profession" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="salaried">Salaried</SelectItem>
+                                <SelectItem value="business">Business</SelectItem>
+                                <SelectItem value="student">Student</SelectItem>
+                                <SelectItem value="other">Other</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="location">Location</Label>
+                        <Input id="location" placeholder="e.g., New York" />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="language">Language</Label>
+                        <Select>
+                            <SelectTrigger id="language">
+                                <SelectValue placeholder="Select language" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="en">English</SelectItem>
+                                <SelectItem value="hi">Hindi</SelectItem>
+                                <SelectItem value="es">Spanish</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
                       <Link href="/dashboard">Sign Up</Link>
                   </Button>
