@@ -89,10 +89,10 @@ export default function ProfilePage() {
                   <SelectValue placeholder={t.profile_selectLanguage} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="en">{t.signup_english}</SelectItem>
-                  <SelectItem value="hi">{t.signup_hindi}</SelectItem>
-                  <SelectItem value="ta">{t.signup_tamil}</SelectItem>
-                  <SelectItem value="mr">{t.signup_marathi}</SelectItem>
+                  <SelectItem value="en">English</SelectItem>
+                  <SelectItem value="hi">हिंदी</SelectItem>
+                  <SelectItem value="ta">தமிழ்</SelectItem>
+                  <SelectItem value="mr">मराठी</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -105,5 +105,3 @@ export default function ProfilePage() {
     </div>
   )
 }
-
-    
