@@ -58,7 +58,7 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
             alt={`${bankName} Logo`}
             width={40}
             height={40}
-            className="rounded-full object-contain"
+            className="rounded-full object-contain bg-white p-1"
             data-ai-hint={hint}
             unoptimized // Required for SVG logos from external URLs
         />
@@ -195,12 +195,12 @@ export default function LoansPage() {
         ) : filteredLoans.map((loan, index) => (
           <Card key={index}>
             <CardHeader>
-              <div className="flex items-start justify-between">
-                <div>
+              <div className="flex items-center justify-between gap-4">
+                <div className='flex-grow'>
                   <CardTitle>{t[loan.providerKey as keyof typeof t]}</CardTitle>
                   <CardDescription>{t[loan.titleKey as keyof typeof t]}</CardDescription>
                 </div>
-                 <div className="p-2 bg-muted rounded-full">
+                 <div className="flex-shrink-0">
                     <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
                   </div>
               </div>
