@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -14,17 +15,21 @@ export default function LoginPage() {
         </div>
       </header>
       <div className="flex flex-1 items-center justify-center py-5">
-        <div className="w-full max-w-md">
-          <h2 className="text-3xl font-bold text-center mb-6">Welcome Back</h2>
-          <Tabs defaultValue="phone" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 bg-transparent border-b rounded-none p-0">
-              <TabsTrigger value="phone" className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:shadow-none rounded-none bg-transparent">Login with phone</TabsTrigger>
-              <TabsTrigger value="email" className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:shadow-none rounded-none bg-transparent">Login with email</TabsTrigger>
+        <div className="w-full max-w-md p-6">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold">Welcome Back</h2>
+            <p className="text-muted-foreground">Sign in to your account to continue.</p>
+          </div>
+          <Tabs defaultValue="phone" className="w-full mt-6">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="phone">Login with phone</TabsTrigger>
+              <TabsTrigger value="email">Login with email</TabsTrigger>
             </TabsList>
             <TabsContent value="phone" className="pt-6">
               <div className="space-y-4">
                   <div className="grid gap-2">
-                      <Input id="phone" type="tel" placeholder="Enter phone number" required className="h-12 bg-secondary border-none" />
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input id="phone" type="tel" placeholder="Enter phone number" required />
                   </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
                       <Link href="/dashboard">Send OTP</Link>
@@ -34,10 +39,12 @@ export default function LoginPage() {
             <TabsContent value="email" className="pt-6">
                <div className="grid gap-4">
                   <div className="grid gap-2">
-                      <Input id="email" type="email" placeholder="m@example.com" required className="h-12 bg-secondary border-none"/>
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" type="email" placeholder="m@example.com" required />
                   </div>
                   <div className="grid gap-2">
-                      <Input id="password" type="password" placeholder="Password" required className="h-12 bg-secondary border-none" />
+                       <Label htmlFor="password">Password</Label>
+                      <Input id="password" type="password" placeholder="Password" required />
                   </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
                       <Link href="/dashboard">Login</Link>
@@ -46,12 +53,10 @@ export default function LoginPage() {
             </TabsContent>
           </Tabs>
           <div className="mt-6 text-center text-sm text-muted-foreground">
-              Don&apos;t have an account?
-          </div>
-           <div className="px-0 py-3">
-               <Button variant="secondary" className="w-full h-12 text-base asChild">
-                  <Link href="/signup">Sign Up</Link>
-              </Button>
+              Don&apos;t have an account?{' '}
+              <Link href="/signup" className="text-primary hover:underline">
+                  Sign Up
+              </Link>
           </div>
         </div>
       </div>
