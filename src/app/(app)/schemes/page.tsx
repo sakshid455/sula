@@ -1,159 +1,32 @@
 
 'use client';
 
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles, Building, Tractor, University, User, Car, Home } from 'lucide-react';
+import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { getSchemesAction } from '@/lib/actions';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const allSchemes = [
-    { 
-      title: 'Pradhan Mantri Jan Dhan Yojana (PMJDY)', 
-      categoryKey: 'schemeCategory_banking', 
-      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
-      stateKey: 'location_national',
-      description: 'National Mission for Financial Inclusion to ensure access to financial services, including a bank account, credit, insurance, and pension.',
-      benefits: 'Zero balance bank account, RuPay debit card, and accident insurance cover of ₹2 lakh.',
-      deadline: 'Ongoing',
-      documents: 'Aadhaar Card, Passport-sized photographs.',
-      applicationUrl: 'https://pmjdy.gov.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'bank passbook',
-      icon: <Landmark className="size-8 text-primary" />
-    },
-    { 
-      title: 'Pradhan Mantri MUDRA Yojana (PMMY)', 
-      categoryKey: 'schemeCategory_business', 
-      beneficiaryKey: 'schemeBeneficiary_entrepreneurs', 
-      stateKey: 'location_national',
-      description: 'Provides loans up to ₹10 lakh to non-corporate, non-farm small/micro enterprises for income-generating activities.',
-      benefits: 'Loans under three categories: Shishu (up to ₹50,000), Kishore (₹50,001 to ₹5 lakh), and Tarun (₹5 lakh to ₹10 lakh).',
-      deadline: 'Ongoing',
-      documents: 'Business plan, KYC documents, and application form from a lending institution.',
-      applicationUrl: 'https://www.mudra.org.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'small shop',
-      icon: <Briefcase className="size-8 text-primary" />
-    },
-    { 
-      title: 'Stand-Up India Scheme', 
-      categoryKey: 'schemeCategory_business', 
-      beneficiaryKey: 'schemeBeneficiary_scStWomen', 
-      stateKey: 'location_national',
-      description: 'Facilitates bank loans between ₹10 lakh and ₹1 Crore to at least one SC/ST borrower and one woman borrower per bank branch for setting up a greenfield enterprise.',
-      benefits: 'Composite loan for setting up a new enterprise in manufacturing, services, or the trading sector.',
-      deadline: 'Ongoing',
-      documents: 'Caste/Tribe certificate (if applicable), Business plan, and bank application forms.',
-      applicationUrl: 'https://www.standupmitra.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'woman entrepreneur',
-      icon: <Briefcase className="size-8 text-primary" />
-    },
-    { 
-      title: 'Atal Pension Yojana (APY)', 
-      categoryKey: 'schemeCategory_pension', 
-      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
-      stateKey: 'location_national',
-      description: 'A pension scheme mainly for the unorganized sector workers, providing a guaranteed minimum monthly pension of ₹1,000 to ₹5,000 after the age of 60.',
-      benefits: 'Fixed monthly pension for the subscriber, and after their death, to the spouse.',
-      deadline: 'Ongoing',
-      documents: 'Aadhaar linked bank account.',
-      applicationUrl: 'https://www.npscra.nsdl.co.in/scheme-details.php',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'elderly couple',
-      icon: <IndianRupee className="size-8 text-primary" />
-    },
-     { 
-      title: 'SBI Recurring Deposit', 
-      categoryKey: 'schemeCategory_savings', 
-      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
-      stateKey: 'provider_sbi',
-      description: 'A product to provide a person with an opportunity to build up capital through regular monthly deposits of fixed sum over a period of time.',
-      benefits: 'Higher interest rates than savings accounts. Flexible tenure options.',
-      deadline: 'Ongoing',
-      documents: 'KYC documents for new customers.',
-      applicationUrl: 'https://retail.onlinesbi.sbi/retail/login.htm',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'piggy bank',
-      icon: <PiggyBank className="size-8 text-primary" />
-    },
-    { 
-      title: 'HDFC Bank Senior Citizen FD', 
-      categoryKey: 'schemeCategory_savings', 
-      beneficiaryKey: 'schemeBeneficiary_seniors', 
-      stateKey: 'provider_hdfc',
-      description: 'Fixed Deposit scheme for senior citizens offering higher interest rates.',
-      benefits: 'Preferential interest rates for individuals above 60 years of age.',
-      deadline: 'Ongoing',
-      documents: 'Age proof, KYC documents.',
-      applicationUrl: 'https://www.hdfcbank.com/personal/save/deposits/fixed-deposit/senior-citizen-fixed-deposit',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'happy senior citizen',
-      icon: <Sparkles className="size-8 text-primary" />
-    },
-    { 
-      title: 'National Scholarship Portal (NSP)', 
-      categoryKey: 'schemeCategory_scholarship', 
-      beneficiaryKey: 'schemeBeneficiary_students', 
-      stateKey: 'location_national',
-      description: 'A one-stop platform for students to apply for various scholarship schemes offered by different central and state government departments.',
-      benefits: 'Varies by scheme, includes financial assistance for pre-matric, post-matric, and higher education.',
-      deadline: 'Varies by scheme (typically between July-December)',
-      documents: 'Educational certificates, Domicile certificate, Caste/income certificate as per scheme.',
-      applicationUrl: 'https://scholarships.gov.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'students studying',
-      icon: <Award className="size-8 text-primary" />
-    },
-    { 
-      title: 'PM-KISAN Scheme', 
-      categoryKey: 'schemeCategory_subsidy', 
-      beneficiaryKey: 'schemeBeneficiary_farmers', 
-      stateKey: 'location_national',
-      description: 'A central sector scheme with 100% funding from the Government of India to supplement the financial needs of all land-holding farmers.',
-      benefits: '₹6,000 per year in three equal installments of ₹2,000 each.',
-      deadline: 'Ongoing',
-      documents: 'Land records, Aadhaar card, Bank account details.',
-      applicationUrl: 'https://pmkisan.gov.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'farmer in field',
-      icon: <Hand className="size-8 text-primary" />
-    },
-     { 
-      title: 'Mukhyamantri Kanya Utthan Yojana', 
-      categoryKey: 'schemeCategory_grant', 
-      beneficiaryKey: 'schemeBeneficiary_girlChild', 
-      stateKey: 'location_bihar',
-      description: 'A scheme by the Bihar government to promote girls education and curb child marriage.',
-      benefits: 'Financial assistance at various stages of a girl\'s life, from birth to graduation.',
-      deadline: 'Varies',
-      documents: 'Birth certificate, Domicile of Bihar, Educational documents.',
-      applicationUrl: 'https://ekalyan.bih.nic.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'girl smiling',
-      icon: <BookOpen className="size-8 text-primary" />
-    },
-    { 
-      title: 'Pradhan Mantri Suraksha Bima Yojana (PMSBY)', 
-      categoryKey: 'schemeCategory_insurance', 
-      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
-      stateKey: 'location_national',
-      description: 'Accident Insurance Scheme with a cover of ₹2 lakh for accidental death and full disability and ₹1 lakh for partial disability.',
-      benefits: 'Insurance cover at a premium of just ₹20 per year.',
-      deadline: 'Ongoing (enrollment period usually May)',
-      documents: 'Bank account with auto-debit facility.',
-      applicationUrl: 'https://www.jansuraksha.gov.in/',
-      image: 'https://placehold.co/300x200.png',
-      hint: 'insurance document',
-      icon: <ShieldCheck className="size-8 text-primary" />
-    },
-];
+interface Scheme {
+    title: string;
+    categoryKey: string;
+    beneficiaryKey: string;
+    stateKey: string;
+    description: string;
+    benefits: string;
+    deadline: string;
+    documents: string;
+    applicationUrl: string;
+    image: string;
+    hint: string;
+}
 
 const SchemeIcon = ({ categoryKey, className }: { categoryKey: string; className: string }) => {
     switch (categoryKey) {
@@ -174,10 +47,29 @@ export default function SchemesPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
 
+  const [allSchemes, setAllSchemes] = useState<Scheme[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [category, setCategory] = useState('all');
   const [beneficiary, setBeneficiary] = useState('all');
   const [location, setLocation] = useState('all');
+
+  useEffect(() => {
+    async function fetchSchemes() {
+        setIsLoading(true);
+        setError(null);
+        const result = await getSchemesAction({});
+        if (result.success && result.data) {
+            setAllSchemes(result.data.schemes);
+        } else {
+            setError(result.error || 'Failed to fetch schemes.');
+        }
+        setIsLoading(false);
+    }
+    fetchSchemes();
+  }, []);
 
   const filteredSchemes = allSchemes.filter(scheme => {
     const categoryText = t[scheme.categoryKey as keyof typeof t] as string;
@@ -203,7 +95,6 @@ export default function SchemesPage() {
     } else if (selectedLocationIsState) {
         matchesLocation = scheme.stateKey === `location_${location}`;
     }
-
 
     return matchesSearch && matchesCategory && matchesBeneficiary && matchesLocation;
   });
@@ -268,7 +159,39 @@ export default function SchemesPage() {
       </div>
       
       <div className="grid gap-6 md:grid-cols-1">
-        {filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
+        {isLoading ? (
+            Array.from({ length: 3 }).map((_, index) => (
+                <Card key={index} className="flex flex-col md:flex-row items-stretch">
+                    <div className="p-6 flex items-center justify-center">
+                        <Skeleton className="size-8 rounded-md" />
+                    </div>
+                    <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
+                        <div>
+                            <Skeleton className="h-6 w-3/4 mb-4" />
+                            <div className="flex gap-2 pt-2 flex-wrap">
+                                <Skeleton className="h-5 w-20 rounded-full" />
+                                <Skeleton className="h-5 w-24 rounded-full" />
+                            </div>
+                            <Skeleton className="h-4 w-full mt-4" />
+                            <Skeleton className="h-4 w-5/6 mt-2" />
+                            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <Skeleton className="h-12 w-full" />
+                                <Skeleton className="h-12 w-full" />
+                            </div>
+                        </div>
+                        <CardFooter className="p-0">
+                            <Skeleton className="h-10 w-28" />
+                        </CardFooter>
+                    </CardContent>
+                </Card>
+            ))
+        ) : error ? (
+            <Card>
+                <CardContent className="p-6 text-center text-destructive">
+                    <p>{error}</p>
+                </CardContent>
+            </Card>
+        ) : filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
           <Card key={index} className="flex flex-col md:flex-row items-stretch">
             <div className="p-6 flex items-center justify-center">
                 <SchemeIcon categoryKey={scheme.categoryKey} className="size-8 text-primary" />

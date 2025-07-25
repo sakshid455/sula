@@ -6,3 +6,4 @@ import '@/ai/flows/assistant-flow.ts';
 import '@/ai/flows/text-to-speech-flow.ts';
 import '@/ai/flows/get-credit-score-flow.ts';
 import '@/ai/flows/get-loan-options-flow.ts';
+import '@/ai/flows/get-schemes-flow.ts';
