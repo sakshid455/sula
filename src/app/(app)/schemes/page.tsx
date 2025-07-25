@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles } from 'lucide-react';
+import { Search, Landmark, Briefcase, IndianRupee, ShieldCheck, Award, Hand, BookOpen, PiggyBank, Sparkles, Building, Tractor, University, User, Car, Home } from 'lucide-react';
 import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
@@ -155,6 +155,21 @@ const allSchemes = [
     },
 ];
 
+const SchemeIcon = ({ categoryKey, className }: { categoryKey: string; className: string }) => {
+    switch (categoryKey) {
+        case 'schemeCategory_banking': return <Landmark className={className} />;
+        case 'schemeCategory_business': return <Briefcase className={className} />;
+        case 'schemeCategory_pension': return <IndianRupee className={className} />;
+        case 'schemeCategory_insurance': return <ShieldCheck className={className} />;
+        case 'schemeCategory_scholarship': return <Award className={className} />;
+        case 'schemeCategory_grant': return <BookOpen className={className} />;
+        case 'schemeCategory_subsidy': return <Hand className={className} />;
+        case 'schemeCategory_savings': return <PiggyBank className={className} />;
+        default: return <Sparkles className={className} />;
+    }
+};
+
+
 export default function SchemesPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
@@ -256,7 +271,7 @@ export default function SchemesPage() {
         {filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
           <Card key={index} className="flex flex-col md:flex-row items-stretch">
             <div className="p-6 flex items-center justify-center">
-                {scheme.icon}
+                <SchemeIcon categoryKey={scheme.categoryKey} className="size-8 text-primary" />
             </div>
             <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
                 <div>

@@ -111,7 +111,7 @@ export const translations = {
     compareLoans_allLocations: 'All Locations',
     compareLoans_maxInterestRate: 'Max Interest Rate',
     compareLoans_maxTenure: 'Max Tenure',
-    compareLoans_maxLoanAmount: 'Max Loan Amount',
+    compareLoans_maxLoanAmount: 'Loan Amount',
     compareLoans_loanOptions: 'Loan Options',
     compareLoans_interestRate: 'Interest Rate',
     compareLoans_maxAmount: 'Max Amount',
@@ -121,6 +121,7 @@ export const translations = {
     compareLoans_applyNow: 'Apply Now',
     compareLoans_noLoansFound: 'No loans match the selected criteria. Please adjust your filters.',
     compareLoans_by: 'by',
+    compareLoans_years: 'Years',
     
     // Loan Types
     loanType_gold: 'Gold Loan',
@@ -486,7 +487,7 @@ export const translations = {
     compareLoans_allLocations: 'सभी स्थान',
     compareLoans_maxInterestRate: 'अधिकतम ब्याज दर',
     compareLoans_maxTenure: 'अधिकतम अवधि',
-    compareLoans_maxLoanAmount: 'अधिकतम ऋण राशि',
+    compareLoans_maxLoanAmount: 'ऋण राशि',
     compareLoans_loanOptions: 'ऋण विकल्प',
     compareLoans_interestRate: 'ब्याज दर',
     compareLoans_maxAmount: 'अधिकतम राशि',
@@ -496,6 +497,7 @@ export const translations = {
     compareLoans_applyNow: 'अभी आवेदन करें',
     compareLoans_noLoansFound: 'चुने गए मानदंडों से कोई ऋण मेल नहीं खाता। कृपया अपने फ़िल्टर समायोजित करें।',
     compareLoans_by: 'द्वारा',
+    compareLoans_years: 'वर्ष',
 
     // Loan Types
     loanType_gold: 'स्वर्ण ऋण',
@@ -861,7 +863,7 @@ export const translations = {
     compareLoans_allLocations: 'அனைத்து இடங்கள்',
     compareLoans_maxInterestRate: 'அதிகபட்ச வட்டி விகிதம்',
     compareLoans_maxTenure: 'அதிகபட்ச பதவிக்காலம்',
-    compareLoans_maxLoanAmount: 'அதிகபட்ச கடன் தொகை',
+    compareLoans_maxLoanAmount: 'கடன் தொகை',
     compareLoans_loanOptions: 'கடன் விருப்பங்கள்',
     compareLoans_interestRate: 'வட்டி விகிதம்',
     compareLoans_maxAmount: 'அதிகபட்ச தொகை',
@@ -871,6 +873,7 @@ export const translations = {
     compareLoans_applyNow: 'இப்போது விண்ணப்பிக்கவும்',
     compareLoans_noLoansFound: 'தேர்ந்தெடுக்கப்பட்ட அளவுகோல்களுடன் எந்த கடன்களும் பொருந்தவில்லை. தயவுசெய்து உங்கள் வடிப்பான்களை சரிசெய்யவும்.',
     compareLoans_by: 'வழங்கியவர்',
+    compareLoans_years: 'ஆண்டுகள்',
     
     // Loan Types
     loanType_gold: 'தங்கக் கடன்',
@@ -1237,7 +1240,7 @@ export const translations = {
     compareLoans_allLocations: 'सर्व स्थाने',
     compareLoans_maxInterestRate: 'कमाल व्याज दर',
     compareLoans_maxTenure: 'कमाल कालावधी',
-    compareLoans_maxLoanAmount: 'कमाल कर्ज रक्कम',
+    compareLoans_maxLoanAmount: 'कर्ज रक्कम',
     compareLoans_loanOptions: 'कर्ज पर्याय',
     compareLoans_interestRate: 'व्याज दर',
     compareLoans_maxAmount: 'कमाल रक्कम',
@@ -1247,7 +1250,8 @@ export const translations = {
     compareLoans_applyNow: 'आता अर्ज करा',
     compareLoans_noLoansFound: 'निवडलेल्या निकषांशी कोणतेही कर्ज जुळत नाही. कृपया तुमचे फिल्टर समायोजित करा.',
     compareLoans_by: 'द्वारा',
-    
+    compareLoans_years: 'वर्षे',
+
     // Loan Types
     loanType_gold: 'सुवर्ण कर्ज',
     loanType_home: 'गृह कर्ज',
