@@ -19,7 +19,7 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Loan Amount</CardTitle>
+            <CardTitle className="text-sm font-medium">Total Loan Value</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -29,32 +29,32 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total EMI Paid</CardTitle>
+            <CardTitle className="text-sm font-medium">Monthly EMI</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹12,78,000</div>
-            <p className="text-xs text-muted-foreground">+₹68,500 this month</p>
+            <div className="text-2xl font-bold">₹68,500</div>
+            <p className="text-xs text-muted-foreground">Total for this month</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg. Interest Rate</CardTitle>
+            <CardTitle className="text-sm font-medium">Remaining Principal</CardTitle>
             <Percent className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">8.2%</div>
-            <p className="text-xs text-muted-foreground">Weighted average</p>
+            <div className="text-2xl font-bold">₹47,72,000</div>
+            <p className="text-xs text-muted-foreground">Total outstanding amount</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Next EMI Date</CardTitle>
+            <CardTitle className="text-sm font-medium">Interest Paid / Remaining</CardTitle>
             <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">05 Jul, 2024</div>
-            <p className="text-xs text-muted-foreground">For Home Loan</p>
+            <div className="text-2xl font-bold">₹12.78L / ₹25.4L</div>
+            <p className="text-xs text-muted-foreground">Across all loans</p>
           </CardContent>
         </Card>
       </div>
