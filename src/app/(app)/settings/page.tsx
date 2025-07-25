@@ -1,20 +1,29 @@
+
+'use client';
+
+import { useContext } from 'react';
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
 import { User, Bell, Text, Eye, Moon, HelpCircle, Headset } from "lucide-react"
 import Link from "next/link"
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 export default function SettingsPage() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const settingsItems = [
     {
-      title: "Personal Details",
-      description: "Update your personal details",
+      title: t.settings_personalDetails,
+      description: t.settings_personalDetailsDesc,
       icon: <User className="size-6" />,
       href: "/settings/profile"
     },
     {
-      title: "Alerts & Reminders",
-      description: "Manage your notification preferences",
+      title: t.settings_alertsAndReminders,
+      description: t.settings_alertsAndRemindersDesc,
       icon: <Bell className="size-6" />,
       href: "/settings/notifications"
     }
@@ -22,38 +31,38 @@ export default function SettingsPage() {
 
   const appSettingsItems = [
      {
-      title: "Font Size",
-      description: "Adjust font size for better readability",
+      title: t.settings_fontSize,
+      description: t.settings_fontSizeDesc,
       icon: <Text className="size-6" />,
     },
     {
-      title: "Accessibility",
-      description: "Enable high contrast mode for improved visibility",
+      title: t.settings_accessibility,
+      description: t.settings_accessibilityDesc,
       icon: <Eye className="size-6" />,
     },
   ]
 
   const helpAndSupportItems = [
     {
-      title: "Help Center",
-      description: "Get assistance with the app",
+      title: t.settings_helpCenter,
+      description: t.settings_helpCenterDesc,
       icon: <HelpCircle className="size-6" />,
     },
     {
-      title: "Contact Support",
-      description: "Contact our support team",
+      title: t.settings_contactSupport,
+      description: t.settings_contactSupportDesc,
       icon: <Headset className="size-6" />,
     },
   ]
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold font-headline">Settings</h1>
+      <h1 className="text-3xl font-bold font-headline">{t.settings_title}</h1>
 
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Personal Information</CardTitle>
+            <CardTitle>{t.settings_personalInfo}</CardTitle>
           </CardHeader>
           <CardContent className="divide-y divide-border">
             {settingsItems.map(item => (
@@ -74,7 +83,7 @@ export default function SettingsPage() {
         
         <Card>
           <CardHeader>
-            <CardTitle>App Settings</CardTitle>
+            <CardTitle>{t.settings_appSettings}</CardTitle>
           </CardHeader>
           <CardContent className="divide-y divide-border">
             {appSettingsItems.map(item => (
@@ -94,8 +103,8 @@ export default function SettingsPage() {
                   <Moon className="size-6" />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <p className="text-base font-medium leading-normal line-clamp-1">Dark Mode</p>
-                  <p className="text-sm text-muted-foreground leading-normal line-clamp-2">Switch between light and dark themes</p>
+                  <p className="text-base font-medium leading-normal line-clamp-1">{t.settings_darkMode}</p>
+                  <p className="text-sm text-muted-foreground leading-normal line-clamp-2">{t.settings_darkModeDesc}</p>
                 </div>
               </div>
               <Switch />
@@ -105,7 +114,7 @@ export default function SettingsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Help & Support</CardTitle>
+            <CardTitle>{t.settings_helpAndSupport}</CardTitle>
           </CardHeader>
           <CardContent className="divide-y divide-border">
             {helpAndSupportItems.map(item => (
@@ -123,9 +132,11 @@ export default function SettingsPage() {
         </Card>
 
         <div className="flex justify-end">
-          <Button>Save Settings</Button>
+          <Button>{t.saveChanges}</Button>
         </div>
       </div>
     </div>
   )
 }
+
+    

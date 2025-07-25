@@ -1,76 +1,84 @@
 
+'use client';
+
+import { useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar } from "lucide-react"
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 export default function LearnPage() {
+    const { language } = useContext(LanguageContext);
+    const t = translations[language];
+    
     const understandingLoans = [
         {
-            title: "EMI Explained",
-            description: "Learn about Equated Monthly Installments and how they work.",
+            title: t.learn_emiExplained,
+            description: t.learn_emiExplainedDesc,
             icon: <DollarSign className="size-6" />
         },
         {
-            title: "Loan Processing Fees",
-            description: "Understand the fees associated with loan applications.",
+            title: t.learn_processingFees,
+            description: t.learn_processingFeesDesc,
             icon: <FileText className="size-6" />
         },
         {
-            title: "Interest Rates",
-            description: "Explore different types of interest rates and their impact.",
+            title: t.learn_interestRates,
+            description: t.learn_interestRatesDesc,
             icon: <Percent className="size-6" />
         }
     ];
 
     const creditScoreEducation = [
         {
-            title: "What is a Credit Score?",
-            description: "Discover the importance of your credit score in financial decisions.",
+            title: t.learn_whatIsCreditScore,
+            description: t.learn_whatIsCreditScoreDesc,
             icon: <ShieldCheck className="size-6" />
         },
         {
-            title: "Improving Your Credit Score",
-            description: "Tips and strategies to boost your creditworthiness.",
+            title: t.learn_improvingCreditScore,
+            description: t.learn_improvingCreditScoreDesc,
             icon: <History className="size-6" />
         },
         {
-            title: "Credit Score Factors",
-            description: "Learn about the key elements that influence your credit score.",
+            title: t.learn_creditScoreFactors,
+            description: t.learn_creditScoreFactorsDesc,
             icon: <CreditCard className="size-6" />
         }
     ];
 
     const governmentSchemes = [
         {
-            title: "Housing Schemes",
-            description: "Explore government initiatives to help you own a home.",
+            title: t.learn_housingSchemes,
+            description: t.learn_housingSchemesDesc,
             icon: <Home className="size-6" />
         },
         {
-            title: "Business Loans",
-            description: "Find out about schemes supporting small and medium businesses.",
+            title: t.learn_businessLoans,
+            description: t.learn_businessLoansDesc,
             icon: <Briefcase className="size-6" />
         },
         {
-            title: "Education Loans",
-            description: "Learn about financial aid options for higher education.",
+            title: t.learn_educationLoans,
+            description: t.learn_educationLoansDesc,
             icon: <GraduationCap className="size-6" />
         }
     ];
 
     const financialPlanning = [
         {
-            title: "Savings Strategies",
-            description: "Effective ways to save money and achieve your financial goals.",
+            title: t.learn_savingsStrategies,
+            description: t.learn_savingsStrategiesDesc,
             icon: <PiggyBank className="size-6" />
         },
         {
-            title: "Investment Basics",
-            description: "Introduction to different investment options and risk management.",
+            title: t.learn_investmentBasics,
+            description: t.learn_investmentBasicsDesc,
             icon: <LineChart className="size-6" />
         },
         {
-            title: "Budgeting Tips",
-            description: "Create and manage a budget to track expenses and save effectively.",
+            title: t.learn_budgetingTips,
+            description: t.learn_budgetingTipsDesc,
             icon: <Calendar className="size-6" />
         }
     ];
@@ -78,12 +86,12 @@ export default function LearnPage() {
     return (
         <div className="flex flex-col gap-6">
             <div className="space-y-1">
-                <h1 className="text-3xl font-bold font-headline">Financial Literacy Hub</h1>
-                <p className="text-muted-foreground">Empower yourself with financial knowledge.</p>
+                <h1 className="text-3xl font-bold font-headline">{t.learn_title}</h1>
+                <p className="text-muted-foreground">{t.learn_description}</p>
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold font-headline mb-4">Understanding Loans</h2>
+                <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_understandingLoans}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {understandingLoans.map((item, index) => (
                         <Card key={index}>
@@ -100,7 +108,7 @@ export default function LearnPage() {
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold font-headline mb-4">Credit Score Education</h2>
+                <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_creditScoreEducation}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {creditScoreEducation.map((item, index) => (
                         <Card key={index}>
@@ -117,7 +125,7 @@ export default function LearnPage() {
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold font-headline mb-4">Government Schemes</h2>
+                <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_governmentSchemes}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {governmentSchemes.map((item, index) => (
                         <Card key={index}>
@@ -134,7 +142,7 @@ export default function LearnPage() {
             </div>
 
             <div>
-                <h2 className="text-2xl font-bold font-headline mb-4">Financial Planning</h2>
+                <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_financialPlanning}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {financialPlanning.map((item, index) => (
                         <Card key={index}>
@@ -152,3 +160,5 @@ export default function LearnPage() {
         </div>
     )
 }
+
+    

@@ -1,65 +1,83 @@
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import Link from 'next/link'
+'use client';
 
-export default function LoginPage() {
+import { useContext } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Link from 'next/link';
+import { LanguageProvider, LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
+
+function LoginPageContent() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="flex items-center justify-between whitespace-nowrap border-b bg-card px-10 py-3">
         <div className="flex items-center gap-4">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary"><path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path></svg>
-          <h2 className="text-lg font-bold">FinApp</h2>
+          <h2 className="text-lg font-bold">{t.appName}</h2>
         </div>
       </header>
       <div className="flex flex-1 items-center justify-center py-5">
         <div className="w-full max-w-md p-6">
           <div className="text-center">
-            <h2 className="text-3xl font-bold">Welcome Back</h2>
-            <p className="text-muted-foreground">Sign in to your account to continue.</p>
+            <h2 className="text-3xl font-bold">{t.login_welcomeBack}</h2>
+            <p className="text-muted-foreground">{t.login_signInToContinue}</p>
           </div>
           <Tabs defaultValue="email" className="w-full mt-6">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="email">Login with Email</TabsTrigger>
-              <TabsTrigger value="phone">Login with Phone</TabsTrigger>
+              <TabsTrigger value="email">{t.login_withEmail}</TabsTrigger>
+              <TabsTrigger value="phone">{t.login_withPhone}</TabsTrigger>
             </TabsList>
             <TabsContent value="email" className="pt-6">
                <div className="grid gap-4">
                   <div className="grid gap-2">
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email">{t.login_email}</Label>
                       <Input id="email" type="email" placeholder="m@example.com" required />
                   </div>
                   <div className="grid gap-2">
-                       <Label htmlFor="password">Password</Label>
-                      <Input id="password" type="password" placeholder="Password" required />
+                       <Label htmlFor="password">{t.login_password}</Label>
+                      <Input id="password" type="password" placeholder={t.login_password} required />
                   </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
-                      <Link href="/dashboard">Login</Link>
+                      <Link href="/dashboard">{t.login_login}</Link>
                   </Button>
               </div>
             </TabsContent>
             <TabsContent value="phone" className="pt-6">
               <div className="space-y-4">
                   <div className="grid gap-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" type="tel" placeholder="Enter phone number" required />
+                      <Label htmlFor="phone">{t.login_phoneNumber}</Label>
+                      <Input id="phone" type="tel" placeholder={t.login_phoneNumber} required />
                   </div>
                   <Button type="submit" className="w-full h-12 text-base asChild">
-                      <Link href="/dashboard">Send OTP</Link>
+                      <Link href="/dashboard">{t.login_sendOTP}</Link>
                   </Button>
               </div>
             </TabsContent>
           </Tabs>
           <div className="mt-6 text-center text-sm text-muted-foreground">
-              Don&apos;t have an account?{' '}
+              {t.login_dontHaveAccount}{' '}
               <Link href="/signup" className="text-primary hover:underline">
-                  Sign Up
+                  {t.login_signUp}
               </Link>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
+
+export default function LoginPage() {
+    return (
+        <LanguageProvider>
+            <LoginPageContent />
+        </LanguageProvider>
+    )
+}
+
+    

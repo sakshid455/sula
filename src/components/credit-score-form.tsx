@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Lightbulb, ListChecks, Loader2 } from 'lucide-react';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 const formSchema = z.object({
   creditHistory: z.string().min(50, 'Please provide a more detailed credit history for better tips.'),
@@ -21,6 +23,9 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export function CreditScoreForm() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const [tips, setTips] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -53,8 +58,8 @@ export function CreditScoreForm() {
         <div className="flex items-start gap-2">
             <Lightbulb className="h-6 w-6 text-primary mt-1" />
             <div>
-                <CardTitle>Get Improvement Tips</CardTitle>
-                <CardDescription>Receive AI-powered tips to boost your score.</CardDescription>
+                <CardTitle>{t.creditScoreForm_title}</CardTitle>
+                <CardDescription>{t.creditScoreForm_description}</CardDescription>
             </div>
         </div>
       </CardHeader>
@@ -66,10 +71,10 @@ export function CreditScoreForm() {
               name="creditHistory"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Credit History Summary</FormLabel>
+                  <FormLabel>{t.creditScoreForm_historyLabel}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Describe your credit situation, e.g., 'I have 2 credit cards with high balances, a car loan, and I missed a payment 3 months ago...'"
+                      placeholder={t.creditScoreForm_historyPlaceholder}
                       className="resize-none h-32"
                       {...field}
                     />
@@ -82,7 +87,7 @@ export function CreditScoreForm() {
                 <div className='mt-4'>
                     <Alert>
                         <ListChecks className="h-4 w-4" />
-                        <AlertTitle>Your Personalized Tips</AlertTitle>
+                        <AlertTitle>{t.creditScoreForm_personalizedTips}</AlertTitle>
                         <AlertDescription>
                             <ul className="mt-2 list-disc pl-5 space-y-1">
                                 {tips.map((tip, index) => (
@@ -96,7 +101,7 @@ export function CreditScoreForm() {
             {error && (
               <div className="mt-4">
                 <Alert variant="destructive">
-                  <AlertTitle>Error</AlertTitle>
+                  <AlertTitle>{t.creditScoreForm_error}</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               </div>
@@ -107,10 +112,10 @@ export function CreditScoreForm() {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Generating...
+                  {t.creditScoreForm_generating}
                 </>
               ) : (
-                'Get Tips'
+                t.creditScoreForm_getTips
               )}
             </Button>
           </CardFooter>
@@ -119,3 +124,5 @@ export function CreditScoreForm() {
     </Card>
   );
 }
+
+    

@@ -1,9 +1,12 @@
 
 'use client';
 
+import { useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { CreditScoreForm } from '@/components/credit-score-form';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 const scoreHistoryData = [
   { month: 'Jan', score: 680 },
@@ -21,30 +24,33 @@ const scoreHistoryData = [
 ];
 
 export default function CreditScorePage() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   return (
     <div className="flex flex-col gap-6">
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline">Credit Score</h1>
-        <p className="text-muted-foreground">View your current credit score and track your credit score history.</p>
+        <h1 className="text-3xl font-bold font-headline">{t.creditScore_title}</h1>
+        <p className="text-muted-foreground">{t.creditScore_description}</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Your Credit Score</CardTitle>
+              <CardTitle>{t.creditScore_yourScore}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center justify-center text-center p-6">
                <div className="text-7xl font-bold text-primary">760</div>
-               <p className="font-semibold text-green-600">Excellent</p>
-               <p className="text-xs text-muted-foreground">Updated on 1st December, 2024</p>
+               <p className="font-semibold text-green-600">{t.creditScore_excellent}</p>
+               <p className="text-xs text-muted-foreground">{t.creditScore_updatedOn}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Credit Score History</CardTitle>
-              <CardDescription>Your credit score trend over the last 12 months.</CardDescription>
+              <CardTitle>{t.creditScore_history}</CardTitle>
+              <CardDescription>{t.creditScore_historyDesc}</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={250}>
@@ -72,27 +78,27 @@ export default function CreditScorePage() {
 
            <Card>
             <CardHeader>
-                <CardTitle>Factors Affecting Your Credit Score</CardTitle>
+                <CardTitle>{t.creditScore_factors}</CardTitle>
             </CardHeader>
             <CardContent className="divide-y">
                 <div className="grid grid-cols-3 items-center py-3">
-                    <span className="text-muted-foreground">Payment History</span>
+                    <span className="text-muted-foreground">{t.creditScore_paymentHistory}</span>
                     <span className="col-span-2 font-medium">35%</span>
                 </div>
                 <div className="grid grid-cols-3 items-center py-3">
-                    <span className="text-muted-foreground">Credit Utilization</span>
+                    <span className="text-muted-foreground">{t.creditScore_creditUtilization}</span>
                     <span className="col-span-2 font-medium">30%</span>
                 </div>
                 <div className="grid grid-cols-3 items-center py-3">
-                    <span className="text-muted-foreground">Length of Credit History</span>
+                    <span className="text-muted-foreground">{t.creditScore_lengthOfCreditHistory}</span>
                     <span className="col-span-2 font-medium">15%</span>
                 </div>
                  <div className="grid grid-cols-3 items-center py-3">
-                    <span className="text-muted-foreground">Credit Mix</span>
+                    <span className="text-muted-foreground">{t.creditScore_creditMix}</span>
                     <span className="col-span-2 font-medium">10%</span>
                 </div>
                  <div className="grid grid-cols-3 items-center py-3">
-                    <span className="text-muted-foreground">New Credit</span>
+                    <span className="text-muted-foreground">{t.creditScore_newCredit}</span>
                     <span className="col-span-2 font-medium">10%</span>
                 </div>
             </CardContent>
@@ -105,25 +111,25 @@ export default function CreditScorePage() {
             <CreditScoreForm />
              <Card>
               <CardHeader>
-                <CardTitle>Credit Advisory</CardTitle>
+                <CardTitle>{t.creditScore_advisory}</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-                    <li>Pay your bills on time, every time.</li>
-                    <li>Keep your credit utilization below 30%.</li>
-                    <li>Avoid opening too many new accounts at once.</li>
-                    <li>Regularly check your credit report for errors.</li>
-                    <li>Maintain a mix of different credit types.</li>
+                    <li>{t.creditScore_advisoryTip1}</li>
+                    <li>{t.creditScore_advisoryTip2}</li>
+                    <li>{t.creditScore_advisoryTip3}</li>
+                    <li>{t.creditScore_advisoryTip4}</li>
+                    <li>{t.creditScore_advisoryTip5}</li>
                 </ul>
               </CardContent>
             </Card>
             <Card>
                 <CardHeader>
-                    <CardTitle>Impact of Loan Applications</CardTitle>
+                    <CardTitle>{t.creditScore_loanImpact}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-sm text-muted-foreground">
-                        Applying for multiple loans within a short period can negatively impact your credit score. Each application triggers a hard inquiry, which can lower your score. It's advisable to space out your loan applications to minimize this impact.
+                        {t.creditScore_loanImpactDesc}
                     </p>
                 </CardContent>
             </Card>
@@ -133,3 +139,5 @@ export default function CreditScorePage() {
     </div>
   );
 }
+
+    

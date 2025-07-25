@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,13 +9,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Search } from 'lucide-react';
 import Image from 'next/image';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 const allSchemes = [
     { 
       title: 'Pradhan Mantri Jan Dhan Yojana (PMJDY)', 
-      category: 'Banking', 
-      beneficiary: 'All Citizens', 
-      state: 'National',
+      categoryKey: 'schemeCategory_banking', 
+      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
+      stateKey: 'location_national',
       description: 'National Mission for Financial Inclusion to ensure access to financial services, including a bank account, credit, insurance, and pension.',
       benefits: 'Zero balance bank account, RuPay debit card, and accident insurance cover of ₹2 lakh.',
       deadline: 'Ongoing',
@@ -26,9 +28,9 @@ const allSchemes = [
     },
     { 
       title: 'Pradhan Mantri MUDRA Yojana (PMMY)', 
-      category: 'Business', 
-      beneficiary: 'Entrepreneurs', 
-      state: 'National',
+      categoryKey: 'schemeCategory_business', 
+      beneficiaryKey: 'schemeBeneficiary_entrepreneurs', 
+      stateKey: 'location_national',
       description: 'Provides loans up to ₹10 lakh to non-corporate, non-farm small/micro enterprises for income-generating activities.',
       benefits: 'Loans under three categories: Shishu (up to ₹50,000), Kishore (₹50,001 to ₹5 lakh), and Tarun (₹5 lakh to ₹10 lakh).',
       deadline: 'Ongoing',
@@ -39,9 +41,9 @@ const allSchemes = [
     },
     { 
       title: 'Stand-Up India Scheme', 
-      category: 'Business', 
-      beneficiary: 'SC/ST/Women', 
-      state: 'National',
+      categoryKey: 'schemeCategory_business', 
+      beneficiaryKey: 'schemeBeneficiary_scStWomen', 
+      stateKey: 'location_national',
       description: 'Facilitates bank loans between ₹10 lakh and ₹1 Crore to at least one SC/ST borrower and one woman borrower per bank branch for setting up a greenfield enterprise.',
       benefits: 'Composite loan for setting up a new enterprise in manufacturing, services, or the trading sector.',
       deadline: 'Ongoing',
@@ -52,9 +54,9 @@ const allSchemes = [
     },
     { 
       title: 'Atal Pension Yojana (APY)', 
-      category: 'Pension', 
-      beneficiary: 'All Citizens', 
-      state: 'National',
+      categoryKey: 'schemeCategory_pension', 
+      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
+      stateKey: 'location_national',
       description: 'A pension scheme mainly for the unorganized sector workers, providing a guaranteed minimum monthly pension of ₹1,000 to ₹5,000 after the age of 60.',
       benefits: 'Fixed monthly pension for the subscriber, and after their death, to the spouse.',
       deadline: 'Ongoing',
@@ -65,9 +67,9 @@ const allSchemes = [
     },
     { 
       title: 'National Scholarship Portal (NSP)', 
-      category: 'Scholarship', 
-      beneficiary: 'Students', 
-      state: 'National',
+      categoryKey: 'schemeCategory_scholarship', 
+      beneficiaryKey: 'schemeBeneficiary_students', 
+      stateKey: 'location_national',
       description: 'A one-stop platform for students to apply for various scholarship schemes offered by different central and state government departments.',
       benefits: 'Varies by scheme, includes financial assistance for pre-matric, post-matric, and higher education.',
       deadline: 'Varies by scheme (typically between July-December)',
@@ -78,9 +80,9 @@ const allSchemes = [
     },
     { 
       title: 'PM-KISAN Scheme', 
-      category: 'Subsidy', 
-      beneficiary: 'Farmers', 
-      state: 'National',
+      categoryKey: 'schemeCategory_subsidy', 
+      beneficiaryKey: 'schemeBeneficiary_farmers', 
+      stateKey: 'location_national',
       description: 'A central sector scheme with 100% funding from the Government of India to supplement the financial needs of all land-holding farmers.',
       benefits: '₹6,000 per year in three equal installments of ₹2,000 each.',
       deadline: 'Ongoing',
@@ -91,9 +93,9 @@ const allSchemes = [
     },
      { 
       title: 'Mukhyamantri Kanya Utthan Yojana', 
-      category: 'Grant', 
-      beneficiary: 'Girl Child', 
-      state: 'Bihar',
+      categoryKey: 'schemeCategory_grant', 
+      beneficiaryKey: 'schemeBeneficiary_girlChild', 
+      stateKey: 'location_bihar',
       description: 'A scheme by the Bihar government to promote girls education and curb child marriage.',
       benefits: 'Financial assistance at various stages of a girl\'s life, from birth to graduation.',
       deadline: 'Varies',
@@ -104,9 +106,9 @@ const allSchemes = [
     },
     { 
       title: 'Pradhan Mantri Suraksha Bima Yojana (PMSBY)', 
-      category: 'Insurance', 
-      beneficiary: 'All Citizens', 
-      state: 'National',
+      categoryKey: 'schemeCategory_insurance', 
+      beneficiaryKey: 'schemeBeneficiary_allCitizens', 
+      stateKey: 'location_national',
       description: 'Accident Insurance Scheme with a cover of ₹2 lakh for accidental death and full disability and ₹1 lakh for partial disability.',
       benefits: 'Insurance cover at a premium of just ₹20 per year.',
       deadline: 'Ongoing (enrollment period usually May)',
@@ -118,16 +120,23 @@ const allSchemes = [
 ];
 
 export default function SchemesPage() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const [searchTerm, setSearchTerm] = useState('');
   const [category, setCategory] = useState('all');
   const [beneficiary, setBeneficiary] = useState('all');
   const [location, setLocation] = useState('all');
 
   const filteredSchemes = allSchemes.filter(scheme => {
+    const categoryText = t[scheme.categoryKey as keyof typeof t] as string;
+    const beneficiaryText = t[scheme.beneficiaryKey as keyof typeof t] as string;
+    const locationText = t[scheme.stateKey as keyof typeof t] as string;
+
     const matchesSearch = scheme.title.toLowerCase().includes(searchTerm.toLowerCase()) || scheme.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = category === 'all' || scheme.category.toLowerCase() === category;
-    const matchesBeneficiary = beneficiary === 'all' || scheme.beneficiary.toLowerCase().replace(' ', '-') === beneficiary;
-    const matchesLocation = location === 'all' || scheme.state.toLowerCase() === location || scheme.state === 'National';
+    const matchesCategory = category === 'all' || categoryText.toLowerCase() === category;
+    const matchesBeneficiary = beneficiary === 'all' || beneficiaryText.toLowerCase().replace(' ', '-') === beneficiary;
+    const matchesLocation = location === 'all' || locationText.toLowerCase() === location || locationText === 'National' || locationText === 'राष्ट्रीय';
 
     return matchesSearch && matchesCategory && matchesBeneficiary && matchesLocation;
   });
@@ -135,54 +144,54 @@ export default function SchemesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline">Government Schemes</h1>
-        <p className="text-muted-foreground">Explore financial schemes and benefits from the government.</p>
+        <h1 className="text-3xl font-bold font-headline">{t.schemes_title}</h1>
+        <p className="text-muted-foreground">{t.schemes_description}</p>
       </div>
 
       <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input type="search" placeholder="Search for schemes..." className="pl-8 sm:w-full" onChange={(e) => setSearchTerm(e.target.value)} />
+          <Input type="search" placeholder={t.schemes_searchPlaceholder} className="pl-8 sm:w-full" onChange={(e) => setSearchTerm(e.target.value)} />
       </div>
       
       <div className="flex flex-wrap gap-3">
           <Select onValueChange={setCategory} defaultValue="all">
             <SelectTrigger className="w-auto">
-              <SelectValue placeholder="Category" />
+              <SelectValue placeholder={t.schemes_category} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Categories</SelectItem>
-              <SelectItem value="banking">Banking</SelectItem>
-              <SelectItem value="business">Business</SelectItem>
-              <SelectItem value="pension">Pension</SelectItem>
-              <SelectItem value="insurance">Insurance</SelectItem>
-              <SelectItem value="scholarship">Scholarship</SelectItem>
-              <SelectItem value="grant">Grant</SelectItem>
-              <SelectItem value="subsidy">Subsidy</SelectItem>
+              <SelectItem value="all">{t.schemes_allCategories}</SelectItem>
+              <SelectItem value="banking">{t.schemeCategory_banking}</SelectItem>
+              <SelectItem value="business">{t.schemeCategory_business}</SelectItem>
+              <SelectItem value="pension">{t.schemeCategory_pension}</SelectItem>
+              <SelectItem value="insurance">{t.schemeCategory_insurance}</SelectItem>
+              <SelectItem value="scholarship">{t.schemeCategory_scholarship}</SelectItem>
+              <SelectItem value="grant">{t.schemeCategory_grant}</SelectItem>
+              <SelectItem value="subsidy">{t.schemeCategory_subsidy}</SelectItem>
             </SelectContent>
           </Select>
           <Select onValueChange={setBeneficiary} defaultValue="all">
             <SelectTrigger className="w-auto">
-              <SelectValue placeholder="Beneficiary Group" />
+              <SelectValue placeholder={t.schemes_beneficiaryGroup} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Beneficiaries</SelectItem>
-              <SelectItem value="all-citizens">All Citizens</SelectItem>
-              <SelectItem value="women">Women</SelectItem>
-              <SelectItem value="sc/st/women">SC/ST/Women</SelectItem>
-              <SelectItem value="entrepreneurs">Entrepreneurs</SelectItem>
-              <SelectItem value="students">Students</SelectItem>
-              <SelectItem value="farmers">Farmers</SelectItem>
-              <SelectItem value="girl-child">Girl Child</SelectItem>
+              <SelectItem value="all">{t.schemes_allBeneficiaries}</SelectItem>
+              <SelectItem value="all-citizens">{t.schemeBeneficiary_allCitizens}</SelectItem>
+              <SelectItem value="women">{t.schemeBeneficiary_women}</SelectItem>
+              <SelectItem value="sc/st/women">{t.schemeBeneficiary_scStWomen}</SelectItem>
+              <SelectItem value="entrepreneurs">{t.schemeBeneficiary_entrepreneurs}</SelectItem>
+              <SelectItem value="students">{t.schemeBeneficiary_students}</SelectItem>
+              <SelectItem value="farmers">{t.schemeBeneficiary_farmers}</SelectItem>
+              <SelectItem value="girl-child">{t.schemeBeneficiary_girlChild}</SelectItem>
             </SelectContent>
           </Select>
            <Select onValueChange={setLocation} defaultValue="all">
             <SelectTrigger className="w-auto">
-              <SelectValue placeholder="Location" />
+              <SelectValue placeholder={t.schemes_location} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Locations</SelectItem>
-              <SelectItem value="national">National</SelectItem>
-              <SelectItem value="bihar">Bihar</SelectItem>
+              <SelectItem value="all">{t.schemes_allLocations}</SelectItem>
+              <SelectItem value="national">{t.location_national}</SelectItem>
+              <SelectItem value="bihar">{t.location_bihar}</SelectItem>
             </SelectContent>
           </Select>
       </div>
@@ -194,29 +203,29 @@ export default function SchemesPage() {
                 <div>
                     <CardTitle className="text-lg">{scheme.title}</CardTitle>
                     <div className="flex gap-2 pt-2 flex-wrap">
-                        <Badge variant="secondary">{scheme.category}</Badge>
-                        <Badge variant="outline">{scheme.beneficiary}</Badge>
-                        <Badge variant="outline">{scheme.state}</Badge>
+                        <Badge variant="secondary">{t[scheme.categoryKey as keyof typeof t]}</Badge>
+                        <Badge variant="outline">{t[scheme.beneficiaryKey as keyof typeof t]}</Badge>
+                        <Badge variant="outline">{t[scheme.stateKey as keyof typeof t]}</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground mt-4">{scheme.description}</p>
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div>
-                            <p className="font-semibold text-card-foreground">Benefits:</p>
+                            <p className="font-semibold text-card-foreground">{t.schemes_benefits}</p>
                             <p className="text-muted-foreground">{scheme.benefits}</p>
                         </div>
                          <div>
-                            <p className="font-semibold text-card-foreground">Deadline:</p>
+                            <p className="font-semibold text-card-foreground">{t.schemes_deadline}</p>
                             <p className="text-muted-foreground">{scheme.deadline}</p>
                         </div>
                          <div>
-                            <p className="font-semibold text-card-foreground">Documents:</p>
+                            <p className="font-semibold text-card-foreground">{t.schemes_documents}</p>
                             <p className="text-muted-foreground">{scheme.documents}</p>
                         </div>
                     </div>
                 </div>
                 <CardFooter className="p-0">
                     <Button asChild>
-                        <a href={scheme.applicationUrl} target="_blank" rel="noopener noreferrer">View Details</a>
+                        <a href={scheme.applicationUrl} target="_blank" rel="noopener noreferrer">{t.schemes_viewDetails}</a>
                     </Button>
                 </CardFooter>
             </CardContent>
@@ -224,7 +233,7 @@ export default function SchemesPage() {
         )) : (
             <Card>
                 <CardContent className="p-6 text-center">
-                    <p>No schemes match the selected criteria. Please adjust your filters.</p>
+                    <p>{t.schemes_noSchemesFound}</p>
                 </CardContent>
             </Card>
         )}
@@ -232,3 +241,5 @@ export default function SchemesPage() {
     </div>
   );
 }
+
+    

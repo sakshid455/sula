@@ -24,25 +24,26 @@ import {
   Sparkles,
   Languages,
 } from 'lucide-react';
-import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { LanguageContext, Language } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 export function MainSidebar() {
   const pathname = usePathname();
   const { language, setLanguage } = useContext(LanguageContext);
+  const t = translations[language];
   
   const menuItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: Home },
-    { href: '/loans', label: 'Loan Aggregation', icon: HandCoins },
-    { href: '/compare-loans', label: 'Compare Loans', icon: GitCompareArrows },
-    { href: '/manage-loans', label: 'Manage Loans', icon: Wallet },
-    { href: '/schemes', label: 'Government Schemes', icon: Presentation },
-    { href: '/credit-score', label: 'Credit Score', icon: LineChart },
-    { href: '/learn', label: 'Learn', icon: GraduationCap },
-    { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles },
+    { href: '/dashboard', label: t.sidebar_dashboard, icon: Home },
+    { href: '/loans', label: t.sidebar_loanAggregation, icon: HandCoins },
+    { href: '/compare-loans', label: t.sidebar_compareLoans, icon: GitCompareArrows },
+    { href: '/manage-loans', label: t.sidebar_manageLoans, icon: Wallet },
+    { href: '/schemes', label: t.sidebar_governmentSchemes, icon: Presentation },
+    { href: '/credit-score', label: t.sidebar_creditScore, icon: LineChart },
+    { href: '/learn', label: t.sidebar_learn, icon: GraduationCap },
+    { href: '/ai-assistant', label: t.sidebar_aiAssistant, icon: Sparkles },
   ];
 
   return (
@@ -50,7 +51,7 @@ export function MainSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary"><path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path></svg>
-          <span className="text-lg font-semibold font-headline">FinApp</span>
+          <span className="text-lg font-semibold font-headline">{t.appName}</span>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -78,13 +79,13 @@ export function MainSidebar() {
                 <Languages className="size-4 shrink-0" />
                 <Select value={language} onValueChange={(value) => setLanguage(value as Language)}>
                     <SelectTrigger className="w-full border-none bg-transparent focus:ring-0 focus:ring-offset-0 h-auto p-0">
-                        <SelectValue placeholder="Language" />
+                        <SelectValue placeholder={t.sidebar_language} />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="en">English</SelectItem>
-                        <SelectItem value="hi">Hindi</SelectItem>
-                        <SelectItem value="ta">Tamil</SelectItem>
-                        <SelectItem value="mr">Marathi</SelectItem>
+                        <SelectItem value="en">{t.signup_english}</SelectItem>
+                        <SelectItem value="hi">{t.signup_hindi}</SelectItem>
+                        <SelectItem value="ta">{t.signup_tamil}</SelectItem>
+                        <SelectItem value="mr">{t.signup_marathi}</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
@@ -94,9 +95,9 @@ export function MainSidebar() {
                 <SidebarMenuButton 
                   isActive={pathname.startsWith('/settings')}
                   icon={<Settings />}
-                  tooltip={{ children: 'Settings' }}
+                  tooltip={{ children: t.settings }}
                 >
-                    Settings
+                    {t.settings}
                 </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
@@ -105,3 +106,5 @@ export function MainSidebar() {
     </Sidebar>
   );
 }
+
+    

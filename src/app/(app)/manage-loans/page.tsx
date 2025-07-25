@@ -1,13 +1,15 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 
 interface RepaymentScheduleItem {
@@ -18,6 +20,9 @@ interface RepaymentScheduleItem {
 }
 
 export default function ManageLoansPage() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const [loanType, setLoanType] = useState('');
   const [principal, setPrincipal] = useState('');
   const [interestRate, setInterestRate] = useState('');
@@ -113,41 +118,41 @@ export default function ManageLoansPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold font-headline">Manage Your Loans</h1>
+      <h1 className="text-3xl font-bold font-headline">{t.manageLoans_title}</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Add & Track Your Loan</CardTitle>
-            <CardDescription>Enter your loan details to calculate EMI and see your repayment schedule.</CardDescription>
+            <CardTitle>{t.manageLoans_addTrackLoan}</CardTitle>
+            <CardDescription>{t.manageLoans_addTrackLoanDesc}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-2">
-              <Label htmlFor="loan-type">Loan Type</Label>
+              <Label htmlFor="loan-type">{t.manageLoans_loanType}</Label>
               <Input id="loan-type" placeholder="e.g., Personal Loan, Home Loan" value={loanType} onChange={(e) => setLoanType(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="principal">Original Principal Amount (₹)</Label>
+              <Label htmlFor="principal">{t.manageLoans_originalPrincipal}</Label>
               <Input id="principal" type="number" placeholder="e.g., 50000" value={principal} onChange={(e) => setPrincipal(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="interest-rate">Annual Interest Rate (%)</Label>
+              <Label htmlFor="interest-rate">{t.manageLoans_annualInterestRate}</Label>
               <Input id="interest-rate" type="number" placeholder="e.g., 12.5" value={interestRate} onChange={(e) => setInterestRate(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="tenure">Original Tenure (Years)</Label>
+              <Label htmlFor="tenure">{t.manageLoans_originalTenure}</Label>
               <Input id="tenure" type="number" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} />
             </div>
              <div className="grid gap-2">
-              <Label htmlFor="start-date">Loan Start Date</Label>
+              <Label htmlFor="start-date">{t.manageLoans_startDate}</Label>
               <Input id="start-date" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="outstanding-balance">Current Outstanding Balance (₹) (Optional)</Label>
-              <Input id="outstanding-balance" type="number" placeholder="Leave blank to calculate from start" value={outstandingBalance} onChange={(e) => setOutstandingBalance(e.target.value)} />
+              <Label htmlFor="outstanding-balance">{t.manageLoans_outstandingBalance}</Label>
+              <Input id="outstanding-balance" type="number" placeholder={t.manageLoans_outstandingBalancePlaceholder} value={outstandingBalance} onChange={(e) => setOutstandingBalance(e.target.value)} />
             </div>
             <div className="flex justify-end">
-              <Button onClick={handleCalculate}>Calculate & Track</Button>
+              <Button onClick={handleCalculate}>{t.manageLoans_calculateAndTrack}</Button>
             </div>
           </CardContent>
         </Card>
@@ -155,24 +160,24 @@ export default function ManageLoansPage() {
         <div className='space-y-6'>
             <Card>
                 <CardHeader>
-                    <CardTitle>Loan Summary</CardTitle>
-                    <CardDescription>A summary of your entered loan details.</CardDescription>
+                    <CardTitle>{t.manageLoans_loanSummary}</CardTitle>
+                    <CardDescription>{t.manageLoans_loanSummaryDesc}</CardDescription>
                 </CardHeader>
                 <CardContent className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1 rounded-lg border p-4">
-                        <p className="text-sm text-muted-foreground">Monthly EMI</p>
+                        <p className="text-sm text-muted-foreground">{t.manageLoans_monthlyEMI}</p>
                         <p className="text-xl font-bold">₹{loanSummary.monthlyEmi || '0.00'}</p>
                     </div>
                     <div className="flex flex-col gap-1 rounded-lg border p-4">
-                        <p className="text-sm text-muted-foreground">Total Interest Payable</p>
+                        <p className="text-sm text-muted-foreground">{t.manageLoans_totalInterestPayable}</p>
                         <p className="text-xl font-bold">₹{loanSummary.totalInterestPayable || '0.00'}</p>
                     </div>
                     <div className="flex flex-col gap-1 rounded-lg border p-4">
-                        <p className="text-sm text-muted-foreground">Remaining Principal</p>
+                        <p className="text-sm text-muted-foreground">{t.manageLoans_remainingPrincipal}</p>
                         <p className="text-xl font-bold">₹{loanSummary.remainingPrincipal || '0.00'}</p>
                     </div>
                     <div className="flex flex-col gap-1 rounded-lg border p-4">
-                        <p className="text-sm text-muted-foreground">Remaining Interest</p>
+                        <p className="text-sm text-muted-foreground">{t.manageLoans_remainingInterest}</p>
                         <p className="text-xl font-bold">₹{loanSummary.totalInterestRemaining || '0.00'}</p>
                     </div>
                 </CardContent>
@@ -182,18 +187,18 @@ export default function ManageLoansPage() {
 
         <Card>
             <CardHeader>
-                <CardTitle>Amortization Schedule</CardTitle>
-                <CardDescription>A detailed breakdown of your repayment plan.</CardDescription>
+                <CardTitle>{t.manageLoans_amortizationSchedule}</CardTitle>
+                <CardDescription>{t.manageLoans_amortizationScheduleDesc}</CardDescription>
             </CardHeader>
             <CardContent>
                  <ScrollArea className="h-96">
                     <Table>
                         <TableHeader className="sticky top-0 bg-background">
                             <TableRow>
-                            <TableHead>Month</TableHead>
-                            <TableHead>Principal Paid (₹)</TableHead>
-                            <TableHead>Interest Paid (₹)</TableHead>
-                            <TableHead>Outstanding Balance (₹)</TableHead>
+                            <TableHead>{t.manageLoans_month}</TableHead>
+                            <TableHead>{t.manageLoans_principalPaid}</TableHead>
+                            <TableHead>{t.manageLoans_interestPaid}</TableHead>
+                            <TableHead>{t.manageLoans_outstandingBalanceHeader}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -209,7 +214,7 @@ export default function ManageLoansPage() {
                             ) : (
                                 <TableRow>
                                     <TableCell colSpan={4} className="text-center h-24">
-                                        Enter loan details and click "Calculate & Track" to see the repayment schedule.
+                                        {t.manageLoans_enterDetailsPrompt}
                                     </TableCell>
                                 </TableRow>
                             )}
@@ -221,3 +226,5 @@ export default function ManageLoansPage() {
     </div>
   );
 }
+
+    

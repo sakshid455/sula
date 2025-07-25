@@ -1,13 +1,15 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Send, Loader2, Bot } from 'lucide-react';
 import { getAssistantResponseAction } from '@/lib/actions';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -15,6 +17,9 @@ interface Message {
 }
 
 export function AiAssistant() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -42,16 +47,16 @@ export function AiAssistant() {
   return (
     <div className="flex flex-col h-full">
         <div className="space-y-1 mb-6">
-            <h1 className="text-3xl font-bold font-headline">AI Assistant</h1>
+            <h1 className="text-3xl font-bold font-headline">{t.aiAssistant_title}</h1>
             <p className="text-muted-foreground">
-                Your personal guide to financial wellness. Ask me anything!
+                {t.aiAssistant_description}
             </p>
         </div>
         <Card className="w-full flex-grow flex flex-col shadow-2xl">
           <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-2">
               <Bot className="h-6 w-6 text-primary" />
-              <CardTitle className="text-lg">AI Financial Assistant</CardTitle>
+              <CardTitle className="text-lg">{t.aiAssistant_cardTitle}</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="flex-grow">
@@ -59,7 +64,7 @@ export function AiAssistant() {
               <div className="space-y-4">
                 {messages.length === 0 && (
                     <div className="flex justify-center items-center h-full">
-                        <p className="text-muted-foreground">Ask a question to get started.</p>
+                        <p className="text-muted-foreground">{t.aiAssistant_placeholder}</p>
                     </div>
                 )}
                 {messages.map((message, index) => (
@@ -85,7 +90,7 @@ export function AiAssistant() {
             <div className="flex w-full items-center space-x-2">
               <Input
                 id="message"
-                placeholder="Ask a financial question..."
+                placeholder={t.aiAssistant_inputPlaceholder}
                 className="flex-1"
                 autoComplete="off"
                 value={input}
@@ -94,7 +99,7 @@ export function AiAssistant() {
               />
               <Button type="submit" size="icon" onClick={handleSend} disabled={isLoading}>
                 <Send className="h-4 w-4" />
-                <span className="sr-only">Send</span>
+                <span className="sr-only">{t.aiAssistant_send}</span>
               </Button>
             </div>
           </CardFooter>
@@ -102,3 +107,5 @@ export function AiAssistant() {
     </div>
   );
 }
+
+    

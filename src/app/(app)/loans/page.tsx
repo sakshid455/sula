@@ -1,54 +1,63 @@
+
+'use client';
+
+import { useContext } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
 
 export default function LoansPage() {
+  const { language } = useContext(LanguageContext);
+  const t = translations[language];
+
   const loanOptions = [
-    { bank: 'Nirman Bank', interest: '8.5%', tenure: '20 Years', processingFee: '0.5%', type: 'Home Loan', logo: 'landmark' },
-    { bank: 'Gati Finance', interest: '10.2%', tenure: '7 Years', processingFee: '1.0%', type: 'Car Loan', logo: 'car' },
-    { bank: 'Avasar Capital', interest: '12.5%', tenure: '5 Years', processingFee: '2.0%', type: 'Personal Loan', logo: 'user' },
-    { bank: 'Shiksha Corp', interest: '9.1%', tenure: '10 Years', processingFee: '0.25%', type: 'Education Loan', logo: 'book-open' },
-    { bank: 'Vyapar Solutions', interest: '11.8%', tenure: '5 Years', processingFee: '1.5%', type: 'Business Loan', logo: 'briefcase' },
-    { bank: 'Nirman Bank', interest: '11.5%', tenure: '3 Years', processingFee: '1.75%', type: 'Personal Loan', logo: 'landmark' },
+    { bankKey: 'provider_nirmanBank', interest: '8.5%', tenure: '20 Years', processingFee: '0.5%', typeKey: 'loanType_home', logo: 'landmark' },
+    { bankKey: 'provider_gatiFinance', interest: '10.2%', tenure: '7 Years', processingFee: '1.0%', typeKey: 'loanType_car', logo: 'car' },
+    { bankKey: 'provider_avasarCapital', interest: '12.5%', tenure: '5 Years', processingFee: '2.0%', typeKey: 'loanType_personal', logo: 'user' },
+    { bankKey: 'provider_shikshaCorp', interest: '9.1%', tenure: '10 Years', processingFee: '0.25%', typeKey: 'loanType_education', logo: 'book-open' },
+    { bankKey: 'provider_vyaparSolutions', interest: '11.8%', tenure: '5 Years', processingFee: '1.5%', typeKey: 'loanType_business', logo: 'briefcase' },
+    { bankKey: 'provider_nirmanBank', interest: '11.5%', tenure: '3 Years', processingFee: '1.75%', typeKey: 'loanType_personal', logo: 'landmark' },
   ];
 
   return (
     <div className="flex flex-col gap-6">
       <div className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline">Find the Best Loan</h1>
-        <p className="text-muted-foreground">Compare and apply for loans that fit your needs.</p>
+        <h1 className="text-3xl font-bold font-headline">{t.loans_title}</h1>
+        <p className="text-muted-foreground">{t.loans_description}</p>
       </div>
       
       <Card>
         <CardContent className="p-4 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="grid gap-2">
-              <Label htmlFor="loan-type">Loan Type</Label>
+              <Label htmlFor="loan-type">{t.loans_loanType}</Label>
               <Select>
                 <SelectTrigger id="loan-type">
-                  <SelectValue placeholder="Select loan type" />
+                  <SelectValue placeholder={t.loans_selectLoanType} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="personal">Personal Loan</SelectItem>
-                  <SelectItem value="home">Home Loan</SelectItem>
-                  <SelectItem value="car">Car Loan</SelectItem>
-                  <SelectItem value="education">Education Loan</SelectItem>
+                  <SelectItem value="personal">{t.loanType_personal}</SelectItem>
+                  <SelectItem value="home">{t.loanType_home}</SelectItem>
+                  <SelectItem value="car">{t.loanType_car}</SelectItem>
+                  <SelectItem value="education">{t.loanType_education}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="amount">Loan Amount (₹)</Label>
+              <Label htmlFor="amount">{t.loans_loanAmount}</Label>
               <Input id="amount" placeholder="e.g., 500000" />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="tenure">Tenure (Years)</Label>
+              <Label htmlFor="tenure">{t.loans_tenure}</Label>
               <Input id="tenure" placeholder="e.g., 5" />
             </div>
             <div className="flex items-end">
-              <Button className="w-full">Search Loans</Button>
+              <Button className="w-full">{t.loans_searchLoans}</Button>
             </div>
           </div>
         </CardContent>
@@ -60,29 +69,29 @@ export default function LoansPage() {
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div>
-                  <CardTitle>{loan.bank}</CardTitle>
-                  <CardDescription>{loan.type}</CardDescription>
+                  <CardTitle>{t[loan.bankKey as keyof typeof t]}</CardTitle>
+                  <CardDescription>{t[loan.typeKey as keyof typeof t]}</CardDescription>
                 </div>
-                 <Image src={`https://placehold.co/40x40.png`} width={40} height={40} alt={`${loan.bank} logo`} className="rounded-full" data-ai-hint="bank logo" />
+                 <Image src={`https://placehold.co/40x40.png`} width={40} height={40} alt={`${t[loan.bankKey as keyof typeof t]} logo`} className="rounded-full" data-ai-hint="bank logo" />
               </div>
             </CardHeader>
             <CardContent className="grid grid-cols-3 gap-4 text-center">
               <div>
-                <p className="text-sm text-muted-foreground">Interest Rate</p>
+                <p className="text-sm text-muted-foreground">{t.loans_interestRate}</p>
                 <p className="font-semibold">{loan.interest}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Max Tenure</p>
+                <p className="text-sm text-muted-foreground">{t.loans_maxTenure}</p>
                 <p className="font-semibold">{loan.tenure}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Fee</p>
+                <p className="text-sm text-muted-foreground">{t.loans_fee}</p>
                 <p className="font-semibold">{loan.processingFee}</p>
               </div>
             </CardContent>
             <CardFooter className="flex justify-end gap-2">
-              <Button variant="outline">Details</Button>
-              <Button>Apply Now</Button>
+              <Button variant="outline">{t.loans_details}</Button>
+              <Button>{t.loans_applyNow}</Button>
             </CardFooter>
           </Card>
         ))}
@@ -90,3 +99,5 @@ export default function LoansPage() {
     </div>
   );
 }
+
+    
