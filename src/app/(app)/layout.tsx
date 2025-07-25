@@ -34,14 +34,14 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                         // You would typically send this token to your server to store it.
                     } else {
                        console.warn('Notification permission denied.');
-                       toast({
-                          title: "Notification Permission Denied",
-                          description: "You will not receive notifications.",
-                          variant: "destructive",
-                        })
                     }
                 } catch (error) {
                     console.error('Error getting notification permission:', error);
+                     toast({
+                          title: "Notification Setup Error",
+                          description: "Could not initialize push notifications.",
+                          variant: "destructive",
+                        })
                 }
             };
             requestPermission();
