@@ -19,7 +19,8 @@ import {
   Settings,
   LineChart,
   GitCompareArrows,
-  Wallet
+  Wallet,
+  Sparkles
 } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
@@ -36,6 +37,7 @@ export function MainSidebar() {
     { href: '/schemes', label: 'Government Schemes', icon: Presentation },
     { href: '/credit-score', label: 'Credit Score', icon: LineChart },
     { href: '/learn', label: 'Learn', icon: GraduationCap },
+    { href: '/ai-assistant', label: 'AI Assistant', icon: Sparkles },
   ];
 
   return (
