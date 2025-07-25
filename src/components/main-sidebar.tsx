@@ -13,7 +13,7 @@ import {
 import {
   Home,
   HandCoins,
-  PresentationChart,
+  Presentation,
   GraduationCap,
   Settings,
   LineChart,
@@ -28,7 +28,7 @@ export function MainSidebar() {
   const menuItems = [
     { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/loans', label: 'Loan Aggregation', icon: HandCoins },
-    { href: '/schemes', label: 'Government Schemes', icon: PresentationChart },
+    { href: '/schemes', label: 'Government Schemes', icon: Presentation },
     { href: '/credit-score', label: 'Credit Score', icon: LineChart },
     { href: '/learn', label: 'Learn', icon: GraduationCap },
   ];
