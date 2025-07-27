@@ -138,7 +138,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Varies by scheme (typically between July-December)',
           documents: 'Educational certificates, Domicile certificate, Caste/income certificate as per scheme.',
           applicationUrl: 'https://scholarships.gov.in/',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://msit.edu.in/wp-content/uploads/2025/02/images-4-1.png',
           hint: 'students studying',
         },
         { 

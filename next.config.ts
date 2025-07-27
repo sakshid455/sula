@@ -148,6 +148,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.rightsofemployees.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'msit.edu.in',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
