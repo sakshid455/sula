@@ -195,8 +195,8 @@ export default function CompareLoansPage() {
                     {isLoading ? (
                          Array.from({ length: 3 }).map((_, index) => (
                             <Card key={index} className="flex flex-col md:flex-row items-stretch">
-                                <div className="md:w-1/3 p-6 pr-0">
-                                     <Skeleton className="w-full h-full object-cover rounded-md min-h-[200px]" />
+                                <div className="md:w-1/3 p-6 flex items-center justify-center">
+                                     <Skeleton className="w-full h-[200px] rounded-md" />
                                 </div>
                                 <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
                                     <div>
@@ -222,9 +222,11 @@ export default function CompareLoansPage() {
                             </CardContent>
                         </Card>
                     ) : filteredLoans.length > 0 ? filteredLoans.map((loan, index) => (
-                        <Card key={index} className="flex flex-col md:flex-row items-stretch">
-                            <div className="md:w-1/3 p-6 pr-0">
-                                <Image src={loan.image} alt={t[loan.titleKey as keyof typeof t] as string} width={300} height={200} className="w-full h-full object-cover rounded-md" data-ai-hint={loan.hint} />
+                        <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
+                            <div className="md:w-1/3 p-6 flex items-center justify-center">
+                                <div className="relative aspect-[4/3] w-full">
+                                    <Image src={loan.image} alt={t[loan.titleKey as keyof typeof t] as string} layout="fill" className="object-cover rounded-md" data-ai-hint={loan.hint} />
+                                </div>
                             </div>
                             <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
                                 <div>
