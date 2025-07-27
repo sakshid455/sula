@@ -137,7 +137,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Resident Indian, good credit score, stable income source.',
             documents: 'Application form, KYC, Income proof, Property documents.',
             applicationUrl: 'https://canarabank.com/loans/retail-loans/housing-loan',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1XTVhZaUt0FoXRvSkcsSNow-9yRXzNFot6w&s',
             hint: 'family home',
             locationKey: 'location_national'
         },
