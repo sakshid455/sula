@@ -178,6 +178,12 @@ const nextConfig: NextConfig = {
         hostname: 'blog.shoonya.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.reporterstoday.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

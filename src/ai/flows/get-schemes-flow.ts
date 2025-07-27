@@ -203,7 +203,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Aadhaar, Land records, Bank account details.',
           applicationUrl: 'https://kalia.odisha.gov.in/',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://www.reporterstoday.com/wp-content/uploads/2024/02/x4-6.jpg',
           hint: 'rice paddy',
         },
       ],
