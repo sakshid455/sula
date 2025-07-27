@@ -160,6 +160,12 @@ const nextConfig: NextConfig = {
         hostname: 'resize.indiatvnews.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.webexam.in',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
