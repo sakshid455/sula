@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.india.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.indiablooms.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
