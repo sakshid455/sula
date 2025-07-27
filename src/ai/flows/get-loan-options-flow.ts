@@ -202,7 +202,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Varies by product, generally requires a good credit history.',
             documents: 'KYC, Bank details, PAN card.',
             applicationUrl: 'https://www.bajajfinserv.in/insta-emi-card',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzG84ScMrmo1kpaJ6U-zmS7cq6TkX3yf5Nzg&s',
             hint: 'electronics appliances',
             locationKey: 'location_national'
         }
