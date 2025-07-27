@@ -52,6 +52,12 @@ const nextConfig: NextConfig = {
         hostname: 'i.pinimg.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'zerocreativity0.wordpress.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
