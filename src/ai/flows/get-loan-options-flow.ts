@@ -150,8 +150,8 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Salaried individuals with a minimum monthly income.',
             documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
             applicationUrl: 'https://www.kotak.com/en/personal-banking/loans/personal-loan.html',
-            image: 'https://placehold.co/300x300.png',
-            hint: 'shopping bags',
+            image: 'https://www.livemint.com/lm-img/img/2025/02/10/600x338/investor_1726811993233_1739190690862.jpg',
+            hint: 'happy person',
             locationKey: 'location_national'
         },
         {
