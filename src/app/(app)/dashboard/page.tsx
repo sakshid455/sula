@@ -44,11 +44,10 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-6">
       <Card className="relative w-full h-56 overflow-hidden rounded-lg">
         <Image 
-            src="https://placehold.co/1200x300.png" 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSScjsBTww2ODKTkg6YLDrlBsL8gOMXQ6M3WA&s" 
             alt="Promotional banner" 
             layout="fill" 
             objectFit="cover"
-            data-ai-hint="financial planning"
             className="rounded-lg"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center items-start p-12">
