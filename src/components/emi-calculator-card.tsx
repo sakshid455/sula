@@ -32,12 +32,8 @@ export function EmiCalculatorCard() {
   };
   
   return (
-    <Card className="shadow-none border-none">
-      <CardHeader>
-        <CardTitle>{t.emiCalculator}</CardTitle>
-        <CardDescription>{t.emiCalculatorDesc}</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <div className="pt-4">
+      <CardContent className="space-y-4 p-0">
         <div className="grid gap-2">
           <Label htmlFor="loan-amount">{t.loanAmount} (₹)</Label>
           <Input id="loan-amount" type="number" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
@@ -60,6 +56,6 @@ export function EmiCalculatorCard() {
           </div>
         </div>
       </CardContent>
-    </Card>
+    </div>
   );
 }

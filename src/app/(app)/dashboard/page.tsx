@@ -100,6 +100,9 @@ export default function DashboardPage() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>{t.emiCalculator}</DialogTitle>
+                </DialogHeader>
                 <EmiCalculatorCard />
               </DialogContent>
             </Dialog>
