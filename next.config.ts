@@ -112,6 +112,12 @@ const nextConfig: NextConfig = {
         hostname: 'homefirstindia.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.uneecops.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
