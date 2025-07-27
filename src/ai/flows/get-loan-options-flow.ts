@@ -189,7 +189,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Individuals from low-income households, often in a Joint Liability Group.',
             documents: 'Aadhaar card, Voter ID, Bank account details.',
             applicationUrl: 'https://www.bandhanbank.com/micro-banking-loan',
-            image: 'https://www.uneecops.com/wp-content/uploads/2020/11/Microfinance-SAP-industry.webp',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA3scELFi13XfshWI7NAtC_L3ABUma6fJJig&s',
             hint: 'rural women',
             locationKey: 'location_national'
         },
