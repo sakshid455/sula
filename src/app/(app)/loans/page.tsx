@@ -98,11 +98,25 @@ export default function LoansPage() {
   }, []);
 
   const filteredLoans = useMemo(() => {
-      return allLoanOptions.filter(loan => {
-          if (loanType === 'all') return true;
-          return loan.titleKey === loanType;
-      });
-  }, [allLoanOptions, loanType]);
+    return allLoanOptions.filter(loan => {
+        const matchesLoanType = loanType === 'all' || loan.titleKey === loanType;
+
+        const getNumericValue = (str: string) => {
+            const cleaned = str.replace(/[^0-9.]/g, '');
+            return parseFloat(cleaned);
+        }
+
+        const maxLoanAmount = getNumericValue(loan.maxAmount) * (loan.maxAmount.toLowerCase().includes('crore') || loan.maxAmount.toLowerCase().includes('cr') ? 10000000 : (loan.maxAmount.toLowerCase().includes('lakh') ? 100000 : 1));
+        const requestedAmount = parseFloat(loanAmount);
+        const matchesAmount = !loanAmount || isNaN(requestedAmount) || maxLoanAmount >= requestedAmount;
+
+        const maxTenureYears = getNumericValue(loan.tenure);
+        const requestedTenure = parseFloat(tenure);
+        const matchesTenure = !tenure || isNaN(requestedTenure) || maxTenureYears >= requestedTenure;
+
+        return matchesLoanType && matchesAmount && matchesTenure;
+    });
+}, [allLoanOptions, loanType, loanAmount, tenure]);
 
   const handleDetailsClick = (loan: LoanOption) => {
     setSelectedLoan(loan);
@@ -141,14 +155,14 @@ export default function LoansPage() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="amount">{t.loans_loanAmount}</Label>
-              <Input id="amount" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} disabled />
+              <Input id="amount" type="number" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="tenure">{t.loans_tenure}</Label>
-              <Input id="tenure" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} disabled />
+              <Input id="tenure" type="number" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} />
             </div>
             <div className="flex items-end">
-              <Button className="w-full" disabled>{t.loans_searchLoans}</Button>
+              <Button className="w-full">{t.loans_searchLoans}</Button>
             </div>
           </div>
         </CardContent>
