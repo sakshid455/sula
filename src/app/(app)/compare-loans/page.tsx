@@ -54,7 +54,7 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
     const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
     const isSbi = bankKey === 'provider_sbi';
-    const size = isSbi ? 40 : 50;
+    const size = isSbi ? 40 : 60;
     return (
         <img
             src={logoUrl}
