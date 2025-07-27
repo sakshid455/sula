@@ -32,7 +32,7 @@ export function EmiCalculatorCard() {
   };
   
   return (
-    <Card>
+    <Card className="shadow-none border-none">
       <CardHeader>
         <CardTitle>{t.emiCalculator}</CardTitle>
         <CardDescription>{t.emiCalculatorDesc}</CardDescription>
@@ -50,7 +50,7 @@ export function EmiCalculatorCard() {
           <Label htmlFor="loan-tenure">{t.loanTenure} (Years)</Label>
           <Input id="loan-tenure" type="number" placeholder="e.g., 5" value={loanTenure} onChange={(e) => setLoanTenure(e.target.value)} />
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between pt-2">
           <Button onClick={calculateEmi}>{t.calculateEMI}</Button>
           <div className="text-right">
             <p className="text-sm text-muted-foreground">{t.yourEMI}</p>
