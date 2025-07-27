@@ -166,6 +166,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.webexam.in',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ladli-behna-yojana.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
