@@ -124,6 +124,12 @@ const nextConfig: NextConfig = {
         hostname: 'd28wu8o6itv89t.cloudfront.net',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'bsmedia.business-standard.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

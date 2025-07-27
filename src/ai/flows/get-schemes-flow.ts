@@ -60,7 +60,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Aadhaar Card, Passport-sized photographs.',
           applicationUrl: 'https://pmjdy.gov.in/',
-          image: 'https://d28wu8o6itv89t.cloudfront.net/images/PradhanMantriJanDhanYojanaPMJD-1580907267888.jpeg',
+          image: 'https://bsmedia.business-standard.com/_media/bs/img/article/2024-08/27/full/1724783342-4231.jpg?im=FeatureCrop,size=(826,465)',
           hint: 'bank passbook',
         },
         { 
