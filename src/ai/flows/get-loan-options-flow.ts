@@ -163,7 +163,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Farmers, individuals engaged in allied agricultural activities.',
             documents: 'Land records, KYC documents, Proof of farming.',
             applicationUrl: 'https://sbi.co.in/web/agri-rural/agriculture-banking/crop-finance',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_ne8Yjhodnitz5DzXmbIvGoSi4VBVQ0Ntsg&s',
             hint: 'tractor field',
             locationKey: 'location_national'
         },
