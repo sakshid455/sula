@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.indiablooms.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.seeklogo.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
