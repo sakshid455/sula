@@ -190,7 +190,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Issued in tranches by RBI.',
           documents: 'PAN Card, KYC documents.',
           applicationUrl: 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52495',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScrcLx-95spL4EBU0u_eidF3hrdzkR2CJ_KQ&s',
           hint: 'gold coins',
         },
         { 
