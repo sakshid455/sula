@@ -99,7 +99,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Aadhaar linked bank account.',
           applicationUrl: 'https://www.npscra.nsdl.co.in/scheme-details.php',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://gi-strapi.s3.ap-south-1.amazonaws.com/atal_pension_yojana_00ff28475b.png',
           hint: 'elderly couple',
         },
          { 

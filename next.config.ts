@@ -136,6 +136,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.tnpscthervupettagam.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'gi-strapi.s3.ap-south-1.amazonaws.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
