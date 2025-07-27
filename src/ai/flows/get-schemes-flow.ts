@@ -177,7 +177,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing (enrollment period usually May)',
           documents: 'Bank account with auto-debit facility.',
           applicationUrl: 'https://www.jansuraksha.gov.in/',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://blog.shoonya.com/wp-content/uploads/2024/06/Pradhan-Mantri-Suraksha-Bima-Yojana-Features-and-Benefits.jpg',
           hint: 'insurance document',
         },
         { 

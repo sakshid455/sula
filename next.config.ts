@@ -172,6 +172,12 @@ const nextConfig: NextConfig = {
         hostname: 'ladli-behna-yojana.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'blog.shoonya.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
