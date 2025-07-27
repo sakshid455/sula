@@ -6,11 +6,9 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { DollarSign, Percent, Calendar, Calculator } from 'lucide-react';
+import { DollarSign, Percent, Calendar } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { EmiCalculatorCard } from '@/components/emi-calculator-card';
 
 const loansData = [
     { id: 'L001', name: 'homeLoan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
@@ -87,25 +85,11 @@ export default function DashboardPage() {
 
       <div className="grid gap-6">
         <Card>
-          <CardHeader className="flex items-center justify-between flex-row">
+          <CardHeader>
             <div>
               <CardTitle>{t.myLoanPortfolio}</CardTitle>
               <CardDescription>{t.myLoanPortfolioDesc}</CardDescription>
             </div>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <Calculator className="mr-2 h-4 w-4" />
-                  {t.emiCalculator}
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                  <DialogTitle>{t.emiCalculator}</DialogTitle>
-                </DialogHeader>
-                <EmiCalculatorCard />
-              </DialogContent>
-            </Dialog>
           </CardHeader>
           <CardContent>
             <Table>
