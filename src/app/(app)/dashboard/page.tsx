@@ -12,20 +12,26 @@ import { DollarSign, Percent, Calendar } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 
+const loansData = [
+    { id: 'L001', name: 'homeLoan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
+    { id: 'L002', name: 'carLoan', principal: '₹8,00,000', nextEmi: '₹15,000', date: '10 Jul, 2024' },
+    { id: 'L003', name: 'personalLoan', principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
+];
+
 export default function DashboardPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
-
-  const loans = [
-    { id: 'L001', name: t.homeLoan, principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
-    { id: 'L002', name: t.carLoan, principal: '₹8,00,000', nextEmi: '₹15,000', date: '10 Jul, 2024' },
-    { id: 'L003', name: t.personalLoan, principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
-  ];
 
   const [loanAmount, setLoanAmount] = useState('500000');
   const [interestRate, setInterestRate] = useState('8.5');
   const [loanTenure, setLoanTenure] = useState('5');
   const [emi, setEmi] = useState<string | null>('10255.65');
+  
+  const loans = loansData.map(loan => ({
+      ...loan,
+      name: t[loan.name as keyof typeof t] as string
+  }));
+
 
   const calculateEmi = () => {
     const p = parseFloat(loanAmount);

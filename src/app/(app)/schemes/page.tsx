@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -72,40 +72,42 @@ export default function SchemesPage() {
     fetchSchemes();
   }, []);
 
-  const filteredSchemes = allSchemes.filter(scheme => {
-    const matchesSearch = scheme.title.toLowerCase().includes(searchTerm.toLowerCase()) || scheme.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = category === 'all' || scheme.categoryKey.toLowerCase().replace('schemecategory_', '') === category;
-    
-    let matchesBeneficiary = beneficiary === 'all';
-    if (!matchesBeneficiary) {
-        const schemeBeneficiary = scheme.beneficiaryKey.toLowerCase().replace('schemebeneficiary_', '');
-        const selectedBeneficiary = beneficiary.toLowerCase().replace(/\s/g, '');
+  const filteredSchemes = useMemo(() => {
+    return allSchemes.filter(scheme => {
+        const matchesSearch = scheme.title.toLowerCase().includes(searchTerm.toLowerCase()) || scheme.description.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesCategory = category === 'all' || scheme.categoryKey.toLowerCase().replace('schemecategory_', '') === category;
         
-        if (selectedBeneficiary === 'women') {
-            matchesBeneficiary = schemeBeneficiary.includes('women') || schemeBeneficiary.includes('girl');
-        } else {
-            matchesBeneficiary = schemeBeneficiary.replace('scstwomen', 'sc/st/women') === selectedBeneficiary;
+        let matchesBeneficiary = beneficiary === 'all';
+        if (!matchesBeneficiary) {
+            const schemeBeneficiary = scheme.beneficiaryKey.toLowerCase().replace('schemebeneficiary_', '');
+            const selectedBeneficiary = beneficiary.toLowerCase().replace(/\s/g, '');
+            
+            if (selectedBeneficiary === 'women') {
+                matchesBeneficiary = schemeBeneficiary.includes('women') || schemeBeneficiary.includes('girl');
+            } else {
+                matchesBeneficiary = schemeBeneficiary.replace('scstwomen', 'sc/st/women') === selectedBeneficiary;
+            }
         }
-    }
 
-    const isNationalScheme = scheme.stateKey === 'location_national';
-    const isProviderScheme = scheme.stateKey.startsWith('provider_');
-    const selectedLocationIsProvider = location.startsWith('provider_');
-    const selectedLocationIsState = !selectedLocationIsProvider && location !== 'all' && location !== 'national';
+        const isNationalScheme = scheme.stateKey === 'location_national';
+        const isProviderScheme = scheme.stateKey.startsWith('provider_');
+        const selectedLocationIsProvider = location.startsWith('provider_');
+        const selectedLocationIsState = !selectedLocationIsProvider && location !== 'all' && location !== 'national';
 
-    let matchesLocation = false;
-    if (location === 'all') {
-        matchesLocation = true;
-    } else if (location === 'national') {
-        matchesLocation = isNationalScheme;
-    } else if (selectedLocationIsProvider) {
-        matchesLocation = isProviderScheme && scheme.stateKey === location;
-    } else if (selectedLocationIsState) {
-        matchesLocation = scheme.stateKey === `location_${location}`;
-    }
+        let matchesLocation = false;
+        if (location === 'all') {
+            matchesLocation = true;
+        } else if (location === 'national') {
+            matchesLocation = isNationalScheme;
+        } else if (selectedLocationIsProvider) {
+            matchesLocation = isProviderScheme && scheme.stateKey === location;
+        } else if (selectedLocationIsState) {
+            matchesLocation = scheme.stateKey === `location_${location}`;
+        }
 
-    return matchesSearch && matchesCategory && matchesBeneficiary && matchesLocation;
-  });
+        return matchesSearch && matchesCategory && matchesBeneficiary && matchesLocation;
+    });
+  }, [allSchemes, searchTerm, category, beneficiary, location]);
 
   return (
     <div className="flex flex-col gap-6">
