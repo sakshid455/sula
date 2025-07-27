@@ -29,6 +29,45 @@ interface LoanOption {
     locationKey: string;
 }
 
+const bankLogos: { [key: string]: string } = {
+    provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
+    provider_hdfc: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSquouX3qJzp6uZwleCOtTBppHfDKlN6vDHg&s',
+    provider_icici: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp8mXBusladp4eop5YLbiGOpipboZcpsGylw&s',
+    provider_pnb: 'https://www.india.com/wp-content/uploads/2018/02/pnb-logo.jpg',
+    provider_axis: 'https://images.seeklogo.com/logo-png/1/1/axis-bank-logo-png_seeklogo-14775.png',
+    provider_bob: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBiBkDnKwaGRjh6dTFoCnMY_jwXWjqRAthtg&s',
+    provider_canara: 'https://i.pinimg.com/736x/0e/17/ea/0e17eaf90cfd6de3c7aa52437a2b7ee4.jpg',
+    provider_kotak: 'https://zerocreativity0.wordpress.com/wp-content/uploads/2016/05/kotak-logo.jpg?w=736',
+    provider_bandhan: 'https://seeklogo.com/images/B/bandhan-bank-logo-9819D682B2-seeklogo.com.png',
+    provider_bajaj: 'https://i.pinimg.com/736x/a7/16/03/a716035b5477863555b43e8071191184.jpg',
+    provider_indusind: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/IndusInd_Bank_logo.svg',
+    provider_yes: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Yes_Bank_logo.svg',
+    provider_union: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Union_Bank_of_India_logo.svg',
+    provider_boi: 'https://upload.wikimedia.org/wikipedia/commons/8/80/Bank_of_India_logo.svg',
+    provider_cbi: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Central_Bank_of_India_logo.svg',
+    provider_iob: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Indian_Overseas_Bank_logo.svg',
+    provider_uco: 'https://upload.wikimedia.org/wikipedia/commons/8/84/UCO_Bank_logo.svg',
+    provider_bom: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Bank_of_Maharashtra_logo.svg'
+};
+
+const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
+    const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
+    const hint = `${bankKey.replace('provider_', '')} logo`;
+    const isSbi = bankKey === 'provider_sbi';
+    const size = isSbi ? 40 : 50;
+    return (
+        <img
+            src={logoUrl}
+            alt={`${bankName} Logo`}
+            width={size}
+            height={size}
+            className="rounded-full object-contain bg-white p-1"
+            data-ai-hint={hint}
+        />
+    )
+};
+
+
 export default function CompareLoansPage() {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
@@ -230,7 +269,10 @@ export default function CompareLoansPage() {
                             </div>
                             <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
                                 <div>
-                                    <CardTitle className="text-lg">{t[loan.titleKey as keyof typeof t]} {t.compareLoans_by} {t[loan.providerKey as keyof typeof t]}</CardTitle>
+                                    <div className="flex justify-between items-start gap-4">
+                                        <CardTitle className="text-lg">{t[loan.titleKey as keyof typeof t]} {t.compareLoans_by} {t[loan.providerKey as keyof typeof t]}</CardTitle>
+                                        <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
+                                    </div>
                                     <div className="text-sm text-muted-foreground mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
                                        <span>{t.compareLoans_interestRate}:</span> <strong>{loan.interestRate}</strong>
                                        <span>{t.compareLoans_maxAmount}:</span> <strong>{loan.maxAmount}</strong>
@@ -241,7 +283,7 @@ export default function CompareLoansPage() {
                                     </CardDescription>
                                      <CardDescription className="mt-2">
                                         <strong className='text-card-foreground'>{t.compareLoans_documents}:</strong> {loan.documents}
-                                    </CardDescription>
+                                     </CardDescription>
                                 </div>
                                 <CardFooter className="p-0">
                                     <Button asChild>
