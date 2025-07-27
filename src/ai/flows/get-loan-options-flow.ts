@@ -59,7 +59,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on income, credit score, and property value. Salaried and self-employed eligible.',
             documents: 'Income proof, Property documents, Credit report, KYC documents.',
             applicationUrl: 'https://homeloans.sbi/apply-now',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1XTVhZaUt0FoXRvSkcsSNow-9yRXzNFot6w&s',
             hint: 'modern house',
             locationKey: 'location_national'
         },
