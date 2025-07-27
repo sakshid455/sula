@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.axisbank.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'dcbuttarkashi.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
