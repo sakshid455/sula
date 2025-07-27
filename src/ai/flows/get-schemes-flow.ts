@@ -112,8 +112,8 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'KYC documents for new customers.',
           applicationUrl: 'https://retail.onlinesbi.sbi/retail/login.htm',
-          image: 'https://placehold.co/300x300.png',
-          hint: 'piggy bank',
+          image: 'https://d28wu8o6itv89t.cloudfront.net/images/statebankofindiaRecurringDepos-1704870374643.jpeg',
+          hint: 'recurring deposit',
         },
         { 
           title: 'HDFC Bank Senior Citizen FD', 
