@@ -111,7 +111,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on business plan and financial history. Minimum 3 years in operation.',
             documents: 'Business registration, Financial statements, Tax returns, KYC of promoters.',
             applicationUrl: 'https://www.axisbank.com/business-banking/loans/business-loan/features-benefits',
-            image: 'https://media.lendingkart.com/wp-content/uploads/2024/11/Business-Loan-Five-Problems-One-Solution.jpg',
+            image: 'https://techstory.in/wp-content/uploads/2023/03/How-to-Get-a-Business-Loan-in-India.png',
             hint: 'small business',
             locationKey: 'location_national'
         },

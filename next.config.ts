@@ -100,6 +100,12 @@ const nextConfig: NextConfig = {
         hostname: 'media.lendingkart.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'techstory.in',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
