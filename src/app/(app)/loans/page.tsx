@@ -34,7 +34,7 @@ const bankLogos: { [key: string]: string } = {
     provider_icici: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp8mXBusladp4eop5YLbiGOpipboZcpsGylw&s',
     provider_pnb: 'https://www.india.com/wp-content/uploads/2018/02/pnb-logo.jpg',
     provider_axis: 'https://images.seeklogo.com/logo-png/1/1/axis-bank-logo-png_seeklogo-14775.png',
-    provider_bob: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Bank_of_Baroda_logo.svg',
+    provider_bob: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBiBkDnKwaGRjh6dTFoCnMY_jwXWjqRAthtg&s',
     provider_canara: 'https://upload.wikimedia.org/wikipedia/en/3/31/Canara_Bank_logo.svg',
     provider_kotak: 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Kotak_Mahindra_Bank_logo.svg',
     provider_bandhan: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Bandhan_Bank_logo.svg',
