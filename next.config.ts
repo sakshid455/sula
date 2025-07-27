@@ -154,6 +154,12 @@ const nextConfig: NextConfig = {
         hostname: 'msit.edu.in',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'resize.indiatvnews.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

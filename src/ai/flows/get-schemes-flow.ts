@@ -151,7 +151,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Land records, Aadhaar card, Bank account details.',
           applicationUrl: 'https://pmkisan.gov.in/',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://resize.indiatvnews.com/en/resize/newbucket/355_-/2025/06/farmer-1750852179.webp',
           hint: 'farmer in field',
         },
          { 
