@@ -50,14 +50,14 @@ const bankLogos: { [key: string]: string } = {
 };
 
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
-    const logoUrl = bankLogos[bankKey] || 'https://placehold.co/40x40.png';
+    const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
     return (
         <img
             src={logoUrl}
             alt={`${bankName} Logo`}
-            width={40}
-            height={40}
+            width={60}
+            height={60}
             className="rounded-full object-contain bg-white p-1"
             data-ai-hint={hint}
         />
