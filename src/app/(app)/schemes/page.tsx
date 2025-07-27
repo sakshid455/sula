@@ -171,14 +171,12 @@ export default function SchemesPage() {
           </Select>
       </div>
       
-      <div className="grid gap-6 md:grid-cols-1">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {isLoading ? (
-            Array.from({ length: 3 }).map((_, index) => (
-                <Card key={index} className="flex flex-col md:flex-row items-stretch">
-                    <div className="md:w-1/3 p-6 pr-0">
-                         <Skeleton className="w-full h-full object-cover rounded-md min-h-[200px]" />
-                    </div>
-                    <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
+            Array.from({ length: 6 }).map((_, index) => (
+                <Card key={index} className="flex flex-col overflow-hidden">
+                    <Skeleton className="h-48 w-full" />
+                    <div className="p-6 flex-grow flex flex-col justify-between gap-4">
                         <div>
                             <Skeleton className="h-6 w-3/4 mb-4" />
                             <div className="flex gap-2 pt-2 flex-wrap">
@@ -187,26 +185,22 @@ export default function SchemesPage() {
                             </div>
                             <Skeleton className="h-4 w-full mt-4" />
                             <Skeleton className="h-4 w-5/6 mt-2" />
-                            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <Skeleton className="h-12 w-full" />
-                                <Skeleton className="h-12 w-full" />
-                            </div>
                         </div>
-                        <CardFooter className="p-0">
+                        <CardFooter className="p-0 mt-4">
                             <Skeleton className="h-10 w-28" />
                         </CardFooter>
-                    </CardContent>
+                    </div>
                 </Card>
             ))
         ) : error ? (
-            <Card>
+            <Card className="col-span-full">
                 <CardContent className="p-6 text-center text-destructive">
                     <p>{error}</p>
                 </CardContent>
             </Card>
         ) : filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
-          <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
-             <div className="md:w-[300px] relative min-h-[300px] flex-shrink-0">
+          <Card key={index} className="flex flex-col overflow-hidden">
+             <div className="relative h-48 w-full">
                 <Image src={scheme.image} alt={scheme.title} layout="fill" objectFit="cover" data-ai-hint={scheme.hint} />
              </div>
              <div className="p-6 flex-grow flex flex-col justify-between gap-4">
@@ -217,31 +211,17 @@ export default function SchemesPage() {
                         <Badge variant="outline">{t[scheme.beneficiaryKey as keyof typeof t]}</Badge>
                         <Badge variant="outline">{t[scheme.stateKey as keyof typeof t]}</Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-4">{scheme.description}</p>
-                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div>
-                            <p className="font-semibold text-card-foreground">{t.schemes_benefits}</p>
-                            <p className="text-muted-foreground">{scheme.benefits}</p>
-                        </div>
-                         <div>
-                            <p className="font-semibold text-card-foreground">{t.schemes_deadline}</p>
-                            <p className="text-muted-foreground">{scheme.deadline}</p>
-                        </div>
-                         <div>
-                            <p className="font-semibold text-card-foreground">{t.schemes_documents}</p>
-                            <p className="text-muted-foreground">{scheme.documents}</p>
-                        </div>
-                    </div>
+                    <CardDescription className="text-sm mt-4 line-clamp-3">{scheme.description}</CardDescription>
                 </div>
-                <CardFooter className="p-0">
-                    <Button asChild>
+                <CardFooter className="p-0 mt-4">
+                    <Button asChild className="w-full">
                         <a href={scheme.applicationUrl} target="_blank" rel="noopener noreferrer">{t.schemes_viewDetails}</a>
                     </Button>
                 </CardFooter>
             </div>
           </Card>
         )) : (
-            <Card>
+            <Card className="col-span-full">
                 <CardContent className="p-6 text-center">
                     <p>{t.schemes_noSchemesFound}</p>
                 </CardContent>
