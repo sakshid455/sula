@@ -124,7 +124,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Minimal documentation, based on gold value. Must be over 18.',
             documents: 'ID proof, Address proof, Gold items.',
             applicationUrl: 'https://www.bankofbaroda.in/personal-banking/loans/gold-loan',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgo2K3-ZNr3d6yKWQwWdLD0pwhvTdKj-CWZ-J2pf9TSW9YTGP-mXz2NsOHnSpbdfz-lSDWmzfYojvBByBZe6EELo1qi5abv3Xh6E1hnjUoQzn0Pr4lU56hlkCJTZUu6XI_bVe0o4lAKb3VNOkZvSQXwz10u5YhSEB4Mip4lHzAO3RJBu8HytSPMzYX5vb4/s1200/GOLD%20LOAN.webp',
             hint: 'gold bars',
             locationKey: 'location_national'
         },
