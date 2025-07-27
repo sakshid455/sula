@@ -63,9 +63,9 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                     </div>
                      <Dialog>
                         <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <Calculator className="h-5 w-5" />
-                                <span className="sr-only">{t.emiCalculator}</span>
+                            <Button variant="outline">
+                                <Calculator />
+                                {t.emiCalculator}
                             </Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-md">
