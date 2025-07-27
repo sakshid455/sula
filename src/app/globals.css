@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 176 20% 97%;
     --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
+    --card: 176 20% 97%;
     --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
+    --popover: 176 20% 97%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 214 90% 56%;
+    --primary: 175 32% 56%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
+    --accent: 173 34% 49%;
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 214 90% 56%;
-    --chart-1: 214 90% 56%;
+    --ring: 175 32% 56%;
+    --chart-1: 175 32% 56%;
     --chart-2: 172 18% 57%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
@@ -31,12 +31,12 @@
     --radius: 0.5rem;
     --sidebar-background: 222.2 84% 4.9%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 214 90% 66%;
+    --sidebar-primary: 175 32% 66%;
     --sidebar-primary-foreground: 222.2 47.4% 11.2%;
     --sidebar-accent: 217.2 32.6% 17.5%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 214 90% 56%;
+    --sidebar-ring: 175 32% 56%;
   }
 
   .dark {
@@ -46,29 +46,29 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 214 90% 66%;
+    --primary: 175 32% 66%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 173 34% 49%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 214 90% 66%;
-    --chart-1: 214 90% 66%;
+    --ring: 175 32% 66%;
+    --chart-1: 175 32% 66%;
     --chart-2: 172 18% 44%;
     --sidebar-background: 222.2 84% 4.9%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 214 90% 66%;
+    --sidebar-primary: 175 32% 66%;
     --sidebar-primary-foreground: 222.2 47.4% 11.2%;
     --sidebar-accent: 217.2 32.6% 17.5%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 214 90% 66%;
+    --sidebar-ring: 175 32% 66%;
   }
 
   .high-contrast {
@@ -109,21 +109,27 @@
   body {
     @apply bg-background text-foreground;
   }
+  .font-headline {
+    font-family: 'PT Sans', sans-serif;
+  }
+  .font-body {
+    font-family: 'PT Sans', sans-serif;
+  }
 }
 
 @layer components {
   .emi-button {
-    background-color: #f97316; /* orange-500 */
-    color: white;
+    background-color: #f97316 !important; /* orange-500 */
+    color: white !important;
   }
   .emi-button:hover {
-    background-color: #ea580c; /* orange-600 */
+    background-color: #ea580c !important; /* orange-600 */
   }
   .dark .emi-button {
-    background-color: #fb923c; /* orange-400 */
-    color: #431407; /* orange-950 */
+    background-color: #fb923c !important; /* orange-400 */
+    color: #431407 !important; /* orange-950 */
   }
   .dark .emi-button:hover {
-    background-color: #f97316; /* orange-500 */
+    background-color: #f97316 !important; /* orange-500 */
   }
 }
