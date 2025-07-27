@@ -52,12 +52,14 @@ const bankLogos: { [key: string]: string } = {
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
     const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
+    const isSbi = bankKey === 'provider_sbi';
+    const size = isSbi ? 60 : 80;
     return (
         <img
             src={logoUrl}
             alt={`${bankName} Logo`}
-            width={60}
-            height={60}
+            width={size}
+            height={size}
             className="rounded-full object-contain bg-white p-1"
             data-ai-hint={hint}
         />
