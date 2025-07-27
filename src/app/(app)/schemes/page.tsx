@@ -206,7 +206,7 @@ export default function SchemesPage() {
             </Card>
         ) : filteredSchemes.length > 0 ? filteredSchemes.map((scheme, index) => (
           <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
-             <div className="md:w-1/3 relative min-h-[200px]">
+             <div className="md:w-[250px] relative min-h-[250px] flex-shrink-0">
                 <Image src={scheme.image} alt={scheme.title} layout="fill" objectFit="cover" data-ai-hint={scheme.hint} />
              </div>
              <div className="p-6 flex-grow flex flex-col justify-between gap-4">

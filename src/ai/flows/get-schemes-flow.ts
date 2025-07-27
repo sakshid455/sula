@@ -86,7 +86,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Caste/Tribe certificate (if applicable), Business plan, and bank application forms.',
           applicationUrl: 'https://www.standupmitra.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'woman entrepreneur',
         },
         { 
@@ -99,7 +99,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Aadhaar linked bank account.',
           applicationUrl: 'https://www.npscra.nsdl.co.in/scheme-details.php',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'elderly couple',
         },
          { 
@@ -112,7 +112,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'KYC documents for new customers.',
           applicationUrl: 'https://retail.onlinesbi.sbi/retail/login.htm',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'piggy bank',
         },
         { 
@@ -125,7 +125,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Age proof, KYC documents.',
           applicationUrl: 'https://www.hdfcbank.com/personal/save/deposits/fixed-deposit/senior-citizen-fixed-deposit',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'happy senior citizen',
         },
         { 
@@ -138,7 +138,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Varies by scheme (typically between July-December)',
           documents: 'Educational certificates, Domicile certificate, Caste/income certificate as per scheme.',
           applicationUrl: 'https://scholarships.gov.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'students studying',
         },
         { 
@@ -151,7 +151,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Land records, Aadhaar card, Bank account details.',
           applicationUrl: 'https://pmkisan.gov.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'farmer in field',
         },
          { 
@@ -164,7 +164,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Varies',
           documents: 'Birth certificate, Domicile of Bihar, Educational documents.',
           applicationUrl: 'https://ekalyan.bih.nic.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'girl smiling',
         },
         { 
@@ -177,7 +177,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing (enrollment period usually May)',
           documents: 'Bank account with auto-debit facility.',
           applicationUrl: 'https://www.jansuraksha.gov.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'insurance document',
         },
         { 
@@ -190,7 +190,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Issued in tranches by RBI.',
           documents: 'PAN Card, KYC documents.',
           applicationUrl: 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52495',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'gold coins',
         },
         { 
@@ -203,7 +203,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Aadhaar, Land records, Bank account details.',
           applicationUrl: 'https://kalia.odisha.gov.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://placehold.co/400x400.png',
           hint: 'rice paddy',
         },
       ],
