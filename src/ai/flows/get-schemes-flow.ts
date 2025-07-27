@@ -164,7 +164,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Varies',
           documents: 'Birth certificate, Domicile of Bihar, Educational documents.',
           applicationUrl: 'https://ekalyan.bih.nic.in/',
-          image: 'https://ladli-behna-yojana.com/wp-content/uploads/2024/06/41128717346.png',
+          image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKZ-n8Qv_KpDdjrv68-pwFUKLrJnGflTErOQ&s',
           hint: 'girl smiling',
         },
         { 
