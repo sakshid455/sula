@@ -176,7 +176,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Salaried or self-employed individuals owning a property.',
             documents: 'Property documents, Income proof, KYC documents.',
             applicationUrl: 'https://www.icicibank.com/personal-banking/loans/loan-against-property',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://homefirstindia.com/app/uploads/2022/12/Loan-Against-Property.png',
             hint: 'house keys',
             locationKey: 'location_national'
         },

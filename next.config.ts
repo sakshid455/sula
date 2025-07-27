@@ -106,6 +106,12 @@ const nextConfig: NextConfig = {
         hostname: 'techstory.in',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'homefirstindia.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
