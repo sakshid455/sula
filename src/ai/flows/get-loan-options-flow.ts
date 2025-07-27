@@ -72,7 +72,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on income and credit score. Salaried individuals preferred.',
             documents: 'ID proof, Address proof, Bank statements, Salary slips.',
             applicationUrl: 'https://www.hdfcbank.com/personal/borrow/popular-loans/personal-loan',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://www.livemint.com/lm-img/img/2025/02/10/600x338/investor_1726811993233_1739190690862.jpg',
             hint: 'happy person',
             locationKey: 'location_national'
         },

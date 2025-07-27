@@ -70,6 +70,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.maheshbankpune.in',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.livemint.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
