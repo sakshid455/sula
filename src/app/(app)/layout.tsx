@@ -10,10 +10,12 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { User } from 'lucide-react';
+import { User, Calculator } from 'lucide-react';
 import { getMessaging, getToken } from 'firebase/messaging';
 import { firebaseApp } from '@/lib/firebase';
 import { useToast } from "@/hooks/use-toast"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { EmiCalculatorCard } from '@/components/emi-calculator-card';
 
 
 function AppLayoutContent({ children }: PropsWithChildren) {
@@ -59,6 +61,20 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                     <div className="w-full flex-1">
                       {/* Search bar was here */}
                     </div>
+                     <Dialog>
+                        <DialogTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                                <Calculator className="h-5 w-5" />
+                                <span className="sr-only">{t.emiCalculator}</span>
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-md">
+                            <DialogHeader>
+                            <DialogTitle>{t.emiCalculator}</DialogTitle>
+                            </DialogHeader>
+                            <EmiCalculatorCard />
+                        </DialogContent>
+                    </Dialog>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="secondary" size="icon" className="rounded-full">
