@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Trash2 } from 'lucide-react';
 
 
 interface RepaymentScheduleItem {
@@ -31,6 +33,7 @@ export default function ManageLoansPage() {
   const [outstandingBalance, setOutstandingBalance] = useState('');
   const [calculatedEmi, setCalculatedEmi] = useState('');
   const [repaymentSchedule, setRepaymentSchedule] = useState<RepaymentScheduleItem[]>([]);
+  const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
   const [loanSummary, setLoanSummary] = useState({
       totalLoanValue: '',
       monthlyEmi: '',
@@ -104,6 +107,7 @@ export default function ManageLoansPage() {
       });
     }
      setRepaymentSchedule(schedule);
+     setSelectedRows(new Set());
 
      const interestPaidToDate = totalInterestPayable - schedule.reduce((acc, item) => acc + parseFloat(item.interestPaid), 0);
 
@@ -114,6 +118,31 @@ export default function ManageLoansPage() {
         totalInterestPayable: totalInterestPayable.toFixed(2),
         totalInterestRemaining: (totalInterestPayable - interestPaidToDate).toFixed(2),
      });
+  };
+
+  const handleSelectRow = (month: number) => {
+    setSelectedRows(prev => {
+        const newSelected = new Set(prev);
+        if (newSelected.has(month)) {
+            newSelected.delete(month);
+        } else {
+            newSelected.add(month);
+        }
+        return newSelected;
+    });
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+        setSelectedRows(new Set(repaymentSchedule.map(item => item.month)));
+    } else {
+        setSelectedRows(new Set());
+    }
+  };
+  
+  const handleDeleteSelected = () => {
+    setRepaymentSchedule(prev => prev.filter(item => !selectedRows.has(item.month)));
+    setSelectedRows(new Set());
   };
 
   return (
@@ -186,15 +215,30 @@ export default function ManageLoansPage() {
       </div>
 
         <Card>
-            <CardHeader>
-                <CardTitle>{t.manageLoans_amortizationSchedule}</CardTitle>
-                <CardDescription>{t.manageLoans_amortizationScheduleDesc}</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>{t.manageLoans_amortizationSchedule}</CardTitle>
+                    <CardDescription>{t.manageLoans_amortizationScheduleDesc}</CardDescription>
+                </div>
+                {selectedRows.size > 0 && (
+                    <Button variant="destructive" size="icon" onClick={handleDeleteSelected}>
+                        <Trash2 className="h-4 w-4" />
+                        <span className="sr-only">Delete Selected</span>
+                    </Button>
+                )}
             </CardHeader>
             <CardContent>
                  <ScrollArea className="h-96">
                     <Table>
                         <TableHeader className="sticky top-0 bg-background">
                             <TableRow>
+                            <TableHead className="w-[50px]">
+                                <Checkbox
+                                    checked={selectedRows.size === repaymentSchedule.length && repaymentSchedule.length > 0}
+                                    onCheckedChange={(checked) => handleSelectAll(checked as boolean)}
+                                    aria-label="Select all"
+                                />
+                            </TableHead>
                             <TableHead>{t.manageLoans_month}</TableHead>
                             <TableHead>{t.manageLoans_principalPaid}</TableHead>
                             <TableHead>{t.manageLoans_interestPaid}</TableHead>
@@ -204,7 +248,14 @@ export default function ManageLoansPage() {
                         <TableBody>
                             {repaymentSchedule.length > 0 ? (
                                 repaymentSchedule.map((item) => (
-                                    <TableRow key={item.month}>
+                                    <TableRow key={item.month} data-state={selectedRows.has(item.month) && "selected"}>
+                                        <TableCell>
+                                            <Checkbox
+                                                checked={selectedRows.has(item.month)}
+                                                onCheckedChange={() => handleSelectRow(item.month)}
+                                                aria-label={`Select row ${item.month}`}
+                                            />
+                                        </TableCell>
                                         <TableCell>{item.month}</TableCell>
                                         <TableCell>₹{item.principalPaid}</TableCell>
                                         <TableCell>₹{item.interestPaid}</TableCell>
@@ -213,7 +264,7 @@ export default function ManageLoansPage() {
                                 ))
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="text-center h-24">
+                                    <TableCell colSpan={5} className="text-center h-24">
                                         {t.manageLoans_enterDetailsPrompt}
                                     </TableCell>
                                 </TableRow>
