@@ -224,7 +224,7 @@ export default function CompareLoansPage() {
                     ) : filteredLoans.length > 0 ? filteredLoans.map((loan, index) => (
                         <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
                             <div className="md:w-1/3 p-6 flex items-center justify-center">
-                                <div className="relative aspect-[4/3] w-full">
+                                <div className="relative aspect-square w-full">
                                     <Image src={loan.image} alt={t[loan.titleKey as keyof typeof t] as string} layout="fill" className="object-cover rounded-md" data-ai-hint={loan.hint} />
                                 </div>
                             </div>

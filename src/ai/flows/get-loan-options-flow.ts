@@ -72,7 +72,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on income and credit score. Salaried individuals preferred.',
             documents: 'ID proof, Address proof, Bank statements, Salary slips.',
             applicationUrl: 'https://www.hdfcbank.com/personal/borrow/popular-loans/personal-loan',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'happy person',
             locationKey: 'location_national'
         },
@@ -85,7 +85,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on income and credit score.',
             documents: 'Proforma invoice, Income proof, ID and address proof.',
             applicationUrl: 'https://www.icicibank.com/personal-banking/loans/car-loan',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'new car',
             locationKey: 'location_national'
         },
@@ -98,7 +98,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on academic record and co-applicant\'s income.',
             documents: 'Admission letter, Fee structure, Co-applicant income proof.',
             applicationUrl: 'https://www.pnbindia.in/education-loan.html',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'student graduation',
             locationKey: 'location_national'
         },
@@ -111,7 +111,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on business plan and financial history. Minimum 3 years in operation.',
             documents: 'Business registration, Financial statements, Tax returns, KYC of promoters.',
             applicationUrl: 'https://www.axisbank.com/business-banking/loans/business-loan/features-benefits',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'small business',
             locationKey: 'location_national'
         },
@@ -124,7 +124,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Minimal documentation, based on gold value. Must be over 18.',
             documents: 'ID proof, Address proof, Gold items.',
             applicationUrl: 'https://www.bankofbaroda.in/personal-banking/loans/gold-loan',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'gold bars',
             locationKey: 'location_national'
         },
@@ -137,7 +137,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Resident Indian, good credit score, stable income source.',
             documents: 'Application form, KYC, Income proof, Property documents.',
             applicationUrl: 'https://canarabank.com/loans/retail-loans/housing-loan',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'family home',
             locationKey: 'location_national'
         },
@@ -150,7 +150,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Salaried individuals with a minimum monthly income.',
             documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
             applicationUrl: 'https://www.kotak.com/en/personal-banking/loans/personal-loan.html',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'shopping bags',
             locationKey: 'location_national'
         },
@@ -163,7 +163,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Farmers, individuals engaged in allied agricultural activities.',
             documents: 'Land records, KYC documents, Proof of farming.',
             applicationUrl: 'https://sbi.co.in/web/agri-rural/agriculture-banking/crop-finance',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'tractor field',
             locationKey: 'location_national'
         },
@@ -176,7 +176,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Salaried or self-employed individuals owning a property.',
             documents: 'Property documents, Income proof, KYC documents.',
             applicationUrl: 'https://www.icicibank.com/personal-banking/loans/loan-against-property',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'house keys',
             locationKey: 'location_national'
         },
@@ -189,7 +189,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Individuals from low-income households, often in a Joint Liability Group.',
             documents: 'Aadhaar card, Voter ID, Bank account details.',
             applicationUrl: 'https://www.bandhanbank.com/micro-banking-loan',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'village women',
             locationKey: 'location_national'
         },
@@ -202,7 +202,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Varies by product, generally requires a good credit history.',
             documents: 'KYC, Bank details, PAN card.',
             applicationUrl: 'https://www.bajajfinserv.in/insta-emi-card',
-            image: 'https://placehold.co/300x200.png',
+            image: 'https://placehold.co/300x300.png',
             hint: 'electronics appliances',
             locationKey: 'location_national'
         }
