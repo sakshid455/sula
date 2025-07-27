@@ -64,6 +64,12 @@ const nextConfig: NextConfig = {
         hostname: 'seeklogo.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.maheshbankpune.in',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

@@ -85,7 +85,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on income and credit score.',
             documents: 'Proforma invoice, Income proof, ID and address proof.',
             applicationUrl: 'https://www.icicibank.com/personal-banking/loans/car-loan',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://www.maheshbankpune.in/src/assets/images/Vechicle%20Loan%202.jpg',
             hint: 'new car',
             locationKey: 'location_national'
         },
