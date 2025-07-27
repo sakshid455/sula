@@ -37,7 +37,7 @@ const bankLogos: { [key: string]: string } = {
     provider_bob: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBiBkDnKwaGRjh6dTFoCnMY_jwXWjqRAthtg&s',
     provider_canara: 'https://i.pinimg.com/736x/0e/17/ea/0e17eaf90cfd6de3c7aa52437a2b7ee4.jpg',
     provider_kotak: 'https://zerocreativity0.wordpress.com/wp-content/uploads/2016/05/kotak-logo.jpg?w=736',
-    provider_bandhan: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Bandhan_Bank_logo.svg',
+    provider_bandhan: 'https://seeklogo.com/images/B/bandhan-bank-logo-9819D682B2-seeklogo.com.png',
     provider_bajaj: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Bajaj_Finserv_Logo.svg',
     provider_indusind: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/IndusInd_Bank_logo.svg',
     provider_yes: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Yes_Bank_logo.svg',

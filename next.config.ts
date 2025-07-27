@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
         hostname: 'zerocreativity0.wordpress.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'seeklogo.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
