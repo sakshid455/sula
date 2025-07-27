@@ -86,7 +86,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Caste/Tribe certificate (if applicable), Business plan, and bank application forms.',
           applicationUrl: 'https://www.standupmitra.in/',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://www.tnpscthervupettagam.com/assets/home/media/general/original_image/24-323.jpg',
           hint: 'woman entrepreneur',
         },
         { 

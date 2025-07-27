@@ -130,6 +130,12 @@ const nextConfig: NextConfig = {
         hostname: 'bsmedia.business-standard.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.tnpscthervupettagam.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
