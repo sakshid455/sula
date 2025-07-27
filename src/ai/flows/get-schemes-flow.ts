@@ -73,7 +73,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Business plan, KYC documents, and application form from a lending institution.',
           applicationUrl: 'https://www.mudra.org.in/',
-          image: 'https://placehold.co/300x200.png',
+          image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk68J-DmRWTJ20_SiVpZk7MdG2Xc-YmINgcA&s',
           hint: 'small shop',
         },
         { 
