@@ -76,6 +76,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.livemint.com',
         port: '',
         pathname: '/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'www.axisbank.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

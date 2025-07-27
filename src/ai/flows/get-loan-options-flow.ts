@@ -98,7 +98,7 @@ const getLoanOptionsFromApi = ai.defineTool(
             eligibility: 'Based on academic record and co-applicant\'s income.',
             documents: 'Admission letter, Fee structure, Co-applicant income proof.',
             applicationUrl: 'https://www.pnbindia.in/education-loan.html',
-            image: 'https://placehold.co/300x300.png',
+            image: 'https://www.axisbank.com/images/default-source/progress-with-us_new/repaying-your-education-loan.jpg',
             hint: 'student graduation',
             locationKey: 'location_national'
         },
