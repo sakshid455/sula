@@ -142,6 +142,12 @@ const nextConfig: NextConfig = {
         hostname: 'gi-strapi.s3.ap-south-1.amazonaws.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.rightsofemployees.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

@@ -125,7 +125,7 @@ const getSchemesFromApi = ai.defineTool(
           deadline: 'Ongoing',
           documents: 'Age proof, KYC documents.',
           applicationUrl: 'https://www.hdfcbank.com/personal/save/deposits/fixed-deposit/senior-citizen-fixed-deposit',
-          image: 'https://placehold.co/300x300.png',
+          image: 'https://www.rightsofemployees.com/wp-content/uploads/2022/12/HDFC-Bank.png',
           hint: 'happy senior citizen',
         },
         { 
