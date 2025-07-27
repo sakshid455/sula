@@ -110,3 +110,20 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .emi-button {
+    background-color: #f97316; /* orange-500 */
+    color: white;
+  }
+  .emi-button:hover {
+    background-color: #ea580c; /* orange-600 */
+  }
+  .dark .emi-button {
+    background-color: #fb923c; /* orange-400 */
+    color: #431407; /* orange-950 */
+  }
+  .dark .emi-button:hover {
+    background-color: #f97316; /* orange-500 */
+  }
+}

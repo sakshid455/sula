@@ -63,7 +63,7 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                     </div>
                      <Dialog>
                         <DialogTrigger asChild>
-                            <Button variant="outline">
+                            <Button className="font-bold emi-button">
                                 <Calculator />
                                 {t.emiCalculator}
                             </Button>
