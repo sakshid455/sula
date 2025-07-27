@@ -31,7 +31,7 @@ interface LoanOption {
 const bankLogos: { [key: string]: string } = {
     provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
     provider_hdfc: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSquouX3qJzp6uZwleCOtTBppHfDKlN6vDHg&s',
-    provider_icici: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/ICICI_Bank_Logo.svg',
+    provider_icici: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp8mXBusladp4eop5YLbiGOpipboZcpsGylw&s',
     provider_pnb: 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Punjab_National_Bank_logo.svg',
     provider_axis: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Axis_Bank_logo.svg',
     provider_bob: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Bank_of_Baroda_logo.svg',
@@ -275,5 +275,7 @@ export default function LoansPage() {
     </div>
   );
 }
+
+    
 
     
