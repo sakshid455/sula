@@ -46,11 +46,11 @@ export default function DashboardPage() {
         <Image 
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSScjsBTww2ODKTkg6YLDrlBsL8gOMXQ6M3WA&s" 
             alt="Promotional banner" 
-            layout="fill" 
+            fill
             objectFit="cover"
             className="rounded-lg"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center items-start p-12">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex flex-col justify-center items-start p-12">
             <h1 className="text-4xl font-bold font-headline text-white shadow-lg">{t.appName}</h1>
         </div>
       </Card>
