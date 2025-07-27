@@ -118,6 +118,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.uneecops.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'd28wu8o6itv89t.cloudfront.net',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
