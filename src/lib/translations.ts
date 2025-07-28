@@ -163,6 +163,7 @@ export const translations = {
     location_national: 'National',
     location_bihar: 'Bihar',
     location_odisha: 'Odisha',
+    location_mp: 'Madhya Pradesh',
 
     // Loans Page
     loans_title: 'Find the Best Loan',
@@ -546,6 +547,7 @@ export const translations = {
     location_national: 'राष्ट्रीय',
     location_bihar: 'बिहार',
     location_odisha: 'ओडिशा',
+    location_mp: 'मध्य प्रदेश',
 
     // Loans Page
     loans_title: 'सबसे अच्छा ऋण खोजें',
@@ -929,6 +931,7 @@ export const translations = {
     location_national: 'தேசிய',
     location_bihar: 'பீகார்',
     location_odisha: 'ஒடிசா',
+    location_mp: 'மத்திய பிரதேசம்',
 
     // Loans Page
     loans_title: 'சிறந்த கடனைக் கண்டறியவும்',
@@ -1313,6 +1316,7 @@ export const translations = {
     location_national: 'राष्ट्रीय',
     location_bihar: 'बिहार',
     location_odisha: 'ओडिशा',
+    location_mp: 'मध्य प्रदेश',
 
     // Loans Page
     loans_title: 'सर्वोत्तम कर्ज शोधा',

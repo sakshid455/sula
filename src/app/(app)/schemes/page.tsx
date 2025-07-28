@@ -165,6 +165,7 @@ export default function SchemesPage() {
               <SelectItem value="national">{t.location_national}</SelectItem>
               <SelectItem value="bihar">{t.location_bihar}</SelectItem>
               <SelectItem value="odisha">{t.location_odisha}</SelectItem>
+              <SelectItem value="mp">{t.location_mp}</SelectItem>
               <SelectItem value="provider_sbi">{t.provider_sbi}</SelectItem>
               <SelectItem value="provider_hdfc">{t.provider_hdfc}</SelectItem>
             </SelectContent>

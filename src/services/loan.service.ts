@@ -130,7 +130,7 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Resident Indian, good credit score, stable income source.',
             documents: 'Application form, KYC, Income proof, Property documents.',
             applicationUrl: 'https://canarabank.com/loans/retail-loans/housing-loan',
-            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1XTVhZaUt0FoXRvSkcsSNow-9yRXzNFot6w&s',
+            image: 'https://dcbuttarkashi.com/wp-content/uploads/2023/12/Canara-Bank-Home-Loan.jpg',
             hint: 'family home',
             locationKey: 'location_national'
         },
@@ -143,8 +143,8 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Salaried individuals with a minimum monthly income.',
             documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
             applicationUrl: 'https://www.kotak.com/en/personal-banking/loans/personal-loan.html',
-            image: 'https://www.livemint.com/lm-img/img/2025/02/10/600x338/investor_1726811993233_1739190690862.jpg',
-            hint: 'happy person',
+            image: 'https://media.lendingkart.com/iv_images/lendingkart-personal-loan-app.png',
+            hint: 'person planning',
             locationKey: 'location_national'
         },
         {
