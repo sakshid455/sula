@@ -1,19 +1,18 @@
 
 'use client';
 import { useAuth } from '@/lib/auth/hooks';
-import { useRouter } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { useEffect } from 'react';
 import type { PropsWithChildren } from 'react';
 
 export default function AuthLayout({ children }: PropsWithChildren) {
   const { user, loading } = useAuth();
-  const router = useRouter();
 
   useEffect(() => {
     if (!loading && user) {
-      router.push('/dashboard');
+      redirect('/dashboard');
     }
-  }, [user, loading, router]);
+  }, [user, loading]);
 
   if (loading || user) {
     return (
