@@ -38,7 +38,7 @@ export default function SignupPage() {
   const onSubmit = async (values: FormValues) => {
     setIsLoading(true);
     const result = await signUpAction(values);
-    if (result.error) {
+    if (result?.error) {
       toast({
         variant: 'destructive',
         title: 'Signup Failed',

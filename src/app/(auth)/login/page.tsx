@@ -73,14 +73,15 @@ export default function LoginPage() {
   const onEmailSubmit = async (values: EmailFormValues) => {
     setIsLoading(true);
     const result = await signInAction(values);
-    if (result.error) {
+    if (result?.error) {
       toast({
         variant: 'destructive',
         title: 'Login Failed',
         description: result.error,
       });
-       setIsLoading(false);
     }
+    // On success, the layout's useEffect will handle the redirect.
+    setIsLoading(false);
   };
   
   const setupRecaptcha = () => {
