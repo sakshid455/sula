@@ -7,14 +7,6 @@ import { textToSpeech, type TextToSpeechInput, type TextToSpeechOutput } from '@
 import { getCreditScore, type GetCreditScoreInput, type GetCreditScoreOutput } from '@/ai/flows/get-credit-score-flow';
 import { getLoanOptions, type GetLoanOptionsInput, type GetLoanOptionsOutput } from '@/ai/flows/get-loan-options-flow';
 import { getSchemes, type GetSchemesInput, type GetSchemesOutput } from '@/ai/flows/get-schemes-flow';
-import { saveUserProfile, getUserProfile, type UserProfile } from '@/services/user.service';
-import {
-  signInAction,
-  signOutAction,
-  signUpAction,
-} from '@/lib/auth/actions';
-
-export { signInAction, signOutAction, signUpAction };
 
 
 export async function getCreditScoreImprovementTipsAction(

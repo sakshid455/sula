@@ -8,7 +8,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { DollarSign, Percent, Calendar, User } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { useAuth } from '@/lib/auth/provider';
 
 const loansData = [
     { id: 'L001', name: 'homeLoan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
@@ -19,7 +18,6 @@ const loansData = [
 export default function DashboardPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
-  const { user } = useAuth();
  
   const loans = loansData.map(loan => ({
       ...loan,
@@ -27,7 +25,7 @@ export default function DashboardPage() {
   }));
 
   const getGreeting = () => {
-    return `${t.dashboard_greeting} ${user?.displayName || 'User'}!`;
+    return `${t.dashboard_greeting} User!`;
   }
 
   return (

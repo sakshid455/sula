@@ -11,7 +11,6 @@ import { translations } from '@/lib/translations';
 import { Calculator } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { EmiCalculatorCard } from '@/components/emi-calculator-card';
-import { AuthWrapper } from '@/lib/auth/wrapper';
 
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
@@ -52,9 +51,7 @@ function AppLayoutContent({ children }: PropsWithChildren) {
 export default function AppLayout({ children }: PropsWithChildren) {
   return (
     <LanguageProvider>
-      <AuthWrapper protectedRoute={true}>
         <AppLayoutContent>{children}</AppLayoutContent>
-      </AuthWrapper>
     </LanguageProvider>
   );
 }
