@@ -52,7 +52,7 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Based on income, credit score, and property value. Salaried and self-employed eligible.',
             documents: 'Income proof, Property documents, Credit report, KYC documents.',
             applicationUrl: 'https://homeloans.sbi/apply-now',
-            image: 'https://www.uneecops.com/wp-content/uploads/2024/05/home-loan-1.jpg',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1XTVhZaUt0FoXRvSkcsSNow-9yRXzNFot6w&s',
             hint: 'modern house',
             locationKey: 'location_national'
         },
@@ -130,7 +130,7 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Resident Indian, good credit score, stable income source.',
             documents: 'Application form, KYC, Income proof, Property documents.',
             applicationUrl: 'https://canarabank.com/loans/retail-loans/housing-loan',
-            image: 'https://dcbuttarkashi.com/wp-content/uploads/2023/12/Canara-Bank-Home-Loan.jpg',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1XTVhZaUt0FoXRvSkcsSNow-9yRXzNFot6w&s',
             hint: 'family home',
             locationKey: 'location_national'
         },
