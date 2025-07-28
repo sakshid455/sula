@@ -5,23 +5,50 @@ import { useState, useContext } from 'react';
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation';
-import { LanguageProvider, LanguageContext, Language } from '@/context/language-context';
+import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Award } from 'lucide-react';
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { firebaseApp } from '@/lib/firebase';
+import { useToast } from '@/hooks/use-toast';
 
 function RegisterPageContent() {
-  const { language, setLanguage } = useContext(LanguageContext);
+  const { language } = useContext(LanguageContext);
   const t = translations[language];
   const router = useRouter();
+  const { toast } = useToast();
 
-  const handleSignup = (e: React.FormEvent) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    // This is a mock signup, it will just redirect to the dashboard.
-    router.push('/dashboard');
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const auth = getAuth(firebaseApp);
+      await createUserWithEmailAndPassword(auth, email, password);
+      toast({
+        title: "Signup Successful",
+        description: "Your account has been created.",
+      });
+      router.push('/dashboard');
+    } catch (err: any) {
+      setError(err.message);
+      toast({
+        title: "Signup Failed",
+        description: err.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -47,107 +74,24 @@ function RegisterPageContent() {
                <form onSubmit={handleSignup} className="grid gap-4">
                   <div className="grid gap-2">
                       <Label htmlFor="email-signup">{t.signup_email}</Label>
-                      <Input id="email-signup" type="email" placeholder="m@example.com" required />
+                      <Input id="email-signup" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                   </div>
                   <div className="grid gap-2">
                       <Label htmlFor="password-signup">{t.signup_password}</Label>
-                      <Input id="password-signup" type="password" placeholder={t.signup_password} required />
+                      <Input id="password-signup" type="password" placeholder={t.signup_password} required value={password} onChange={(e) => setPassword(e.target.value)} />
                   </div>
-                   <div className="grid grid-cols-2 gap-4">
-                    <div className="grid gap-2">
-                        <Label htmlFor="age-email">{t.signup_age}</Label>
-                        <Input id="age-email" type="number" placeholder="e.g., 30" />
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="income-email">{t.signup_annualIncome}</Label>
-                        <Input id="income-email" type="number" placeholder="e.g., 500000" />
-                    </div>
-                   </div>
-                   <div className="grid gap-2">
-                        <Label htmlFor="profession-email">{t.signup_profession}</Label>
-                        <Select>
-                            <SelectTrigger id="profession-email">
-                                <SelectValue placeholder={t.signup_selectProfession} />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="salaried">{t.signup_salaried}</SelectItem>
-                                <SelectItem value="business">{t.signup_business}</SelectItem>
-                                <SelectItem value="student">{t.signup_student}</SelectItem>
-                                <SelectItem value="other">{t.signup_other}</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="location-email">{t.signup_location}</Label>
-                        <Input id="location-email" placeholder="e.g., New York" />
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="language-email">{t.signup_language}</Label>
-                        <Select onValueChange={(value) => setLanguage(value as Language)}>
-                            <SelectTrigger id="language-email">
-                                <SelectValue placeholder={t.signup_selectLanguage} />
-                            </SelectTrigger>
-                            <SelectContent>
-                                  <SelectItem value="en">English</SelectItem>
-                                  <SelectItem value="hi">हिंदी</SelectItem>
-                                  <SelectItem value="ta">தமிழ்</SelectItem>
-                                  <SelectItem value="mr">मराठी</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                  <Button type="submit" className="w-full h-12 text-base">
-                      {t.signup_signUp}
+                  {error && <p className="text-sm text-destructive">{error}</p>}
+                  <Button type="submit" className="w-full h-12 text-base" disabled={isLoading}>
+                      {isLoading ? 'Signing up...' : t.signup_signUp}
                   </Button>
               </form>
             </TabsContent>
             <TabsContent value="phone" className="pt-6">
-              <form onSubmit={handleSignup} className="space-y-4">
+              <form onSubmit={(e) => {e.preventDefault(); alert("Phone signup not implemented yet.")}} className="space-y-4">
                   <div className="grid gap-2">
                       <Label htmlFor="phone-signup">{t.signup_phoneNumber}</Label>
                       <Input id="phone-signup" type="tel" placeholder="919876543210" required />
                   </div>
-                   <div className="grid grid-cols-2 gap-4">
-                    <div className="grid gap-2">
-                        <Label htmlFor="age-phone">{t.signup_age}</Label>
-                        <Input id="age-phone" type="number" placeholder="e.g., 30" />
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="income-phone">{t.signup_annualIncome}</Label>
-                        <Input id="income-phone" type="number" placeholder="e.g., 500000" />
-                    </div>
-                   </div>
-                   <div className="grid gap-2">
-                        <Label htmlFor="profession-phone">{t.signup_profession}</Label>
-                        <Select>
-                            <SelectTrigger id="profession-phone">
-                                <SelectValue placeholder={t.signup_selectProfession} />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="salaried">{t.signup_salaried}</SelectItem>
-                                <SelectItem value="business">{t.signup_business}</SelectItem>
-                                <SelectItem value="student">{t.signup_student}</SelectItem>
-                                <SelectItem value="other">{t.signup_other}</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="location-phone">{t.signup_location}</Label>
-                        <Input id="location-phone" placeholder="e.g., New York" />
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="language-phone">{t.signup_language}</Label>
-                        <Select onValueChange={(value) => setLanguage(value as Language)}>
-                            <SelectTrigger id="language-phone">
-                                <SelectValue placeholder={t.signup_selectLanguage} />
-                            </SelectTrigger>
-                            <SelectContent>
-                                  <SelectItem value="en">English</SelectItem>
-                                  <SelectItem value="hi">हिंदी</SelectItem>
-                                  <SelectItem value="ta">தமிழ்</SelectItem>
-                                  <SelectItem value="mr">मराठी</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
                   <Button type="submit" className="w-full h-12 text-base">
                       {t.login_sendOTP}
                   </Button>

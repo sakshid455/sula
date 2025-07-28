@@ -12,16 +12,19 @@ import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { User, Calculator } from 'lucide-react';
 import { getMessaging, getToken } from 'firebase/messaging';
+import { getAuth, signOut } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase';
 import { useToast } from "@/hooks/use-toast"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { EmiCalculatorCard } from '@/components/emi-calculator-card';
+import { useRouter } from 'next/navigation';
 
 
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
     const { toast } = useToast()
+    const router = useRouter();
 
 
     useEffect(() => {
@@ -67,6 +70,25 @@ function AppLayoutContent({ children }: PropsWithChildren) {
         }
     }, [toast]);
 
+    const handleLogout = async () => {
+        const auth = getAuth(firebaseApp);
+        try {
+            await signOut(auth);
+            toast({
+                title: "Logged Out",
+                description: "You have been successfully logged out.",
+            });
+            router.push('/login');
+        } catch (error) {
+            console.error("Error signing out: ", error);
+            toast({
+                title: "Logout Failed",
+                description: "An error occurred while logging out.",
+                variant: "destructive",
+            });
+        }
+    };
+
     return (
         <SidebarProvider>
             <MainSidebar />
@@ -107,9 +129,7 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                         </Link>
                         <DropdownMenuItem>{t.support}</DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <Link href="/login">
-                          <DropdownMenuItem>{t.logout}</DropdownMenuItem>
-                        </Link>
+                        <DropdownMenuItem onClick={handleLogout}>{t.logout}</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                 </header>
