@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -28,6 +29,7 @@ export default function SignupPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
   const { toast } = useToast();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<FormValues>({
@@ -44,9 +46,14 @@ export default function SignupPage() {
         title: 'Signup Failed',
         description: result.error,
       });
+      setIsLoading(false);
+    } else {
+      toast({
+        title: 'Account Created',
+        description: "You've been successfully signed up!",
+      });
+      router.push('/dashboard');
     }
-    // The layout will redirect on success
-    setIsLoading(false);
   };
 
   return (

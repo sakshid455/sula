@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -28,7 +29,7 @@ export default function LoginPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
   const { toast } = useToast();
-
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<FormValues>({
@@ -45,9 +46,14 @@ export default function LoginPage() {
         title: 'Login Failed',
         description: result.error,
       });
+      setIsLoading(false);
+    } else {
+      toast({
+        title: 'Login Successful',
+        description: "Welcome back!",
+      });
+      router.push('/dashboard');
     }
-    // On success, the layout's useEffect will handle the redirect.
-    setIsLoading(false);
   };
   
   return (
