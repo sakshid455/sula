@@ -19,7 +19,6 @@ import { signOutAction } from '@/lib/auth/actions';
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
-    const { toast } = useToast()
     const { user, loading } = useAuth();
     const router = useRouter();
 
