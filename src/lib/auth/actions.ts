@@ -24,10 +24,10 @@ export async function signUpAction(values: z.infer<typeof SignUpSchema>) {
     const validatedValues = SignUpSchema.parse(values);
     const { email, password } = validatedValues;
     await createUserWithEmailAndPassword(auth, email, password);
+    // Redirect will be handled by the client-side layout
   } catch (error: any) {
     return { error: error.message || 'Failed to sign up.' };
   }
-  redirect('/dashboard');
 }
 
 export async function signInAction(values: z.infer<typeof SignInSchema>) {
@@ -35,10 +35,10 @@ export async function signInAction(values: z.infer<typeof SignInSchema>) {
     const validatedValues = SignInSchema.parse(values);
     const { email, password } = validatedValues;
     await signInWithEmailAndPassword(auth, email, password);
+    // Redirect will be handled by the client-side layout
   } catch (error: any) {
     return { error: error.message || 'Failed to sign in.' };
   }
-  redirect('/dashboard');
 }
 
 export async function signOutAction() {

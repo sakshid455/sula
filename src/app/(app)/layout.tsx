@@ -21,17 +21,18 @@ function AppLayoutContent({ children }: PropsWithChildren) {
     const t = translations[language];
     const { user, loading } = useAuth();
     
-    if (loading) {
+    useEffect(() => {
+        if (!loading && !user) {
+            redirect('/login');
+        }
+    }, [user, loading]);
+
+    if (loading || !user) {
         return (
             <div className="flex h-screen items-center justify-center">
                 <p>Loading...</p>
             </div>
         );
-    }
-
-    if (!user) {
-        redirect('/login');
-        return null; // Return null to prevent rendering anything while redirecting
     }
     
     const handleSignOut = async () => {
