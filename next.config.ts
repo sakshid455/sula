@@ -184,6 +184,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.reporterstoday.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'play-lh.googleusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
