@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useAuth } from '@/lib/auth/hooks';
@@ -17,6 +18,7 @@ export default function HomePage() {
     }
   }, [user, loading]);
 
+  // Render a loading state while checking for authentication
   return (
     <div className="flex h-screen items-center justify-center">
       <p>Loading...</p>

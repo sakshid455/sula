@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,6 +30,7 @@ export default function LoginPage() {
   const t = translations[language];
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -50,7 +52,7 @@ export default function LoginPage() {
         title: 'Login Successful',
         description: "Welcome back!",
       });
-      // Redirection is now handled by the root page based on auth state change.
+      router.push('/dashboard');
     }
   };
   
@@ -90,7 +92,7 @@ export default function LoginPage() {
                     )}
                 />
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                    {isLoading ? 'Logging in...' : t.login_login}
+                    {isLoading ? t.login_login + '...' : t.login_login}
                 </Button>
             </form>
         </Form>

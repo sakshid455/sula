@@ -1,30 +1,15 @@
 
 'use client';
-import { useAuth } from '@/lib/auth/hooks';
-import { redirect } from 'next/navigation';
-import { useEffect } from 'react';
-import type { PropsWithChildren } from 'react';
+
+import { type PropsWithChildren } from 'react';
+import { AuthWrapper } from '@/lib/auth/wrapper';
 
 export default function AuthLayout({ children }: PropsWithChildren) {
-  const { user, loading } = useAuth();
-
-  useEffect(() => {
-    if (!loading && user) {
-      redirect('/dashboard');
-    }
-  }, [user, loading]);
-
-  if (loading || user) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      {children}
-    </div>
+    <AuthWrapper>
+        <div className="flex min-h-screen items-center justify-center bg-background p-4">
+            {children}
+        </div>
+    </AuthWrapper>
   );
 }
