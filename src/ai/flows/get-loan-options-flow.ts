@@ -60,9 +60,11 @@ const getLoanOptionsFlow = ai.defineFlow(
         name: 'getLoanOptionsFlow',
         inputSchema: GetLoanOptionsInputSchema,
         outputSchema: GetLoanOptionsOutputSchema,
+        tools: [getLoanOptionsFromApi],
     },
     async (input) => {
-        // Directly call the tool's function to prevent loops
+        // In a more complex scenario, you might have an LLM decide which tools to call.
+        // For this direct data fetching case, we call our tool explicitly.
         return await getLoanOptionsFromApi(input);
     }
 );

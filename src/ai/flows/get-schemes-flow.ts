@@ -59,7 +59,7 @@ const getSchemesFromApi = ai.defineTool(
           benefits: 'Zero balance bank account, RuPay debit card, and accident insurance cover of ₹2 lakh.',
           deadline: 'Ongoing',
           documents: 'Aadhaar Card, Passport-sized photographs.',
-          applicationUrl: 'https://www.pmjdy.gov.in/scheme',
+          applicationUrl: 'https://pmjdy.gov.in/scheme',
           image: 'https://bsmedia.business-standard.com/_media/bs/img/article/2024-08/27/full/1724783342-4231.jpg?im=FeatureCrop,size=(826,465)',
           hint: 'bank passbook',
         },
@@ -217,9 +217,11 @@ const getSchemesFlow = ai.defineFlow(
         name: 'getSchemesFlow',
         inputSchema: GetSchemesInputSchema,
         outputSchema: GetSchemesOutputSchema,
+        tools: [getSchemesFromApi],
     },
     async (input) => {
-        // Directly call the tool's function instead of using ai.generate
+        // In a more complex scenario, an LLM could decide which tools to call.
+        // For direct data fetching, we call our tool explicitly.
         return await getSchemesFromApi(input);
     }
 );
