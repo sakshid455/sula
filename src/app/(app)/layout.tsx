@@ -26,36 +26,44 @@ function AppLayoutContent({ children }: PropsWithChildren) {
 
     useEffect(() => {
         if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-            const requestPermission = async () => {
+            const setupNotifications = async () => {
                 try {
                     const messaging = getMessaging(firebaseApp);
-                    const permission = await Notification.requestPermission();
-                    if (permission === 'granted') {
+                    // 1. Check current permission status
+                    if (Notification.permission === 'granted') {
                         const token = await getToken(messaging, { vapidKey: 'YOUR_VAPID_KEY_HERE' });
-                        console.log('FCM Token:', token);
-                        // You would typically send this token to your server to store it.
-                         toast({
-                          title: "Notifications Enabled",
-                          description: "You will now receive alerts and reminders.",
-                        })
-                    } else {
-                       console.warn('Notification permission denied.');
-                       toast({
-                          title: "Notifications Disabled",
-                          description: "You will not receive alerts. You can enable them in your browser settings.",
-                          variant: "destructive",
-                        })
+                        console.log('FCM Token (already granted):', token);
+                        // Optional: You might want to show a silent confirmation or just ensure the token is fresh.
+                    } else if (Notification.permission !== 'denied') {
+                        // 2. If not granted or denied, request permission
+                        const permission = await Notification.requestPermission();
+                        if (permission === 'granted') {
+                            const token = await getToken(messaging, { vapidKey: 'YOUR_VAPID_KEY_HERE' });
+                            console.log('FCM Token (newly granted):', token);
+                            toast({
+                              title: "Notifications Enabled",
+                              description: "You will now receive alerts and reminders.",
+                            });
+                        } else {
+                           console.warn('Notification permission denied.');
+                           toast({
+                              title: "Notifications Disabled",
+                              description: "You will not receive alerts. You can enable them in your browser settings.",
+                              variant: "destructive",
+                            });
+                        }
                     }
+                     // If permission is 'denied', we don't bother the user again.
                 } catch (error) {
-                    console.error('Error getting notification permission:', error);
+                    console.error('Error setting up notifications:', error);
                      toast({
                           title: "Notification Setup Error",
                           description: "Could not initialize push notifications. Please ensure you have a secure connection (HTTPS).",
                           variant: "destructive",
-                        })
+                        });
                 }
             };
-            requestPermission();
+            setupNotifications();
         }
     }, [toast]);
 
