@@ -215,8 +215,8 @@ const getSchemesFromApi = ai.defineTool(
           benefits: '₹1,250 per month to eligible women.',
           deadline: 'Ongoing',
           documents: 'Aadhaar card, Domicile of MP, Bank account.',
-          applicationUrl: 'https://ladli-behna-yojana.com/wp-content/uploads/2024/05/Ladli-Behna-Yojana-e-KYC.jpg.webp',
-          image: 'https://ladli-behna-yojana.com/wp-content/uploads/2024/05/Ladli-Behna-Yojana-e-KYC.jpg.webp',
+          applicationUrl: 'https://cmladlibahna.mp.gov.in/',
+          image: 'https://play-lh.googleusercontent.com/Rb94m2W9qGqhJp-VJo9fzRxfQzSN8f84LI_dk6uXPPl0Cs4BQekgCCk_VRSEvXBb1PuY',
           hint: 'woman portrait',
         },
         {
