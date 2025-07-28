@@ -28,9 +28,6 @@ const firebaseConfig = {
   messagingSenderId: '771634313976',
 };
 
-// NOTE: If you see the error "auth/configuration-not-found", you need to
-// enable Firebase Authentication in your Firebase project console.
-// Go to your project -> Build -> Authentication -> Get started
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 
