@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { User, Calculator } from 'lucide-react';
-import { getMessaging, getToken } from 'firebase/messaging';
+import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import { getAuth, signOut } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase';
 import { useToast } from "@/hooks/use-toast"
@@ -29,14 +29,24 @@ function AppLayoutContent({ children }: PropsWithChildren) {
 
     useEffect(() => {
         if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+            const messaging = getMessaging(firebaseApp);
+
+            // Listener for messages when the app is in the foreground
+            onMessage(messaging, (payload) => {
+                console.log('Message received. ', payload);
+                // Customize notification handling here. For example, show a toast.
+                toast({
+                  title: payload.notification?.title,
+                  description: payload.notification?.body,
+                });
+            });
+
             const setupNotifications = async () => {
                 try {
-                    const messaging = getMessaging(firebaseApp);
                     // 1. Check current permission status
                     if (Notification.permission === 'granted') {
                         const token = await getToken(messaging, { vapidKey: 'YOUR_VAPID_KEY_HERE' });
                         console.log('FCM Token (already granted):', token);
-                        // Optional: You might want to show a silent confirmation or just ensure the token is fresh.
                     } else if (Notification.permission !== 'denied') {
                         // 2. If not granted or denied, request permission
                         const permission = await Notification.requestPermission();
