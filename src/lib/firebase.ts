@@ -4,12 +4,13 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 
 const firebaseConfig = {
-  projectId: "artha-sahayak-l33tx",
-  appId: "1:771634313976:web:26002a6ac7429d2970590d",
-  storageBucket: "artha-sahayak-l33tx.firebasestorage.app",
-  apiKey: "AIzaSyBw8KNtRXLryAsu7PFObIDzUK2gTeaRzQ8",
-  authDomain: "artha-sahayak-l33tx.firebaseapp.com",
-  messagingSenderId: "771634313976"
+  "projectId": "artha-sahayak-l33tx",
+  "appId": "1:771634313976:web:26002a6ac7429d2970590d",
+  "storageBucket": "artha-sahayak-l33tx.firebasestorage.app",
+  "apiKey": "AIzaSyBw8KNtRXLryAsu7PFObIDzUK2gTeaRzQ8",
+  "authDomain": "artha-sahayak-l33tx.firebaseapp.com",
+  "measurementId": "G-5G9W38B7X5",
+  "messagingSenderId": "771634313976"
 };
 
 // Initialize Firebase
