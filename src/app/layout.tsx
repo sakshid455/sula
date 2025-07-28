@@ -6,6 +6,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from "@/components/ui/toaster"
 import { LanguageProvider } from '@/context/language-context';
 import type { PropsWithChildren } from 'react';
+import { AuthProvider } from '@/lib/auth/provider';
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: PropsWithChildren) {
             enableSystem
             disableTransitionOnChange
           >
-            {children}
+            <AuthProvider>
+              {children}
+            </AuthProvider>
             <Toaster />
           </ThemeProvider>
         </LanguageProvider>

@@ -18,6 +18,8 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
+// NOTE: This is a placeholder for your Firebase configuration.
+// You can get this from the Firebase console for your project.
 const firebaseConfig = {
   projectId: 'artha-sahayak-l33tx',
   appId: '1:771634313976:web:26002a6ac7429d2970590d',
@@ -27,6 +29,7 @@ const firebaseConfig = {
   messagingSenderId: '771634313976',
 };
 
+// Initialize Firebase
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 
