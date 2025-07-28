@@ -6,8 +6,7 @@ import { useTheme } from 'next-themes';
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
-import { User, Bell, Text, Eye, Moon, HelpCircle, Headset, Lock } from "lucide-react"
-import Link from "next/link"
+import { Text, Eye, Moon, HelpCircle, Headset } from "lucide-react"
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 
@@ -31,27 +30,6 @@ export default function SettingsPage() {
     }
   }
 
-  const settingsItems = [
-    {
-      title: t.settings_personalDetails,
-      description: t.settings_personalDetailsDesc,
-      icon: <User className="size-6" />,
-      href: "/settings/profile"
-    },
-    {
-      title: t.settings_alertsAndReminders,
-      description: t.settings_alertsAndRemindersDesc,
-      icon: <Bell className="size-6" />,
-      href: "/settings/notifications"
-    },
-     {
-      title: t.dataPrivacy_title,
-      description: t.dataPrivacy_menuDesc,
-      icon: <Lock className="size-6" />,
-      href: "/settings/data-privacy"
-    }
-  ]
-
   const helpAndSupportItems = [
     {
       title: t.settings_helpCenter,
@@ -70,27 +48,6 @@ export default function SettingsPage() {
       <h1 className="text-3xl font-bold font-headline">{t.settings_title}</h1>
 
       <div className="space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t.settings_personalInfo}</CardTitle>
-          </CardHeader>
-          <CardContent className="divide-y divide-border">
-            {settingsItems.map(item => (
-              <Link href={item.href} key={item.title}>
-                <div className="flex items-center gap-4 py-4 hover:bg-muted/50 -mx-6 px-6 cursor-pointer">
-                  <div className="flex items-center justify-center rounded-lg bg-muted shrink-0 size-12 text-muted-foreground">
-                    {item.icon}
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <p className="text-base font-medium leading-normal line-clamp-1">{item.title}</p>
-                    <p className="text-sm text-muted-foreground leading-normal line-clamp-2">{item.description}</p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </CardContent>
-        </Card>
-        
         <Card>
           <CardHeader>
             <CardTitle>{t.settings_appSettings}</CardTitle>

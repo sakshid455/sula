@@ -99,30 +99,3 @@ export async function getSchemesAction(
         return { success: false, error: e.message || 'Failed to get schemes from the API.' };
     }
 }
-
-export async function saveUserProfileAction(
-  profile: UserProfile
-): Promise<{ success: boolean; error?: string }> {
-    try {
-        await saveUserProfile(profile);
-        return { success: true };
-    } catch (e: any) {
-        console.error(e);
-        return { success: false, error: e.message || 'Failed to save user profile.' };
-    }
-}
-
-export async function getUserProfileAction(
-  { userId }: { userId: string }
-): Promise<{ success: boolean; data?: UserProfile; error?: string }> {
-    try {
-        const profile = await getUserProfile(userId);
-        if (!profile) {
-            return { success: false, error: 'User profile not found.' };
-        }
-        return { success: true, data: profile };
-    } catch (e: any) {
-        console.error(e);
-        return { success: false, error: e.message || 'Failed to retrieve user profile.' };
-    }
-}

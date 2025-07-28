@@ -11,9 +11,8 @@
 
 import type { Language } from "@/context/language-context";
 
-// In a real application, you would import the firestore instance here:
-// import { doc, setDoc, getDoc } from 'firebase/firestore'; 
-// import { db } from '@/lib/firebase'; // Assuming you set up a 'db' export
+// This file is kept for demonstration purposes, but is no longer used
+// since Firebase Authentication has been removed.
 
 export interface UserProfile {
     userId: string;
@@ -34,13 +33,6 @@ const userProfileStore: Record<string, UserProfile> = {};
  * The document ID is the user's UID.
  */
 export async function saveUserProfile(profile: UserProfile): Promise<void> {
-    //
-    // REAL IMPLEMENTATION EXAMPLE:
-    //
-    // const userDocRef = doc(db, 'users', profile.userId);
-    // await setDoc(userDocRef, profile, { merge: true }); // Use merge to avoid overwriting
-    //
-    
     console.log(`Simulating save to Firestore for user: ${profile.userId}`, profile);
     userProfileStore[profile.userId] = profile;
     return Promise.resolve();
@@ -50,37 +42,10 @@ export async function saveUserProfile(profile: UserProfile): Promise<void> {
  * Simulates fetching a user's profile data from a 'users' collection in Firestore.
  */
 export async function getUserProfile(userId: string): Promise<UserProfile | null> {
-    //
-    // REAL IMPLEMENTATION EXAMPLE:
-    //
-    // const userDocRef = doc(db, 'users', userId);
-    // const userDocSnap = await getDoc(userDocRef);
-    // if (userDocSnap.exists()) {
-    //     return userDocSnap.data() as UserProfile;
-    // } else {
-    //     return null;
-    // }
-    //
-
     console.log(`Simulating fetch from Firestore for user: ${userId}`);
     const profile = userProfileStore[userId];
     if (profile) {
         return Promise.resolve(profile);
     }
-    
-    // Mock a default profile if not found for demonstration purposes
-    if (userId === 'user-123') {
-        return Promise.resolve({
-            userId: 'user-123',
-            email: 'mock@example.com',
-            name: 'John Doe',
-            age: 30,
-            annualIncome: 500000,
-            profession: 'salaried',
-            location: 'Mumbai',
-            preferredLanguage: 'en',
-        });
-    }
-
     return Promise.resolve(null);
 }

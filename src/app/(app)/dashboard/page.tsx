@@ -8,10 +8,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { DollarSign, Percent, Calendar, User } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { getUserProfileAction } from '@/lib/actions';
-import type { UserProfile } from '@/services/user.service';
-import { getAuth } from 'firebase/auth';
-import { firebaseApp } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const loansData = [
@@ -23,40 +19,14 @@ const loansData = [
 export default function DashboardPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
-  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const auth = getAuth(firebaseApp);
-    const unsubscribe = auth.onAuthStateChanged(async (user) => {
-        if (user) {
-            setIsLoading(true);
-            const result = await getUserProfileAction({ userId: user.uid });
-            if (result.success && result.data) {
-                setUserProfile(result.data);
-            }
-            setIsLoading(false);
-        } else {
-            setIsLoading(false);
-        }
-    });
-
-    return () => unsubscribe();
-  }, []);
-
+ 
   const loans = loansData.map(loan => ({
       ...loan,
       name: t[loan.name as keyof typeof t] as string
   }));
 
   const getGreeting = () => {
-    if (isLoading) {
-      return <Skeleton className="h-10 w-64" />;
-    }
-    if (userProfile?.name) {
-      return `${t.dashboard_greeting}, ${userProfile.name}!`;
-    }
-    return t.appName;
+    return `${t.dashboard_greeting}, Welcome!`;
   }
 
   return (
@@ -153,4 +123,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
