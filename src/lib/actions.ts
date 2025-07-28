@@ -7,6 +7,7 @@ import { textToSpeech, type TextToSpeechInput, type TextToSpeechOutput } from '@
 import { getCreditScore, type GetCreditScoreInput, type GetCreditScoreOutput } from '@/ai/flows/get-credit-score-flow';
 import { getLoanOptions, type GetLoanOptionsInput, type GetLoanOptionsOutput } from '@/ai/flows/get-loan-options-flow';
 import { getSchemes, type GetSchemesInput, type GetSchemesOutput } from '@/ai/flows/get-schemes-flow';
+import { saveUserProfile, getUserProfile, type UserProfile } from '@/services/user.service';
 
 
 export async function getCreditScoreImprovementTipsAction(
@@ -96,5 +97,32 @@ export async function getSchemesAction(
     } catch (e: any) {
         console.error(e);
         return { success: false, error: e.message || 'Failed to get schemes from the API.' };
+    }
+}
+
+export async function saveUserProfileAction(
+  profile: UserProfile
+): Promise<{ success: boolean; error?: string }> {
+    try {
+        await saveUserProfile(profile);
+        return { success: true };
+    } catch (e: any) {
+        console.error(e);
+        return { success: false, error: e.message || 'Failed to save user profile.' };
+    }
+}
+
+export async function getUserProfileAction(
+  { userId }: { userId: string }
+): Promise<{ success: boolean; data?: UserProfile; error?: string }> {
+    try {
+        const profile = await getUserProfile(userId);
+        if (!profile) {
+            return { success: false, error: 'User profile not found.' };
+        }
+        return { success: true, data: profile };
+    } catch (e: any) {
+        console.error(e);
+        return { success: false, error: e.message || 'Failed to retrieve user profile.' };
     }
 }

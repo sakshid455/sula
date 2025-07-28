@@ -1,14 +1,18 @@
 
 'use client';
 
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Button } from '@/components/ui/button';
-import { DollarSign, Percent, Calendar } from 'lucide-react';
+import { DollarSign, Percent, Calendar, User } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import { getUserProfileAction } from '@/lib/actions';
+import type { UserProfile } from '@/services/user.service';
+import { getAuth } from 'firebase/auth';
+import { firebaseApp } from '@/lib/firebase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const loansData = [
     { id: 'L001', name: 'homeLoan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
@@ -19,11 +23,41 @@ const loansData = [
 export default function DashboardPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const auth = getAuth(firebaseApp);
+    const unsubscribe = auth.onAuthStateChanged(async (user) => {
+        if (user) {
+            setIsLoading(true);
+            const result = await getUserProfileAction({ userId: user.uid });
+            if (result.success && result.data) {
+                setUserProfile(result.data);
+            }
+            setIsLoading(false);
+        } else {
+            setIsLoading(false);
+        }
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const loans = loansData.map(loan => ({
       ...loan,
       name: t[loan.name as keyof typeof t] as string
   }));
+
+  const getGreeting = () => {
+    if (isLoading) {
+      return <Skeleton className="h-10 w-64" />;
+    }
+    if (userProfile?.name) {
+      return `${t.dashboard_greeting}, ${userProfile.name}!`;
+    }
+    return t.appName;
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -34,9 +68,10 @@ export default function DashboardPage() {
             fill
             objectFit="cover"
             className="rounded-lg"
+            data-ai-hint="finance abstract"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex flex-col justify-center items-start p-12">
-            <h1 className="text-4xl font-bold font-headline text-white shadow-lg">{t.appName}</h1>
+            <h1 className="text-4xl font-bold font-headline text-white shadow-lg">{getGreeting()}</h1>
         </div>
       </Card>
       
@@ -118,3 +153,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+

@@ -35,10 +35,10 @@ function RegisterPageContent() {
       const auth = getAuth(firebaseApp);
       await createUserWithEmailAndPassword(auth, email, password);
       toast({
-        title: "Signup Successful",
-        description: "Your account has been created.",
+        title: "Account Created",
+        description: "Please enter your details to complete signup.",
       });
-      router.push('/dashboard');
+      router.push('/signup/details'); // Redirect to the new details page
     } catch (err: any) {
       setError(err.message);
       toast({
@@ -82,7 +82,7 @@ function RegisterPageContent() {
                   </div>
                   {error && <p className="text-sm text-destructive">{error}</p>}
                   <Button type="submit" className="w-full h-12 text-base" disabled={isLoading}>
-                      {isLoading ? 'Signing up...' : t.signup_signUp}
+                      {isLoading ? 'Creating Account...' : 'Create Account'}
                   </Button>
               </form>
             </TabsContent>

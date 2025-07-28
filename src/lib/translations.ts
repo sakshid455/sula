@@ -70,6 +70,7 @@ export const translations = {
 
     // Dashboard
     dashboard: 'Dashboard',
+    dashboard_greeting: 'Welcome',
     totalLoanValue: 'Total Loan Value',
     acrossActiveLoans: (count: number) => `Across ${count} active loans`,
     monthlyEMI: 'Monthly EMI',
@@ -452,6 +453,7 @@ export const translations = {
 
     // Dashboard
     dashboard: 'डैशबोर्ड',
+    dashboard_greeting: 'नमस्ते',
     totalLoanValue: 'कुल ऋण मूल्य',
     acrossActiveLoans: (count: number) => `${count} सक्रिय ऋणों में`,
     monthlyEMI: 'मासिक ईएमआई',
@@ -834,6 +836,7 @@ export const translations = {
 
     // Dashboard
     dashboard: 'டாஷ்போர்டு',
+    dashboard_greeting: 'வணக்கம்',
     totalLoanValue: 'மொத்த கடன் மதிப்பு',
     acrossActiveLoans: (count: number) => `${count} செயலில் உள்ள கடன்களில்`,
     monthlyEMI: 'மாதாந்திர EMI',
@@ -1217,6 +1220,7 @@ export const translations = {
     
     // Dashboard
     dashboard: 'डॅशबोर्ड',
+    dashboard_greeting: 'नमस्कार',
     totalLoanValue: 'एकूण कर्ज मूल्य',
     acrossActiveLoans: (count: number) => `${count} सक्रिय कर्जांमध्ये`,
     monthlyEMI: 'मासिक ईएमआय',
@@ -1530,5 +1534,3 @@ export const translations = {
     profile_selectLanguage: 'भाषा निवडा',
   },
 };
-
-    
