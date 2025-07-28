@@ -9,7 +9,6 @@ import { DollarSign, Percent, Calendar, User } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useAuth } from '@/lib/auth/hooks';
 
 const loansData = [
     { id: 'L001', name: 'homeLoan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
@@ -20,7 +19,6 @@ const loansData = [
 export default function DashboardPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
-  const { user } = useAuth();
  
   const loans = loansData.map(loan => ({
       ...loan,
@@ -28,8 +26,7 @@ export default function DashboardPage() {
   }));
 
   const getGreeting = () => {
-    const userName = user?.displayName || user?.email || 'Welcome';
-    return `${t.dashboard_greeting}, ${userName}!`;
+    return `${t.dashboard_greeting}!`;
   }
 
   return (
