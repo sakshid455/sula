@@ -52,7 +52,7 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Based on income, credit score, and property value. Salaried and self-employed eligible.',
             documents: 'Income proof, Property documents, Credit report, KYC documents.',
             applicationUrl: 'https://homeloans.sbi/apply-now',
-            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1XTVhZaUt0FoXRvSkcsSNow-9yRXzNFot6w&s',
+            image: 'https://www.uneecops.com/wp-content/uploads/2024/05/home-loan-1.jpg',
             hint: 'modern house',
             locationKey: 'location_national'
         },
@@ -65,7 +65,7 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Based on income and credit score. Salaried individuals preferred.',
             documents: 'ID proof, Address proof, Bank statements, Salary slips.',
             applicationUrl: 'https://www.hdfcbank.com/personal/borrow/popular-loans/personal-loan',
-            image: 'https://www.livemint.com/lm-img/img/2025/02/10/600x338/investor_1726811993233_1739190690862.jpg',
+            image: 'https://www.uneecops.com/wp-content/uploads/2024/05/home-loan-1.jpg',
             hint: 'happy person',
             locationKey: 'location_national'
         },
