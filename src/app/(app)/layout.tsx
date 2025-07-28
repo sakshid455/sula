@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Calculator, LogOut } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { EmiCalculatorCard } from '@/components/emi-calculator-card';
 import { signOutAction } from '@/lib/auth/actions';
 import { AuthWrapper } from '@/lib/auth/wrapper';
