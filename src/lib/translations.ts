@@ -123,6 +123,7 @@ export const translations = {
     compareLoans_noLoansFound: 'No loans match the selected criteria. Please adjust your filters.',
     compareLoans_by: 'by',
     compareLoans_years: 'Years',
+    compareLoans_dataSourceDisclaimer: 'All loan information is provided by the respective financial institutions. Please verify all details on their official websites.',
     
     // Loan Types
     loanType_gold: 'Gold Loan',
@@ -275,6 +276,7 @@ export const translations = {
     creditScoreForm_generating: 'Generating...',
     creditScoreForm_personalizedTips: 'Your Personalized Tips',
     creditScoreForm_error: 'Error',
+    creditScoreForm_disclaimer: 'The tips provided are AI-generated suggestions and not professional financial advice. Please consult a qualified financial advisor for personalized guidance.',
     
     // Learn Page
     learn_title: 'Financial Literacy Hub',
@@ -316,6 +318,8 @@ export const translations = {
     aiAssistant_placeholder: 'Ask a question to get started.',
     aiAssistant_inputPlaceholder: 'Ask a financial question...',
     aiAssistant_send: 'Send',
+    aiAssistant_disclaimer: 'This AI provides informational responses and is not a certified financial advisor. Please consult with a professional for personalized financial advice.',
+
 
     // Settings Page
     settings_title: 'Settings',
@@ -525,6 +529,7 @@ export const translations = {
     compareLoans_noLoansFound: 'चुने गए मानदंडों से कोई ऋण मेल नहीं खाता। कृपया अपने फ़िल्टर समायोजित करें।',
     compareLoans_by: 'द्वारा',
     compareLoans_years: 'वर्ष',
+    compareLoans_dataSourceDisclaimer: 'सभी ऋण जानकारी संबंधित वित्तीय संस्थानों द्वारा प्रदान की जाती है। कृपया उनकी आधिकारिक वेबसाइटों पर सभी विवरणों की पुष्टि करें।',
 
     // Loan Types
     loanType_gold: 'स्वर्ण ऋण',
@@ -677,6 +682,7 @@ export const translations = {
     creditScoreForm_generating: 'उत्पन्न हो रहा है...',
     creditScoreForm_personalizedTips: 'आपकी व्यक्तिगत युक्तियाँ',
     creditScoreForm_error: 'त्रुटि',
+    creditScoreForm_disclaimer: 'प्रदान की गई युक्तियाँ एआई-जनित सुझाव हैं और पेशेवर वित्तीय सलाह नहीं हैं। व्यक्तिगत मार्गदर्शन के लिए कृपया एक योग्य वित्तीय सलाहकार से परामर्श करें।',
 
     // Learn Page
     learn_title: 'वित्तीय साक्षरता केंद्र',
@@ -718,6 +724,7 @@ export const translations = {
     aiAssistant_placeholder: 'शुरू करने के लिए एक प्रश्न पूछें।',
     aiAssistant_inputPlaceholder: 'एक वित्तीय प्रश्न पूछें...',
     aiAssistant_send: 'भेजें',
+    aiAssistant_disclaimer: 'यह एआई सूचनात्मक प्रतिक्रियाएं प्रदान करता है और एक प्रमाणित वित्तीय सलाहकार नहीं है। व्यक्तिगत वित्तीय सलाह के लिए कृपया किसी पेशेवर से परामर्श करें।',
 
     // Settings Page
     settings_title: 'सेटिंग्स',
@@ -927,6 +934,7 @@ export const translations = {
     compareLoans_noLoansFound: 'தேர்ந்தெடுக்கப்பட்ட அளவுகோல்களுடன் எந்த கடன்களும் பொருந்தவில்லை. தயவுசெய்து உங்கள் வடிப்பான்களை சரிசெய்யவும்.',
     compareLoans_by: 'வழங்கியவர்',
     compareLoans_years: 'ஆண்டுகள்',
+    compareLoans_dataSourceDisclaimer: 'அனைத்து கடன் தகவல்களும் அந்தந்த நிதி நிறுவனங்களால் வழங்கப்படுகின்றன. தயவுசெய்து அவர்களின் அதிகாரப்பூர்வ வலைத்தளங்களில் அனைத்து விவரங்களையும் சரிபார்க்கவும்.',
     
     // Loan Types
     loanType_gold: 'தங்கக் கடன்',
@@ -1080,6 +1088,7 @@ export const translations = {
     creditScoreForm_generating: 'உருவாக்குகிறது...',
     creditScoreForm_personalizedTips: 'உங்கள் தனிப்பயனாக்கப்பட்ட உதவிக்குறிப்புகள்',
     creditScoreForm_error: 'பிழை',
+    creditScoreForm_disclaimer: 'வழங்கப்பட்ட உதவிக்குறிப்புகள் AI-உருவாக்கிய பரிந்துரைகள் மற்றும் தொழில்முறை நிதி ஆலோசனை அல்ல. தனிப்பயனாக்கப்பட்ட வழிகாட்டுதலுக்கு தகுதியான நிதி ஆலோசகருடன் கலந்தாலோசிக்கவும்.',
 
     // Learn Page
     learn_title: 'நிதி அறிவு மையம்',
@@ -1121,6 +1130,7 @@ export const translations = {
     aiAssistant_placeholder: 'தொடங்குவதற்கு ஒரு கேள்வியைக் கேளுங்கள்.',
     aiAssistant_inputPlaceholder: 'ஒரு நிதி கேள்வியைக் கேளுங்கள்...',
     aiAssistant_send: 'அனுப்பு',
+    aiAssistant_disclaimer: 'இந்த AI தகவல் பதில்களை வழங்குகிறது மற்றும் ஒரு சான்றளிக்கப்பட்ட நிதி ஆலோசகர் அல்ல. தனிப்பயனாக்கப்பட்ட நிதி ஆலோசனைக்கு ஒரு நிபுணருடன் கலந்தாலோசிக்கவும்.',
 
     // Settings Page
     settings_title: 'அமைப்புகள்',
@@ -1330,6 +1340,8 @@ export const translations = {
     compareLoans_noLoansFound: 'निवडलेल्या निकषांशी कोणतेही कर्ज जुळत नाही. कृपया तुमचे फिल्टर समायोजित करा.',
     compareLoans_by: 'द्वारा',
     compareLoans_years: 'वर्षे',
+    compareLoans_dataSourceDisclaimer: 'सर्व कर्ज माहिती संबंधित वित्तीय संस्थांद्वारे प्रदान केली जाते. कृपया त्यांच्या अधिकृत वेबसाइटवर सर्व तपशील सत्यापित करा.',
+
 
     // Loan Types
     loanType_gold: 'सुवर्ण कर्ज',
@@ -1482,6 +1494,8 @@ export const translations = {
     creditScoreForm_generating: 'तयार करत आहे...',
     creditScoreForm_personalizedTips: 'तुमच्या वैयक्तिकृत टिपा',
     creditScoreForm_error: 'त्रुटी',
+    creditScoreForm_disclaimer: 'प्रदान केलेल्या टिपा एआय-व्युत्पन्न सूचना आहेत आणि व्यावसायिक आर्थिक सल्ला नाहीत. वैयक्तिकृत मार्गदर्शनासाठी कृपया पात्र आर्थिक सल्लागाराचा सल्ला घ्या.',
+
 
     // Learn Page
     learn_title: 'आर्थिक साक्षरता केंद्र',
@@ -1523,6 +1537,7 @@ export const translations = {
     aiAssistant_placeholder: 'सुरू करण्यासाठी एक प्रश्न विचारा.',
     aiAssistant_inputPlaceholder: 'एक आर्थिक प्रश्न विचारा...',
     aiAssistant_send: 'पाठवा',
+    aiAssistant_disclaimer: 'हे एआय माहितीपूर्ण प्रतिसाद प्रदान करते आणि प्रमाणित आर्थिक सल्लागार नाही. वैयक्तिकृत आर्थिक सल्ल्यासाठी कृपया व्यावसायिकांचा सल्ला घ्या.',
 
     // Settings Page
     settings_title: 'सेटिंग्ज',

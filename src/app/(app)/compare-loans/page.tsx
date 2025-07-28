@@ -9,11 +9,13 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import Image from 'next/image';
-import { Search } from 'lucide-react';
+import { Search, ExternalLink } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { getLoanOptionsAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Info } from 'lucide-react';
 
 interface LoanOption {
     titleKey: string;
@@ -230,6 +232,13 @@ export default function CompareLoansPage() {
 
             <div>
                 <h2 className="text-xl font-bold font-headline mb-4">{t.compareLoans_loanOptions}</h2>
+                 <Alert className="mb-4">
+                    <Info className="h-4 w-4" />
+                    <AlertTitle>Disclaimer</AlertTitle>
+                    <AlertDescription>
+                       {t.compareLoans_dataSourceDisclaimer}
+                    </AlertDescription>
+                </Alert>
                 <div className="grid gap-6 md:grid-cols-1">
                     {isLoading ? (
                          Array.from({ length: 3 }).map((_, index) => (
@@ -287,7 +296,7 @@ export default function CompareLoansPage() {
                                 </div>
                                 <CardFooter className="p-0">
                                     <Button asChild>
-                                        <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.compareLoans_applyNow}</a>
+                                        <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.compareLoans_applyNow} <ExternalLink className='ml-2 h-4 w-4'/></a>
                                     </Button>
                                 </CardFooter>
                             </CardContent>

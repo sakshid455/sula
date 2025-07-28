@@ -118,6 +118,9 @@ export const CreditScoreForm = memo(function CreditScoreForm() {
                 t.creditScoreForm_getTips
               )}
             </Button>
+            <p className="text-xs text-muted-foreground text-center px-4">
+              {t.creditScoreForm_disclaimer}
+            </p>
           </CardFooter>
         </form>
       </Form>

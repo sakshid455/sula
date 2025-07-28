@@ -13,6 +13,7 @@ import { translations } from '@/lib/translations';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { getLoanOptionsAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ExternalLink } from 'lucide-react';
 
 interface LoanOption {
     titleKey: string;
@@ -237,7 +238,7 @@ export default function LoansPage() {
             <CardFooter className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => handleDetailsClick(loan)}>{t.loans_details}</Button>
               <Button asChild>
-                <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_applyNow}</a>
+                <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_applyNow} <ExternalLink className='ml-2 h-4 w-4'/></a>
               </Button>
             </CardFooter>
           </Card>
@@ -282,7 +283,7 @@ export default function LoansPage() {
             </Button>
              {selectedLoan && (
               <Button asChild>
-                <a href={selectedLoan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_applyNow}</a>
+                <a href={selectedLoan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_applyNow} <ExternalLink className='ml-2 h-4 w-4'/></a>
               </Button>
             )}
           </DialogFooter>

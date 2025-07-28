@@ -86,7 +86,7 @@ export function AiAssistant() {
               </div>
             </ScrollArea>
           </CardContent>
-          <CardFooter>
+          <CardFooter className='flex-col items-start gap-2'>
             <div className="flex w-full items-center space-x-2">
               <Input
                 id="message"
@@ -102,10 +102,11 @@ export function AiAssistant() {
                 <span className="sr-only">{t.aiAssistant_send}</span>
               </Button>
             </div>
+             <p className="text-xs text-muted-foreground px-1">
+              {t.aiAssistant_disclaimer}
+            </p>
           </CardFooter>
         </Card>
     </div>
   );
 }
-
-    
