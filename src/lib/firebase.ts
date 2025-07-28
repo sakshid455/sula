@@ -21,4 +21,14 @@ if (!getApps().length) {
   firebaseApp = getApp();
 }
 
+// FIX: If you're seeing an "auth/configuration-not-found" error,
+// it's likely because you haven't enabled Authentication in your Firebase project yet.
+//
+// To fix this:
+// 1. Go to your Firebase console: https://console.firebase.google.com/
+// 2. Select your project: artha-sahayak-l33tx
+// 3. In the left-hand menu, go to Build > Authentication.
+// 4. Click the "Get started" button.
+// 5. Choose a sign-in provider (e.g., Email/Password) and enable it.
+
 export { firebaseApp };
