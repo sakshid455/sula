@@ -1,15 +1,12 @@
 
+'use client';
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from "@/components/ui/toaster"
 import { LanguageProvider } from '@/context/language-context';
 import { AuthProvider } from '@/lib/auth/provider';
-
-export const metadata: Metadata = {
-  title: 'Artha Sahayak',
-  description: 'Your personal guide to financial wellness.',
-};
 
 export default function RootLayout({
   children,
@@ -22,6 +19,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+        <title>Artha Sahayak</title>
+        <meta name="description" content="Your personal guide to financial wellness." />
       </head>
       <body className="font-body antialiased">
         <LanguageProvider>
