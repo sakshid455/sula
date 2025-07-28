@@ -19,7 +19,6 @@ import { signInAction } from '@/lib/auth/actions';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult } from 'firebase/auth';
 import { auth, googleProvider } from '@/lib/firebase';
-import { useRouter } from 'next/navigation';
 
 const emailFormSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -51,7 +50,6 @@ export default function LoginPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
   const { toast } = useToast();
-  const router = useRouter();
 
   const [isLoading, setIsLoading] = useState(false);
   const [showOtpForm, setShowOtpForm] = useState(false);
@@ -81,8 +79,8 @@ export default function LoginPage() {
         title: 'Login Failed',
         description: result.error,
       });
+       setIsLoading(false);
     }
-    setIsLoading(false);
   };
   
   const setupRecaptcha = () => {
@@ -136,7 +134,7 @@ export default function LoginPage() {
     }
     try {
         await confirmationResult.confirm(values.otp);
-        // User is signed in. Layout will handle redirect.
+        // On success, redirect is handled by AuthProvider
     } catch(error: any) {
         toast({
             variant: 'destructive',
@@ -151,6 +149,7 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await signInWithPopup(auth, googleProvider);
+      // On success, redirect is handled by AuthProvider
     } catch (error: any) {
       toast({
         variant: 'destructive',

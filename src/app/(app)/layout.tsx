@@ -13,33 +13,29 @@ import { useToast } from "@/hooks/use-toast"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { EmiCalculatorCard } from '@/components/emi-calculator-card';
 import { useAuth } from '@/lib/auth/hooks';
-import { useRouter } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { signOutAction } from '@/lib/auth/actions';
 
 function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
     const { user, loading } = useAuth();
-    const router = useRouter();
-
-    useEffect(() => {
-        if (!loading && !user) {
-            router.push('/login');
-        }
-    }, [user, loading, router]);
-
-
-    if (loading || !user) {
+    
+    if (loading) {
         return (
             <div className="flex h-screen items-center justify-center">
                 <p>Loading...</p>
             </div>
         );
     }
+
+    if (!user) {
+        redirect('/login');
+        return null; // Return null to prevent rendering anything while redirecting
+    }
     
     const handleSignOut = async () => {
         await signOutAction();
-        router.push('/login');
     };
 
     return (
