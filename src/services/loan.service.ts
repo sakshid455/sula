@@ -65,8 +65,8 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Based on income and credit score. Salaried individuals preferred.',
             documents: 'ID proof, Address proof, Bank statements, Salary slips.',
             applicationUrl: 'https://www.hdfcbank.com/personal/borrow/popular-loans/personal-loan',
-            image: 'https://www.uneecops.com/wp-content/uploads/2024/05/home-loan-1.jpg',
-            hint: 'happy person',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkaGWEeYZ8ru4T9EQRBUHGRtSSe_iTIq0-dw&s',
+            hint: 'personal finance',
             locationKey: 'location_national'
         },
         {
@@ -143,8 +143,8 @@ export async function getLoanOptionsFromDb(): Promise<LoanOption[]> {
             eligibility: 'Salaried individuals with a minimum monthly income.',
             documents: 'KYC documents, Salary slips for last 3 months, Bank statement.',
             applicationUrl: 'https://www.kotak.com/en/personal-banking/loans/personal-loan.html',
-            image: 'https://media.lendingkart.com/iv_images/lendingkart-personal-loan-app.png',
-            hint: 'person planning',
+            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkaGWEeYZ8ru4T9EQRBUHGRtSSe_iTIq0-dw&s',
+            hint: 'personal finance',
             locationKey: 'location_national'
         },
         {
