@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes';
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
-import { User, Bell, Text, Eye, Moon, HelpCircle, Headset } from "lucide-react"
+import { User, Bell, Text, Eye, Moon, HelpCircle, Headset, Lock } from "lucide-react"
 import Link from "next/link"
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
@@ -43,6 +43,12 @@ export default function SettingsPage() {
       description: t.settings_alertsAndRemindersDesc,
       icon: <Bell className="size-6" />,
       href: "/settings/notifications"
+    },
+     {
+      title: t.dataPrivacy_title,
+      description: t.dataPrivacy_menuDesc,
+      icon: <Lock className="size-6" />,
+      href: "/settings/data-privacy"
     }
   ]
 

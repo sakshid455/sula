@@ -383,6 +383,24 @@ export const translations = {
     profile_location: 'Location',
     profile_language: 'Language',
     profile_selectLanguage: 'Select language',
+
+    // Data Privacy Page
+    dataPrivacy_title: 'Data & Privacy',
+    dataPrivacy_description: 'Manage your data and privacy settings.',
+    dataPrivacy_menuDesc: 'Control how your data is used',
+    dataPrivacy_consentManagement: 'Consent Management',
+    dataPrivacy_consentManagementDesc: 'Choose how your data is used for app features.',
+    dataPrivacy_personalizedAds: 'Personalized Recommendations',
+    dataPrivacy_personalizedAdsDesc: 'Allow us to show you relevant loans and schemes.',
+    dataPrivacy_dataSharing: 'Partner Data Sharing',
+    dataPrivacy_dataSharingDesc: 'Share anonymized data with trusted partners.',
+    dataPrivacy_dataDeletion: 'Data Deletion',
+    dataPrivacy_dataDeletionDesc: 'Permanently delete your account and all associated data.',
+    dataPrivacy_requestDeletion: 'Request Data Deletion',
+    dataPrivacy_deletionConfirmTitle: 'Are you absolutely sure?',
+    dataPrivacy_deletionConfirmDesc: 'This action cannot be undone. This will permanently delete your account and remove your data from our servers.',
+    dataPrivacy_cancel: 'Cancel',
+    dataPrivacy_confirm: 'Confirm',
   },
   hi: {
     // App General
@@ -767,6 +785,24 @@ export const translations = {
     profile_location: 'स्थान',
     profile_language: 'भाषा',
     profile_selectLanguage: 'भाषा चुनें',
+
+    // Data Privacy Page
+    dataPrivacy_title: 'डेटा और गोपनीयता',
+    dataPrivacy_description: 'अपना डेटा और गोपनीयता सेटिंग्स प्रबंधित करें।',
+    dataPrivacy_menuDesc: 'आपका डेटा कैसे उपयोग किया जाता है इसे नियंत्रित करें',
+    dataPrivacy_consentManagement: 'सहमति प्रबंधन',
+    dataPrivacy_consentManagementDesc: 'ऐप सुविधाओं के लिए आपका डेटा कैसे उपयोग किया जाता है चुनें।',
+    dataPrivacy_personalizedAds: 'व्यक्तिगत सिफारिशें',
+    dataPrivacy_personalizedAdsDesc: 'हमें आपको प्रासंगिक ऋण और योजनाएं दिखाने की अनुमति दें।',
+    dataPrivacy_dataSharing: 'साझेदार डेटा साझा करना',
+    dataPrivacy_dataSharingDesc: 'विश्वसनीय भागीदारों के साथ अज्ञात डेटा साझा करें।',
+    dataPrivacy_dataDeletion: 'डेटा हटाना',
+    dataPrivacy_dataDeletionDesc: 'अपना खाता और सभी संबंधित डेटा स्थायी रूप से हटाएं।',
+    dataPrivacy_requestDeletion: 'डेटा हटाने का अनुरोध करें',
+    dataPrivacy_deletionConfirmTitle: 'क्या आप बिल्कुल निश्चित हैं?',
+    dataPrivacy_deletionConfirmDesc: 'यह क्रिया पूर्ववत नहीं की जा सकती। यह आपके खाते को स्थायी रूप से हटा देगा और हमारे सर्वर से आपका डेटा हटा देगा।',
+    dataPrivacy_cancel: 'रद्द करें',
+    dataPrivacy_confirm: 'पुष्टि करें',
   },
   ta: {
     // App General
@@ -1152,6 +1188,24 @@ export const translations = {
     profile_location: 'இடம்',
     profile_language: 'மொழி',
     profile_selectLanguage: 'மொழியைத் தேர்ந்தெடுக்கவும்',
+
+    // Data Privacy Page
+    dataPrivacy_title: 'தரவு மற்றும் தனியுரிமை',
+    dataPrivacy_description: 'உங்கள் தரவு மற்றும் தனியுரிமை அமைப்புகளை நிர்வகிக்கவும்.',
+    dataPrivacy_menuDesc: 'உங்கள் தரவு எவ்வாறு பயன்படுத்தப்படுகிறது என்பதைக் கட்டுப்படுத்தவும்',
+    dataPrivacy_consentManagement: 'சம்மத மேலாண்மை',
+    dataPrivacy_consentManagementDesc: 'பயன்பாட்டு அம்சங்களுக்கு உங்கள் தரவு எவ்வாறு பயன்படுத்தப்படுகிறது என்பதைத் தேர்வுசெய்க.',
+    dataPrivacy_personalizedAds: 'தனிப்பயனாக்கப்பட்ட பரிந்துரைகள்',
+    dataPrivacy_personalizedAdsDesc: 'தொடர்புடைய கடன்கள் மற்றும் திட்டங்களைக் காட்ட எங்களை அனுமதிக்கவும்.',
+    dataPrivacy_dataSharing: 'கூட்டாளர் தரவு பகிர்வு',
+    dataPrivacy_dataSharingDesc: 'நம்பகமான கூட்டாளர்களுடன் பெயர் தெரியாத தரவைப் பகிரவும்.',
+    dataPrivacy_dataDeletion: 'தரவு நீக்கம்',
+    dataPrivacy_dataDeletionDesc: 'உங்கள் கணக்கு மற்றும் தொடர்புடைய எல்லா தரவையும் நிரந்தரமாக நீக்கவும்.',
+    dataPrivacy_requestDeletion: 'தரவு நீக்கத்தைக் கோருக',
+    dataPrivacy_deletionConfirmTitle: 'நீங்கள் முற்றிலும் உறுதியாக இருக்கிறீர்களா?',
+    dataPrivacy_deletionConfirmDesc: 'இந்த செயலைச் செயல்தவிர்க்க முடியாது. இது உங்கள் கணக்கை நிரந்தரமாக நீக்கி, எங்கள் சேவையகங்களிலிருந்து உங்கள் தரவை அகற்றும்.',
+    dataPrivacy_cancel: 'ரத்துசெய்',
+    dataPrivacy_confirm: 'உறுதிப்படுத்து',
   },
   mr: {
     // App General
@@ -1536,5 +1590,23 @@ export const translations = {
     profile_location: 'स्थान',
     profile_language: 'भाषा',
     profile_selectLanguage: 'भाषा निवडा',
+    
+    // Data Privacy Page
+    dataPrivacy_title: 'डेटा आणि गोपनीयता',
+    dataPrivacy_description: 'तुमचा डेटा आणि गोपनीयता सेटिंग्ज व्यवस्थापित करा.',
+    dataPrivacy_menuDesc: 'तुमचा डेटा कसा वापरला जातो ते नियंत्रित करा',
+    dataPrivacy_consentManagement: 'संमती व्यवस्थापन',
+    dataPrivacy_consentManagementDesc: 'अॅप वैशिष्ट्यांसाठी तुमचा डेटा कसा वापरला जातो ते निवडा.',
+    dataPrivacy_personalizedAds: 'वैयक्तिकृत शिफारसी',
+    dataPrivacy_personalizedAdsDesc: 'आम्हाला तुम्हाला संबंधित कर्ज आणि योजना दर्शविण्याची परवानगी द्या.',
+    dataPrivacy_dataSharing: 'भागीदार डेटा सामायिकरण',
+    dataPrivacy_dataSharingDesc: 'विश्वसनीय भागीदारांसह अज्ञात डेटा सामायिक करा.',
+    dataPrivacy_dataDeletion: 'डेटा हटविणे',
+    dataPrivacy_dataDeletionDesc: 'तुमचे खाते आणि सर्व संबंधित डेटा कायमचा हटवा.',
+    dataPrivacy_requestDeletion: 'डेटा हटविण्याची विनंती करा',
+    dataPrivacy_deletionConfirmTitle: 'तुम्ही पूर्णपणे निश्चित आहात का?',
+    dataPrivacy_deletionConfirmDesc: 'ही क्रिया पूर्ववत केली जाऊ शकत नाही. हे तुमचे खाते कायमचे हटवेल आणि आमचे सर्व्हरमधून तुमचा डेटा काढून टाकेल.',
+    dataPrivacy_cancel: 'रद्द करा',
+    dataPrivacy_confirm: 'पुष्टी करा',
   },
 };
