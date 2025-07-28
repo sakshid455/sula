@@ -1,9 +1,9 @@
-import type { PropsWithChildren } from 'react';
+import { type PropsWithChildren } from 'react';
 
 export default function AuthLayout({ children }: PropsWithChildren) {
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       {children}
-    </main>
+    </div>
   );
 }
