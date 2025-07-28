@@ -35,15 +35,15 @@ export function EmiCalculatorCard() {
     <div className="pt-4">
       <CardContent className="space-y-4 p-0">
         <div className="grid gap-2">
-          <Label htmlFor="loan-amount">{t.loanAmount} (₹)</Label>
+          <Label htmlFor="loan-amount">{t.loanAmount}</Label>
           <Input id="loan-amount" type="number" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="interest-rate">{t.interestRate} (%)</Label>
+          <Label htmlFor="interest-rate">{t.interestRate}</Label>
           <Input id="interest-rate" type="number" placeholder="e.g., 8.5" value={interestRate} onChange={(e) => setInterestRate(e.target.value)} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="loan-tenure">{t.loanTenure} (Years)</Label>
+          <Label htmlFor="loan-tenure">{t.loanTenure}</Label>
           <Input id="loan-tenure" type="number" placeholder="e.g., 5" value={loanTenure} onChange={(e) => setLoanTenure(e.target.value)} />
         </div>
         <div className="flex items-center justify-between pt-2">
