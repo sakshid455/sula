@@ -31,17 +31,26 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                     const messaging = getMessaging(firebaseApp);
                     const permission = await Notification.requestPermission();
                     if (permission === 'granted') {
-                        const token = await getToken(messaging, { vapidKey: 'YOUR_VAPID_KEY_HERE' }); // Replace with your VAPID key
+                        const token = await getToken(messaging, { vapidKey: 'YOUR_VAPID_KEY_HERE' });
                         console.log('FCM Token:', token);
                         // You would typically send this token to your server to store it.
+                         toast({
+                          title: "Notifications Enabled",
+                          description: "You will now receive alerts and reminders.",
+                        })
                     } else {
                        console.warn('Notification permission denied.');
+                       toast({
+                          title: "Notifications Disabled",
+                          description: "You will not receive alerts. You can enable them in your browser settings.",
+                          variant: "destructive",
+                        })
                     }
                 } catch (error) {
                     console.error('Error getting notification permission:', error);
                      toast({
                           title: "Notification Setup Error",
-                          description: "Could not initialize push notifications.",
+                          description: "Could not initialize push notifications. Please ensure you have a secure connection (HTTPS).",
                           variant: "destructive",
                         })
                 }
