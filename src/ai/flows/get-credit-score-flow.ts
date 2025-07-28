@@ -35,8 +35,21 @@ const getCreditScoreFromApi = ai.defineTool(
     outputSchema: GetCreditScoreOutputSchema,
   },
   async ({ userId }) => {
-    // In a real application, this would be a call to an external API service.
+    // In a real application, this is where you would make a call to an external API service.
+    // For example, using fetch:
+    //
+    // const response = await fetch(`https://api.experian.com/v1/credit-scores`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Authorization': `Bearer ${process.env.EXPERIAN_API_KEY}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({ userId }),
+    // });
+    // const data = await response.json();
+    //
     // For this example, we are returning mock data.
+    
     console.log(`Fetching credit score for user: ${userId}`);
     return {
       score: 760, // Mock score
