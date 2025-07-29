@@ -77,7 +77,6 @@ const bankLogos: { [key: string]: string } = {
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
     const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
-    const isSbi = bankKey === 'provider_sbi';
     const size = 60;
     return (
         <img
@@ -144,13 +143,18 @@ export default function CompareLoansPage() {
     };
 
     const handleApplicationSubmit = (values: ApplicationFormValues) => {
-        console.log(values);
+        console.log("Eligibility check data:", values);
         setIsApplyDialogOpen(false);
         form.reset();
+        
         toast({
-            title: 'Application Submitted (Simulation)',
-            description: `Your application for the ${t[selectedLoan?.titleKey as keyof typeof t]} has been submitted.`,
+            title: 'Eligibility Check Complete',
+            description: "Redirecting you to the bank's website to complete your application.",
         });
+
+        if (selectedLoan?.applicationUrl) {
+            window.open(selectedLoan.applicationUrl, '_blank', 'noopener,noreferrer');
+        }
     }
 
     const filteredLoans = useMemo(() => {
@@ -371,7 +375,7 @@ export default function CompareLoansPage() {
                     <DialogHeader>
                         <DialogTitle>Apply for {t[selectedLoan?.titleKey as keyof typeof t]}</DialogTitle>
                         <DialogDescription>
-                            Please fill out the form below to begin your application. This is a simulation.
+                           This form is a simulation to check your eligibility. After submitting, you will be redirected to the bank's official website.
                         </DialogDescription>
                     </DialogHeader>
                     <Form {...form}>
@@ -509,7 +513,7 @@ export default function CompareLoansPage() {
                             </div>
                             <DialogFooter>
                                 <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
-                                <Button type="submit">Submit Application</Button>
+                                <Button type="submit">Check Eligibility & Proceed</Button>
                             </DialogFooter>
                         </form>
                     </Form>
