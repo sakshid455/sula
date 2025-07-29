@@ -211,7 +211,7 @@ export default function LoansPage() {
         ) : filteredLoans.map((loan, index) => (
           <Card key={index}>
             <CardHeader>
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <div className='flex-grow'>
                   <CardTitle>{t[loan.providerKey as keyof typeof t]}</CardTitle>
                   <CardDescription>{t[loan.titleKey as keyof typeof t]}</CardDescription>
