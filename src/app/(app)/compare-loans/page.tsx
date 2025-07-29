@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useContext, useEffect, useMemo, useCallback } from 'react';
+import { useState, useContext, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import Image from 'next/image';
-import { Search, ExternalLink, CalendarIcon } from 'lucide-react';
+import { Search, ExternalLink, CalendarIcon, Loader2, CheckCircle2, XCircle } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { getLoanOptionsAction } from '@/lib/actions';
@@ -18,7 +18,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Info } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -49,6 +49,9 @@ const applicationFormSchema = z.object({
 });
 
 type ApplicationFormValues = z.infer<typeof applicationFormSchema>;
+
+type DialogView = 'form' | 'loading' | 'eligible' | 'ineligible';
+
 
 const bankLogos: { [key: string]: string } = {
     provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
@@ -134,6 +137,7 @@ export default function CompareLoansPage() {
     
     const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
     const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
+    const [dialogView, setDialogView] = useState<DialogView>('form');
 
     const [searchTerm, setSearchTerm] = useState('');
     const [loanType, setLoanType] = useState('all');
@@ -194,27 +198,40 @@ export default function CompareLoansPage() {
     const handleApplyClick = (loan: LoanOption) => {
         setSelectedLoan(loan);
         setIsApplyDialogOpen(true);
-        // Reset form and dob state when dialog opens
         form.reset();
         setDay('');
         setMonth('');
         setYear('');
+        setDialogView('form');
     };
 
     const handleApplicationSubmit = (values: ApplicationFormValues) => {
         console.log("Eligibility check data:", values);
+        setDialogView('loading');
+
+        // Simulate API call for eligibility check
+        setTimeout(() => {
+            // Simple mock logic: eligible if monthly income > 25000
+            if (values.monthlyIncome > 25000) {
+                setDialogView('eligible');
+            } else {
+                setDialogView('ineligible');
+            }
+        }, 1500);
+    };
+
+    const handleProceedToBank = () => {
         setIsApplyDialogOpen(false);
-        form.reset();
-        
         toast({
-            title: 'Eligibility Check Complete',
-            description: "Redirecting you to the bank's website to complete your application.",
+            title: 'Redirecting to Bank',
+            description: "You will now be redirected to the bank's official website to complete your application.",
         });
 
         if (selectedLoan?.applicationUrl) {
             window.open(selectedLoan.applicationUrl, '_blank', 'noopener,noreferrer');
         }
-    }
+    };
+
 
     const filteredLoans = useMemo(() => {
         return loanOptions.filter(loan => {
@@ -437,102 +454,140 @@ export default function CompareLoansPage() {
                            This form is a simulation to check your eligibility. After submitting, you will be redirected to the bank's official website.
                         </DialogDescription>
                     </DialogHeader>
-                    <Form {...form}>
-                        <form onSubmit={form.handleSubmit(handleApplicationSubmit)} className="space-y-4">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <FormField
-                                    control={form.control}
-                                    name="fullName"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Full Name</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="Enter your full name" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="email"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Email Address</FormLabel>
-                                            <FormControl>
-                                                <Input type="email" placeholder="Enter your email" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="phone"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Phone Number</FormLabel>
-                                            <FormControl>
-                                                <Input type="tel" placeholder="Enter your phone number" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="dob"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Date of Birth</FormLabel>
-                                            <FormControl>
-                                                <DobInput day={day} setDay={setDay} month={month} setMonth={setMonth} year={year} setYear={setYear} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="employmentType"
-                                    render={({ field }) => (
-                                        <FormItem className="md:col-span-2">
-                                            <FormLabel>Employment Type</FormLabel>
-                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+
+                    {dialogView === 'form' && (
+                        <Form {...form}>
+                            <form onSubmit={form.handleSubmit(handleApplicationSubmit)} className="space-y-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <FormField
+                                        control={form.control}
+                                        name="fullName"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Full Name</FormLabel>
                                                 <FormControl>
-                                                    <SelectTrigger>
-                                                        <SelectValue placeholder="Select employment type" />
-                                                    </SelectTrigger>
+                                                    <Input placeholder="Enter your full name" {...field} />
                                                 </FormControl>
-                                                <SelectContent>
-                                                    <SelectItem value="salaried">Salaried</SelectItem>
-                                                    <SelectItem value="self_employed">Self-Employed</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="monthlyIncome"
-                                    render={({ field }) => (
-                                        <FormItem className="md:col-span-2">
-                                            <FormLabel>Monthly Income (₹)</FormLabel>
-                                            <FormControl>
-                                                <Input type="number" placeholder="Enter your monthly income" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                            </div>
-                            <DialogFooter>
-                                <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
-                                <Button type="submit">Check Eligibility & Proceed</Button>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="email"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Email Address</FormLabel>
+                                                <FormControl>
+                                                    <Input type="email" placeholder="Enter your email" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="phone"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Phone Number</FormLabel>
+                                                <FormControl>
+                                                    <Input type="tel" placeholder="Enter your phone number" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="dob"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Date of Birth</FormLabel>
+                                                <FormControl>
+                                                    <DobInput day={day} setDay={setDay} month={month} setMonth={setMonth} year={year} setYear={setYear} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="employmentType"
+                                        render={({ field }) => (
+                                            <FormItem className="md:col-span-2">
+                                                <FormLabel>Employment Type</FormLabel>
+                                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                    <FormControl>
+                                                        <SelectTrigger>
+                                                            <SelectValue placeholder="Select employment type" />
+                                                        </SelectTrigger>
+                                                    </FormControl>
+                                                    <SelectContent>
+                                                        <SelectItem value="salaried">Salaried</SelectItem>
+                                                        <SelectItem value="self_employed">Self-Employed</SelectItem>
+                                                    </SelectContent>
+                                                </Select>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="monthlyIncome"
+                                        render={({ field }) => (
+                                            <FormItem className="md:col-span-2">
+                                                <FormLabel>Monthly Income (₹)</FormLabel>
+                                                <FormControl>
+                                                    <Input type="number" placeholder="Enter your monthly income" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                </div>
+                                <DialogFooter>
+                                    <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
+                                    <Button type="submit">Check Eligibility & Proceed</Button>
+                                </DialogFooter>
+                            </form>
+                        </Form>
+                    )}
+
+                    {dialogView === 'loading' && (
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8">
+                            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                            <p className="text-lg font-medium">Checking your eligibility...</p>
+                        </div>
+                    )}
+
+                    {dialogView === 'eligible' && (
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
+                            <CheckCircle2 className="h-16 w-16 text-green-500" />
+                            <h3 className="text-2xl font-bold">Congratulations!</h3>
+                            <p className="text-muted-foreground">
+                                You are likely eligible for the {t[selectedLoan?.titleKey as keyof typeof t]}. You can now proceed to the bank's website to complete your application.
+                            </p>
+                            <DialogFooter className="w-full flex-row !justify-center pt-4">
+                                <Button onClick={handleProceedToBank}>Proceed to Bank</Button>
                             </DialogFooter>
-                        </form>
-                    </Form>
+                        </div>
+                    )}
+                    
+                    {dialogView === 'ineligible' && (
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
+                            <XCircle className="h-16 w-16 text-destructive" />
+                            <h3 className="text-2xl font-bold">Eligibility Check</h3>
+                             <p className="text-muted-foreground">
+                                Based on the information provided, you may not meet the eligibility criteria for this loan. You can still visit the bank's website for more details.
+                            </p>
+                            <DialogFooter className="w-full flex-row !justify-center pt-4 gap-4">
+                                 <Button variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
+                                <Button onClick={handleProceedToBank}>Visit Bank's Website</Button>
+                            </DialogFooter>
+                        </div>
+                    )}
+
                 </DialogContent>
             </Dialog>
         </div>
