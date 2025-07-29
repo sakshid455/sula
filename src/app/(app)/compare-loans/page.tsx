@@ -87,28 +87,11 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
     )
 };
 
-const DobInput = ({ value, onChange }: { value: Date | undefined, onChange: (date?: Date) => void }) => {
-    const [day, setDay] = useState(() => value ? String(value.getDate()) : '');
-    const [month, setMonth] = useState(() => value ? String(value.getMonth() + 1) : '');
-    const [year, setYear] = useState(() => value ? String(value.getFullYear()) : '');
-
-    useEffect(() => {
-        const d = parseInt(day, 10);
-        const m = parseInt(month, 10) - 1;
-        const y = parseInt(year, 10);
-        
-        if (!isNaN(d) && !isNaN(m) && !isNaN(y) && String(year).length === 4) {
-            const date = new Date(y, m, d);
-             if (isValid(date) && date.getFullYear() === y && date.getMonth() === m && date.getDate() === d) {
-                onChange(date);
-            } else {
-                onChange(undefined);
-            }
-        } else {
-            onChange(undefined);
-        }
-    }, [day, month, year, onChange]);
-    
+const DobInput = ({ day, setDay, month, setMonth, year, setYear }: { 
+    day: string, setDay: (d: string) => void, 
+    month: string, setMonth: (m: string) => void, 
+    year: string, setYear: (y: string) => void 
+}) => {
     return (
         <div className="flex gap-2 items-center">
             <Select value={day} onValueChange={setDay}>
@@ -171,6 +154,28 @@ export default function CompareLoansPage() {
         },
     });
 
+    const dobValue = form.watch('dob');
+    const [day, setDay] = useState(() => dobValue ? String(dobValue.getDate()) : '');
+    const [month, setMonth] = useState(() => dobValue ? String(dobValue.getMonth() + 1) : '');
+    const [year, setYear] = useState(() => dobValue ? String(dobValue.getFullYear()) : '');
+
+    useEffect(() => {
+        const d = parseInt(day, 10);
+        const m = parseInt(month, 10) - 1;
+        const y = parseInt(year, 10);
+        
+        if (!isNaN(d) && !isNaN(m) && !isNaN(y) && String(year).length === 4) {
+            const date = new Date(y, m, d);
+             if (isValid(date) && date.getFullYear() === y && date.getMonth() === m && date.getDate() === d) {
+                form.setValue('dob', date, { shouldValidate: true });
+            } else {
+                form.setValue('dob', undefined as any, { shouldValidate: true });
+            }
+        } else if (day || month || year) { // only set to invalid if user has started typing
+             form.setValue('dob', undefined as any, { shouldValidate: true });
+        }
+    }, [day, month, year, form]);
+
     useEffect(() => {
         async function fetchLoanOptions() {
             setIsLoading(true);
@@ -189,6 +194,11 @@ export default function CompareLoansPage() {
     const handleApplyClick = (loan: LoanOption) => {
         setSelectedLoan(loan);
         setIsApplyDialogOpen(true);
+        // Reset form and dob state when dialog opens
+        form.reset();
+        setDay('');
+        setMonth('');
+        setYear('');
     };
 
     const handleApplicationSubmit = (values: ApplicationFormValues) => {
@@ -472,18 +482,15 @@ export default function CompareLoansPage() {
                                 <FormField
                                     control={form.control}
                                     name="dob"
-                                    render={({ field }) => {
-                                        const memoizedOnChange = useCallback(field.onChange, [field.onChange]);
-                                        return (
-                                            <FormItem>
-                                                <FormLabel>Date of Birth</FormLabel>
-                                                <FormControl>
-                                                    <DobInput value={field.value} onChange={memoizedOnChange} />
-                                                </FormControl>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )
-                                    }}
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Date of Birth</FormLabel>
+                                            <FormControl>
+                                                <DobInput day={day} setDay={setDay} month={month} setMonth={setMonth} year={year} setYear={setYear} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
                                 />
                                 <FormField
                                     control={form.control}
