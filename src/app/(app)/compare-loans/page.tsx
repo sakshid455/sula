@@ -18,14 +18,12 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Info } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
+import { format, isValid } from 'date-fns';
 
 interface LoanOption {
     titleKey: string;
@@ -45,7 +43,7 @@ const applicationFormSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
   phone: z.string().regex(/^\d{10}$/, { message: "Please enter a valid 10-digit phone number." }),
-  dob: z.date({ required_error: "A date of birth is required." }),
+  dob: z.date({ required_error: "A date of birth is required.", invalid_type_error: "Please enter a valid date." }),
   employmentType: z.enum(['salaried', 'self_employed']),
   monthlyIncome: z.coerce.number().min(1, { message: "Please enter your monthly income." }),
 });
@@ -89,6 +87,58 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
     )
 };
 
+const DobInput = ({ value, onChange }: { value: Date | undefined, onChange: (date?: Date) => void }) => {
+    const [day, setDay] = useState(() => value ? String(value.getDate()) : '');
+    const [month, setMonth] = useState(() => value ? String(value.getMonth() + 1) : '');
+    const [year, setYear] = useState(() => value ? String(value.getFullYear()) : '');
+
+    useEffect(() => {
+        const d = parseInt(day, 10);
+        const m = parseInt(month, 10) - 1;
+        const y = parseInt(year, 10);
+        
+        if (!isNaN(d) && !isNaN(m) && !isNaN(y) && String(year).length === 4) {
+            const date = new Date(y, m, d);
+             if (isValid(date) && date.getFullYear() === y && date.getMonth() === m && date.getDate() === d) {
+                onChange(date);
+            } else {
+                onChange(undefined);
+            }
+        } else {
+            onChange(undefined);
+        }
+    }, [day, month, year, onChange]);
+    
+    return (
+        <div className="flex gap-2 items-center">
+            <Select value={day} onValueChange={setDay}>
+                <SelectTrigger id="day" aria-label="Day">
+                    <SelectValue placeholder="Day" />
+                </SelectTrigger>
+                <SelectContent>
+                    {Array.from({ length: 31 }, (_, i) => i + 1).map(d => <SelectItem key={d} value={String(d)}>{d}</SelectItem>)}
+                </SelectContent>
+            </Select>
+            <Select value={month} onValueChange={setMonth}>
+                <SelectTrigger id="month" aria-label="Month">
+                    <SelectValue placeholder="Month" />
+                </SelectTrigger>
+                <SelectContent>
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map(m => <SelectItem key={m} value={String(m)}>{format(new Date(2000, m - 1, 1), 'MMMM')}</SelectItem>)}
+                </SelectContent>
+            </Select>
+            <Input
+                id="year"
+                type="number"
+                placeholder="Year"
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                maxLength={4}
+            />
+        </div>
+    );
+};
+
 
 export default function CompareLoansPage() {
     const { language } = useContext(LanguageContext);
@@ -117,6 +167,7 @@ export default function CompareLoansPage() {
             email: "",
             phone: "",
             monthlyIncome: undefined,
+            dob: undefined,
         },
     });
 
@@ -422,39 +473,11 @@ export default function CompareLoansPage() {
                                     control={form.control}
                                     name="dob"
                                     render={({ field }) => (
-                                        <FormItem className="flex flex-col">
+                                        <FormItem>
                                             <FormLabel>Date of Birth</FormLabel>
-                                            <Popover>
-                                                <PopoverTrigger asChild>
-                                                    <FormControl>
-                                                        <Button
-                                                            variant={"outline"}
-                                                            className={cn(
-                                                                "pl-3 text-left font-normal",
-                                                                !field.value && "text-muted-foreground"
-                                                            )}
-                                                        >
-                                                            {field.value ? (
-                                                                format(field.value, "dd/MM/yyyy")
-                                                            ) : (
-                                                                <span>Pick a date</span>
-                                                            )}
-                                                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                                        </Button>
-                                                    </FormControl>
-                                                </PopoverTrigger>
-                                                <PopoverContent className="w-auto p-0" align="start">
-                                                    <Calendar
-                                                        mode="single"
-                                                        selected={field.value}
-                                                        onSelect={field.onChange}
-                                                        disabled={(date) =>
-                                                            date > new Date() || date < new Date("1900-01-01")
-                                                        }
-                                                        initialFocus
-                                                    />
-                                                </PopoverContent>
-                                            </Popover>
+                                            <FormControl>
+                                                <DobInput value={field.value} onChange={field.onChange} />
+                                            </FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -507,3 +530,5 @@ export default function CompareLoansPage() {
         </div>
     );
 }
+
+    
