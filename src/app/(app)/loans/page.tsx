@@ -209,7 +209,7 @@ export default function LoansPage() {
                 </CardContent>
             </Card>
         ) : filteredLoans.map((loan, index) => (
-          <Card key={index}>
+          <Card key={index} className="flex flex-col">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <div className='flex-grow'>
@@ -221,7 +221,7 @@ export default function LoansPage() {
                   </div>
               </div>
             </CardHeader>
-            <CardContent className="grid grid-cols-3 gap-4 text-center">
+            <CardContent className="flex-grow grid grid-cols-3 gap-4 text-center">
               <div>
                 <p className="text-sm text-muted-foreground">{t.loans_interestRate}</p>
                 <p className="font-semibold">{loan.interestRate}</p>
@@ -235,7 +235,7 @@ export default function LoansPage() {
                 <p className="font-semibold">{loan.maxAmount}</p>
               </div>
             </CardContent>
-            <CardFooter className="flex justify-end gap-2">
+            <CardFooter className="flex justify-end gap-2 pt-4">
               <Button variant="outline" onClick={() => handleDetailsClick(loan)}>{t.loans_details}</Button>
               <Button asChild>
                 <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_applyNow} <ExternalLink className='ml-2 h-4 w-4'/></a>
