@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import Image from 'next/image';
-import { Search, ExternalLink } from 'lucide-react';
+import { Search, ExternalLink, CalendarIcon } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { getLoanOptionsAction } from '@/lib/actions';
@@ -18,6 +18,14 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Info } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
 
 interface LoanOption {
     titleKey: string;
@@ -32,6 +40,18 @@ interface LoanOption {
     hint: string;
     locationKey: string;
 }
+
+const applicationFormSchema = z.object({
+  fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
+  email: z.string().email({ message: "Please enter a valid email address." }),
+  phone: z.string().regex(/^\d{10}$/, { message: "Please enter a valid 10-digit phone number." }),
+  pan: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, { message: "Please enter a valid PAN number." }),
+  dob: z.date({ required_error: "A date of birth is required." }),
+  employmentType: z.enum(['salaried', 'self_employed']),
+  monthlyIncome: z.coerce.number().min(1, { message: "Please enter your monthly income." }),
+});
+
+type ApplicationFormValues = z.infer<typeof applicationFormSchema>;
 
 const bankLogos: { [key: string]: string } = {
     provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
@@ -58,7 +78,7 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
     const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
     const isSbi = bankKey === 'provider_sbi';
-    const size = isSbi ? 40 : 60;
+    const size = 60;
     return (
         <img
             src={logoUrl}
@@ -92,6 +112,17 @@ export default function CompareLoansPage() {
     const [tenure, setTenure] = useState(30);
     const [loanAmount, setLoanAmount] = useState(10000000);
 
+    const form = useForm<ApplicationFormValues>({
+        resolver: zodResolver(applicationFormSchema),
+        defaultValues: {
+            fullName: "",
+            email: "",
+            phone: "",
+            pan: "",
+            monthlyIncome: undefined,
+        },
+    });
+
     useEffect(() => {
         async function fetchLoanOptions() {
             setIsLoading(true);
@@ -112,9 +143,10 @@ export default function CompareLoansPage() {
         setIsApplyDialogOpen(true);
     };
 
-    const handleApplicationSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    const handleApplicationSubmit = (values: ApplicationFormValues) => {
+        console.log(values);
         setIsApplyDialogOpen(false);
+        form.reset();
         toast({
             title: 'Application Submitted (Simulation)',
             description: `Your application for the ${t[selectedLoan?.titleKey as keyof typeof t]} has been submitted.`,
@@ -291,8 +323,8 @@ export default function CompareLoansPage() {
                         </Card>
                     ) : filteredLoans.length > 0 ? filteredLoans.map((loan, index) => (
                         <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
-                            <div className="md:w-1/3 p-6 flex items-center justify-center">
-                                <div className="relative aspect-square w-full">
+                            <div className="md:w-1/3 p-6 flex items-center justify-center bg-muted/30">
+                                <div className="relative aspect-square w-full max-w-[250px]">
                                     <Image src={loan.image} alt={t[loan.titleKey as keyof typeof t] as string} layout="fill" className="object-cover rounded-md" data-ai-hint={loan.hint} />
                                 </div>
                             </div>
@@ -335,32 +367,154 @@ export default function CompareLoansPage() {
             </div>
 
             <Dialog open={isApplyDialogOpen} onOpenChange={setIsApplyDialogOpen}>
-                <DialogContent className="sm:max-w-md">
+                <DialogContent className="sm:max-w-lg">
                     <DialogHeader>
                         <DialogTitle>Apply for {t[selectedLoan?.titleKey as keyof typeof t]}</DialogTitle>
                         <DialogDescription>
-                            This is a simulated application form. In a real app, this would be a secure form to start your loan application.
+                            Please fill out the form below to begin your application. This is a simulation.
                         </DialogDescription>
                     </DialogHeader>
-                    <form onSubmit={handleApplicationSubmit}>
-                        <div className="grid gap-4 py-4">
-                            <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="name" className="text-right">Name</Label>
-                                <Input id="name" defaultValue="Test User" className="col-span-3" />
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(handleApplicationSubmit)} className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <FormField
+                                    control={form.control}
+                                    name="fullName"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Full Name</FormLabel>
+                                            <FormControl>
+                                                <Input placeholder="Enter your full name" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="email"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Email Address</FormLabel>
+                                            <FormControl>
+                                                <Input type="email" placeholder="Enter your email" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="phone"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Phone Number</FormLabel>
+                                            <FormControl>
+                                                <Input type="tel" placeholder="Enter your phone number" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="pan"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>PAN Number</FormLabel>
+                                            <FormControl>
+                                                <Input placeholder="Enter your PAN" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="dob"
+                                    render={({ field }) => (
+                                        <FormItem className="flex flex-col">
+                                            <FormLabel>Date of Birth</FormLabel>
+                                            <Popover>
+                                                <PopoverTrigger asChild>
+                                                    <FormControl>
+                                                        <Button
+                                                            variant={"outline"}
+                                                            className={cn(
+                                                                "pl-3 text-left font-normal",
+                                                                !field.value && "text-muted-foreground"
+                                                            )}
+                                                        >
+                                                            {field.value ? (
+                                                                format(field.value, "PPP")
+                                                            ) : (
+                                                                <span>Pick a date</span>
+                                                            )}
+                                                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                                        </Button>
+                                                    </FormControl>
+                                                </PopoverTrigger>
+                                                <PopoverContent className="w-auto p-0" align="start">
+                                                    <Calendar
+                                                        mode="single"
+                                                        selected={field.value}
+                                                        onSelect={field.onChange}
+                                                        disabled={(date) =>
+                                                            date > new Date() || date < new Date("1900-01-01")
+                                                        }
+                                                        initialFocus
+                                                    />
+                                                </PopoverContent>
+                                            </Popover>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="employmentType"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Employment Type</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                <FormControl>
+                                                    <SelectTrigger>
+                                                        <SelectValue placeholder="Select employment type" />
+                                                    </SelectTrigger>
+                                                </FormControl>
+                                                <SelectContent>
+                                                    <SelectItem value="salaried">Salaried</SelectItem>
+                                                    <SelectItem value="self_employed">Self-Employed</SelectItem>
+                                                </SelectContent>
+                                            </Select>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <div className="md:col-span-2">
+                                <FormField
+                                    control={form.control}
+                                    name="monthlyIncome"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Monthly Income (₹)</FormLabel>
+                                            <FormControl>
+                                                <Input type="number" placeholder="Enter your monthly income" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                </div>
                             </div>
-                            <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="email" className="text-right">Email</Label>
-                                <Input id="email" type="email" defaultValue="test@example.com" className="col-span-3" />
-                            </div>
-                        </div>
-                        <DialogFooter>
-                            <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
-                            <Button type="submit">Submit Application</Button>
-                        </DialogFooter>
-                    </form>
+                            <DialogFooter>
+                                <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
+                                <Button type="submit">Submit Application</Button>
+                            </DialogFooter>
+                        </form>
+                    </Form>
                 </DialogContent>
             </Dialog>
         </div>
     );
 }
-
