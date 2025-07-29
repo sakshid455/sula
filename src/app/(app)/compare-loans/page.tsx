@@ -16,6 +16,8 @@ import { getLoanOptionsAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Info } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
 
 interface LoanOption {
     titleKey: string;
@@ -73,10 +75,14 @@ const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) 
 export default function CompareLoansPage() {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
+    const { toast } = useToast();
 
     const [loanOptions, setLoanOptions] = useState<LoanOption[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    
+    const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
+    const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
 
     const [searchTerm, setSearchTerm] = useState('');
     const [loanType, setLoanType] = useState('all');
@@ -100,6 +106,20 @@ export default function CompareLoansPage() {
         }
         fetchLoanOptions();
     }, []);
+
+    const handleApplyClick = (loan: LoanOption) => {
+        setSelectedLoan(loan);
+        setIsApplyDialogOpen(true);
+    };
+
+    const handleApplicationSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setIsApplyDialogOpen(false);
+        toast({
+            title: 'Application Submitted (Simulation)',
+            description: `Your application for the ${t[selectedLoan?.titleKey as keyof typeof t]} has been submitted.`,
+        });
+    }
 
     const filteredLoans = useMemo(() => {
         return loanOptions.filter(loan => {
@@ -289,15 +309,18 @@ export default function CompareLoansPage() {
                                     </div>
                                     <CardDescription className="mt-4">
                                         <strong className='text-card-foreground'>{t.compareLoans_eligibility}:</strong> {loan.eligibility}
-                                    </CardDescription>
+                                     </CardDescription>
                                      <CardDescription className="mt-2">
                                         <strong className='text-card-foreground'>{t.compareLoans_documents}:</strong> {loan.documents}
                                      </CardDescription>
                                 </div>
                                 <CardFooter className="p-0">
-                                    <Button asChild>
-                                        <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.compareLoans_applyNow} <ExternalLink className='ml-2 h-4 w-4'/></a>
-                                    </Button>
+                                    <div className="flex items-center gap-2">
+                                        <Button onClick={() => handleApplyClick(loan)}>{t.compareLoans_applyNow}</Button>
+                                        <Button variant="outline" asChild>
+                                            <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_details} <ExternalLink className='ml-2 h-4 w-4'/></a>
+                                        </Button>
+                                    </div>
                                 </CardFooter>
                             </CardContent>
                         </Card>
@@ -310,6 +333,34 @@ export default function CompareLoansPage() {
                     )}
                 </div>
             </div>
+
+            <Dialog open={isApplyDialogOpen} onOpenChange={setIsApplyDialogOpen}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle>Apply for {t[selectedLoan?.titleKey as keyof typeof t]}</DialogTitle>
+                        <DialogDescription>
+                            This is a simulated application form. In a real app, this would be a secure form to start your loan application.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleApplicationSubmit}>
+                        <div className="grid gap-4 py-4">
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="name" className="text-right">Name</Label>
+                                <Input id="name" defaultValue="Test User" className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="email" className="text-right">Email</Label>
+                                <Input id="email" type="email" defaultValue="test@example.com" className="col-span-3" />
+                            </div>
+                        </div>
+                        <DialogFooter>
+                            <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
+                            <Button type="submit">Submit Application</Button>
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
         </div>
     );
 }
+
