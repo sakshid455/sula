@@ -1,7 +1,6 @@
-
 'use server';
 
-import { getCreditScoreImprovementTips, type CreditScoreImprovementTipsInput, type CreditScoreImprovementTipsOutput } from '@/ai/flows/credit-score-improvement-tips';
+import { getCreditScoreImprovementTips, type CreditScoreImprovementTipsInput } from '@/ai/flows/credit-score-improvement-tips';
 import { getAssistantResponse, type AssistantInput, type AssistantOutput } from '@/ai/flows/assistant-flow';
 import { textToSpeech, type TextToSpeechInput, type TextToSpeechOutput } from '@/ai/flows/text-to-speech-flow';
 import { getCreditScore, type GetCreditScoreInput, type GetCreditScoreOutput } from '@/ai/flows/get-credit-score-flow';
@@ -12,7 +11,7 @@ import { getLoanRecommendations, type LoanAdvisorInput, type LoanAdvisorOutput }
 
 export async function getCreditScoreImprovementTipsAction(
   input: CreditScoreImprovementTipsInput
-): Promise<{ success: boolean; data?: CreditScoreImprovementTipsOutput; error?: string }> {
+): Promise<{ success: boolean; data?: import("@/ai/flows/credit-score-improvement-tips").CreditScoreImprovementTipsOutput; error?: string }> {
   try {
     const output = await getCreditScoreImprovementTips(input);
     if (!output || !output.tips || output.tips.length === 0) {

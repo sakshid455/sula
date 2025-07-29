@@ -1,13 +1,12 @@
-
 'use client';
 
 import { useContext, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Loader2 } from "lucide-react"
+import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Loader2, Volume2 } from "lucide-react"
 import { LanguageContext, Language } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Button } from '@/components/ui/button';
-import { getAssistantResponseAction } from '@/lib/actions';
+import { getAssistantResponseAction, textToSpeechAction } from '@/lib/actions';
 import {
   Dialog,
   DialogContent,
@@ -36,12 +35,15 @@ export default function LearnPage() {
     const [selectedTopic, setSelectedTopic] = useState<LearnItem | null>(null);
     const [detailedExplanation, setDetailedExplanation] = useState<string>('');
     const [isLoadingExplanation, setIsLoadingExplanation] = useState(false);
+    const [audioDataUri, setAudioDataUri] = useState<string | null>(null);
+    const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
     
     const handleCardClick = async (item: LearnItem) => {
         setSelectedTopic(item);
         setIsDialogOpen(true);
         setIsLoadingExplanation(true);
         setDetailedExplanation('');
+        setAudioDataUri(null);
 
         const languageName = languageMap[language];
         const prompt = `Explain the concept of "${item.title}" in simple terms for someone new to finance. The current description is: "${item.description}". Elaborate on this. Please respond in ${languageName}.`;
@@ -53,6 +55,17 @@ export default function LearnPage() {
             setDetailedExplanation(t.learn_explanationError);
         }
         setIsLoadingExplanation(false);
+    };
+
+    const handleListenClick = async () => {
+        if (!detailedExplanation) return;
+        setIsGeneratingAudio(true);
+        setAudioDataUri(null);
+        const result = await textToSpeechAction({ text: detailedExplanation });
+        if (result.success && result.data?.audioDataUri) {
+            setAudioDataUri(result.data.audioDataUri);
+        }
+        setIsGeneratingAudio(false);
     };
 
 
@@ -194,7 +207,21 @@ export default function LearnPage() {
                             </p>
                         )}
                     </div>
-                    <DialogFooter>
+                    <DialogFooter className='sm:justify-between gap-2'>
+                        <div>
+                             {!isLoadingExplanation && detailedExplanation && (
+                                <Button onClick={handleListenClick} variant="outline" disabled={isGeneratingAudio}>
+                                    {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
+                                    {isGeneratingAudio ? t.loading : t.listen}
+                                </Button>
+                            )}
+                             {audioDataUri && (
+                                <audio controls autoPlay className="mt-2 w-full">
+                                    <source src={audioDataUri} type="audio/wav" />
+                                    Your browser does not support the audio element.
+                                </audio>
+                            )}
+                        </div>
                         <Button onClick={() => setIsDialogOpen(false)}>{t.close}</Button>
                     </DialogFooter>
                 </DialogContent>
