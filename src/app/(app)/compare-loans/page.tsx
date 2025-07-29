@@ -45,7 +45,6 @@ const applicationFormSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
   phone: z.string().regex(/^\d{10}$/, { message: "Please enter a valid 10-digit phone number." }),
-  pan: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, { message: "Please enter a valid PAN number." }),
   dob: z.date({ required_error: "A date of birth is required." }),
   employmentType: z.enum(['salaried', 'self_employed']),
   monthlyIncome: z.coerce.number().min(1, { message: "Please enter your monthly income." }),
@@ -117,7 +116,6 @@ export default function CompareLoansPage() {
             fullName: "",
             email: "",
             phone: "",
-            pan: "",
             monthlyIncome: undefined,
         },
     });
@@ -415,19 +413,6 @@ export default function CompareLoansPage() {
                                             <FormLabel>Phone Number</FormLabel>
                                             <FormControl>
                                                 <Input type="tel" placeholder="Enter your phone number" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="pan"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>PAN Number</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="Enter your PAN" {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
