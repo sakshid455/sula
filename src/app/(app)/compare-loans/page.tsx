@@ -44,7 +44,7 @@ const applicationFormSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address." }),
   phone: z.string().regex(/^\d{10}$/, { message: "Please enter a valid 10-digit phone number." }),
   dob: z.date({ required_error: "A date of birth is required.", invalid_type_error: "Please enter a valid date." }),
-  employmentType: z.enum(['salaried', 'self_employed']),
+  employmentType: z.enum(['salaried', 'self_employed'], {required_error: "Please select an employment type."}),
   monthlyIncome: z.coerce.number().min(1, { message: "Please enter your monthly income." }),
 });
 
@@ -486,7 +486,7 @@ export default function CompareLoansPage() {
                                     control={form.control}
                                     name="employmentType"
                                     render={({ field }) => (
-                                        <FormItem>
+                                        <FormItem className="md:col-span-2">
                                             <FormLabel>Employment Type</FormLabel>
                                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                 <FormControl>
@@ -503,12 +503,11 @@ export default function CompareLoansPage() {
                                         </FormItem>
                                     )}
                                 />
-                                <div className="md:col-span-2">
                                 <FormField
                                     control={form.control}
                                     name="monthlyIncome"
                                     render={({ field }) => (
-                                        <FormItem>
+                                        <FormItem className="md:col-span-2">
                                             <FormLabel>Monthly Income (₹)</FormLabel>
                                             <FormControl>
                                                 <Input type="number" placeholder="Enter your monthly income" {...field} />
@@ -517,7 +516,6 @@ export default function CompareLoansPage() {
                                         </FormItem>
                                     )}
                                 />
-                                </div>
                             </div>
                             <DialogFooter>
                                 <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
@@ -530,5 +528,3 @@ export default function CompareLoansPage() {
         </div>
     );
 }
-
-    
