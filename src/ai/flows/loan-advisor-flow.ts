@@ -12,7 +12,7 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { getLoanOptionsFromDb, type LoanOption } from '@/services/loan.service';
 
-export const LoanAdvisorInputSchema = z.object({
+const LoanAdvisorInputSchema = z.object({
   creditScore: z.number().describe("The user's current credit score."),
   annualIncome: z.number().describe("The user's annual income in Indian Rupees (₹)."),
   desiredLoanAmount: z.number().describe("The loan amount the user desires in Indian Rupees (₹)."),
@@ -26,7 +26,7 @@ const RecommendedLoanSchema = z.object({
   predictedInterestRate: z.string().describe("A predicted, personalized interest rate for the user."),
 });
 
-export const LoanAdvisorOutputSchema = z.object({
+const LoanAdvisorOutputSchema = z.object({
   recommendations: z.array(RecommendedLoanSchema).describe("A list of up to 3 personalized loan recommendations."),
 });
 export type LoanAdvisorOutput = z.infer<typeof LoanAdvisorOutputSchema>;
