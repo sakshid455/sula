@@ -166,7 +166,7 @@ export default function CompareLoansPage() {
             fullName: "",
             email: "",
             phone: "",
-            monthlyIncome: undefined,
+            monthlyIncome: '' as unknown as number,
             dob: undefined,
         },
     });
