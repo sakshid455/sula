@@ -278,6 +278,16 @@ export const translations = {
     creditScoreForm_error: 'Error',
     creditScoreForm_disclaimer: 'The tips provided are AI-generated suggestions and not professional financial advice. Please consult a qualified financial advisor for personalized guidance.',
     
+    // Loan Advisor
+    loanAdvisor_title: 'AI Loan Advisor',
+    loanAdvisor_description: 'Get hyper-personalized loan recommendations based on your financial profile.',
+    loanAdvisor_annualIncome: 'Annual Income (₹)',
+    loanAdvisor_desiredAmount: 'Desired Loan Amount (₹)',
+    loanAdvisor_getRecommendations: 'Get Recommendations',
+    loanAdvisor_gettingRecommendations: 'Getting Recommendations...',
+    loanAdvisor_recommendations: 'AI Recommendations',
+    loanAdvisor_predictedRate: 'Predicted Rate',
+
     // Learn Page
     learn_title: 'Financial Literacy Hub',
     learn_description: 'Empower yourself with financial knowledge.',
@@ -684,6 +694,16 @@ export const translations = {
     creditScoreForm_error: 'त्रुटि',
     creditScoreForm_disclaimer: 'प्रदान की गई युक्तियाँ एआई-जनित सुझाव हैं और पेशेवर वित्तीय सलाह नहीं हैं। व्यक्तिगत मार्गदर्शन के लिए कृपया एक योग्य वित्तीय सलाहकार से परामर्श करें।',
 
+    // Loan Advisor
+    loanAdvisor_title: 'एआई ऋण सलाहकार',
+    loanAdvisor_description: 'अपनी वित्तीय प्रोफ़ाइल के आधार पर हाइपर-व्यक्तिगत ऋण सिफारिशें प्राप्त करें।',
+    loanAdvisor_annualIncome: 'वार्षिक आय (₹)',
+    loanAdvisor_desiredAmount: 'वांछित ऋण राशि (₹)',
+    loanAdvisor_getRecommendations: 'सिफारिशें प्राप्त करें',
+    loanAdvisor_gettingRecommendations: 'सिफारिशें प्राप्त हो रही हैं...',
+    loanAdvisor_recommendations: 'एआई सिफारिशें',
+    loanAdvisor_predictedRate: 'अनुमानित दर',
+
     // Learn Page
     learn_title: 'वित्तीय साक्षरता केंद्र',
     learn_description: 'वित्तीय ज्ञान से खुद को सशक्त बनाएं।',
@@ -713,7 +733,7 @@ export const translations = {
     learn_savingsStrategiesDesc: 'पैसे बचाने और अपने वित्तीय लक्ष्यों को प्राप्त करने के प्रभावी तरीके।',
     learn_investmentBasics: 'निवेश की मूल बातें',
     learn_investmentBasicsDesc: 'विभिन्न निवेश विकल्पों और जोखिम प्रबंधन का परिचय।',
-    learn_budgetingTips: 'बजट युक्तियाँ',
+    learn_budgetingTips: 'बजेट युक्तियाँ',
     learn_budgetingTipsDesc: 'खर्चों को ट्रैक करने और प्रभावी ढंग से बचाने के लिए एक बजट बनाएं और प्रबंधित करें।',
     learn_explanationError: 'क्षमा करें, मुझे विस्तृत स्पष्टीकरण नहीं मिल सका। कृपया बाद में पुनः प्रयास करें।',
 
@@ -1089,6 +1109,16 @@ export const translations = {
     creditScoreForm_personalizedTips: 'உங்கள் தனிப்பயனாக்கப்பட்ட உதவிக்குறிப்புகள்',
     creditScoreForm_error: 'பிழை',
     creditScoreForm_disclaimer: 'வழங்கப்பட்ட உதவிக்குறிப்புகள் AI-உருவாக்கிய பரிந்துரைகள் மற்றும் தொழில்முறை நிதி ஆலோசனை அல்ல. தனிப்பயனாக்கப்பட்ட வழிகாட்டுதலுக்கு தகுதியான நிதி ஆலோசகருடன் கலந்தாலோசிக்கவும்.',
+
+    // Loan Advisor
+    loanAdvisor_title: 'AI கடன் ஆலோசகர்',
+    loanAdvisor_description: 'உங்கள் நிதி சுயவிவரத்தின் அடிப்படையில் உயர்-தனிப்பயனாக்கப்பட்ட கடன் பரிந்துரைகளைப் பெறுங்கள்.',
+    loanAdvisor_annualIncome: 'ஆண்டு வருமானம் (₹)',
+    loanAdvisor_desiredAmount: 'விரும்பிய கடன் தொகை (₹)',
+    loanAdvisor_getRecommendations: 'பரிந்துரைகளைப் பெறுங்கள்',
+    loanAdvisor_gettingRecommendations: 'பரிந்துரைகளைப் பெறுகிறது...',
+    loanAdvisor_recommendations: 'AI பரிந்துரைகள்',
+    loanAdvisor_predictedRate: 'கணிக்கப்பட்ட விகிதம்',
 
     // Learn Page
     learn_title: 'நிதி அறிவு மையம்',
@@ -1496,6 +1526,15 @@ export const translations = {
     creditScoreForm_error: 'त्रुटी',
     creditScoreForm_disclaimer: 'प्रदान केलेल्या टिपा एआय-व्युत्पन्न सूचना आहेत आणि व्यावसायिक आर्थिक सल्ला नाहीत. वैयक्तिकृत मार्गदर्शनासाठी कृपया पात्र आर्थिक सल्लागाराचा सल्ला घ्या.',
 
+    // Loan Advisor
+    loanAdvisor_title: 'एआय कर्ज सल्लागार',
+    loanAdvisor_description: 'तुमच्या आर्थिक प्रोफाइलच्या आधारावर अत्यंत-वैयक्तिकृत कर्ज शिफारसी मिळवा.',
+    loanAdvisor_annualIncome: 'वार्षिक उत्पन्न (₹)',
+    loanAdvisor_desiredAmount: 'इच्छित कर्ज रक्कम (₹)',
+    loanAdvisor_getRecommendations: 'शिफारसी मिळवा',
+    loanAdvisor_gettingRecommendations: 'शिफारसी मिळत आहेत...',
+    loanAdvisor_recommendations: 'एआय शिफारसी',
+    loanAdvisor_predictedRate: 'अपेक्षित दर',
 
     // Learn Page
     learn_title: 'आर्थिक साक्षरता केंद्र',

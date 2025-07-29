@@ -9,6 +9,7 @@ import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { getCreditScoreAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
+import { LoanAdvisorForm } from '@/components/loan-advisor-form';
 
 const scoreHistoryData = [
   { month: 'Jan', score: 680 },
@@ -174,8 +175,9 @@ export default function CreditScorePage() {
           </div>
         </div>
       </div>
+      <div className="mt-6">
+        {creditScoreData && <LoanAdvisorForm creditScore={creditScoreData.score} />}
+      </div>
     </div>
   );
 }
-
-    
