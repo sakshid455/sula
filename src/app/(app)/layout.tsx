@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { LanguageProvider, LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Calculator, LogOut, User } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { EmiCalculatorCard } from '@/components/emi-calculator-card';
 import { AuthProvider, useAuth } from '@/hooks/use-auth';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -66,7 +66,10 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-md">
                             <DialogHeader>
-                            <DialogTitle>{t.emiCalculator}</DialogTitle>
+                                <DialogTitle>{t.emiCalculator}</DialogTitle>
+                                <DialogDescription>
+                                    {t.emiCalculatorDesc}
+                                </DialogDescription>
                             </DialogHeader>
                             <EmiCalculatorCard />
                         </DialogContent>
