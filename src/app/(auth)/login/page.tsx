@@ -51,9 +51,25 @@ export default function LoginPage() {
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
 
 
-  const emailForm = useForm<EmailFormValues>({ resolver: zodResolver(emailSchema) });
-  const phoneForm = useForm<PhoneFormValues>({ resolver: zodResolver(phoneSchema) });
-  const otpForm = useForm<OtpFormValues>({ resolver: zodResolver(otpSchema) });
+  const emailForm = useForm<EmailFormValues>({ 
+    resolver: zodResolver(emailSchema),
+    defaultValues: {
+      email: '',
+      password: ''
+    } 
+  });
+  const phoneForm = useForm<PhoneFormValues>({ 
+    resolver: zodResolver(phoneSchema),
+    defaultValues: {
+      phone: ''
+    }
+  });
+  const otpForm = useForm<OtpFormValues>({ 
+    resolver: zodResolver(otpSchema),
+    defaultValues: {
+      otp: ''
+    }
+  });
 
   const onEmailSubmit = async (data: EmailFormValues) => {
     setIsLoading(true);
