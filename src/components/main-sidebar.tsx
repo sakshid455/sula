@@ -30,7 +30,6 @@ import { usePathname } from 'next/navigation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { LanguageContext, Language } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { SheetTitle } from '@/components/ui/sheet';
 
 export const MainSidebar = memo(function MainSidebar() {
   const pathname = usePathname();
@@ -51,7 +50,6 @@ export const MainSidebar = memo(function MainSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <SheetTitle className="sr-only">Main Navigation</SheetTitle>
         <div className="flex items-center gap-2">
           <Award className="h-6 w-6 text-primary" />
           <span className="text-lg font-semibold font-headline">{t.appName}</span>
