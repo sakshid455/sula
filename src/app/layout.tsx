@@ -8,6 +8,7 @@ import { LanguageProvider } from '@/context/language-context';
 import type { PropsWithChildren } from 'react';
 import { PT_Sans } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import { AuthProvider } from '@/hooks/use-auth';
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
@@ -23,17 +24,19 @@ export default function RootLayout({ children }: PropsWithChildren) {
         <meta name="description" content="Your personal guide to financial wellness." />
       </head>
       <body className={cn('antialiased', ptSans.variable)}>
-        <LanguageProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            {children}
-            <Toaster />
-          </ThemeProvider>
-        </LanguageProvider>
+        <AuthProvider>
+          <LanguageProvider>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              {children}
+              <Toaster />
+            </ThemeProvider>
+          </LanguageProvider>
+        </AuthProvider>
       </body>
     </html>
   );
