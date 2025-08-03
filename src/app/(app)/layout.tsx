@@ -2,7 +2,7 @@
 'use client';
 
 import { type PropsWithChildren, useContext, useEffect } from 'react';
-import { redirect, usePathname } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/main-sidebar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
@@ -21,13 +21,14 @@ function AppLayoutContent({ children }: PropsWithChildren) {
     const { language } = useContext(LanguageContext);
     const t = translations[language];
     const { user, loading, logout } = useAuth();
+    const router = useRouter();
     const pathname = usePathname();
 
     useEffect(() => {
-        if (!loading && !user && !pathname.startsWith('/login')) {
-            redirect('/login');
+        if (!loading && !user && !pathname.startsWith('/login') && !pathname.startsWith('/signup')) {
+            router.push('/login');
         }
-    }, [user, loading, pathname]);
+    }, [user, loading, pathname, router]);
 
     if (loading || !user) {
         return (
@@ -85,10 +86,20 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            <DropdownMenuLabel>{t.myAccount}</DropdownMenuLabel>
+                            <DropdownMenuLabel>
+                                {user.displayName || user.email}
+                            </DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onClick={() => redirect('/settings')}>{t.settings}</DropdownMenuItem>
-                            <DropdownMenuItem>{t.support}</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => router.push('/profile')}>
+                                <User className="mr-2 h-4 w-4" />
+                                <span>{t.profile_title}</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => router.push('/settings')}>
+                                <span>{t.settings}</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <span>{t.support}</span>
+                            </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={logout}>
                                 <LogOut className="mr-2 h-4 w-4" />
@@ -105,10 +116,10 @@ function AppLayoutContent({ children }: PropsWithChildren) {
 
 export default function AppLayout({ children }: PropsWithChildren) {
   return (
-    <LanguageProvider>
-      <AuthProvider>
-        <AppLayoutContent>{children}</AppLayoutContent>
-      </AuthProvider>
-    </LanguageProvider>
+        <AuthProvider>
+            <LanguageProvider>
+                <AppLayoutContent>{children}</AppLayoutContent>
+            </LanguageProvider>
+        </AuthProvider>
   );
 }
