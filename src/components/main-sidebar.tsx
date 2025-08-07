@@ -44,11 +44,9 @@ export const MainSidebar = memo(function MainSidebar() {
     { href: '/compare-loans', label: t.sidebar_compareLoans, icon: GitCompareArrows },
     { href: '/manage-loans', label: t.sidebar_manageLoans, icon: Wallet },
     { href: '/schemes', label: t.sidebar_governmentSchemes, icon: Presentation },
-    { href: '/favorites', label: t.sidebar_favorites, icon: Star },
     { href: '/credit-score', label: t.sidebar_creditScore, icon: LineChart },
     { href: '/learn', label: t.sidebar_learn, icon: GraduationCap },
     { href: '/ai-assistant', label: t.sidebar_aiAssistant, icon: Sparkles },
-    { href: '/profile', label: t.profile_title, icon: User },
   ];
 
   return (
