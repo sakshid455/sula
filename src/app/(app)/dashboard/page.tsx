@@ -5,7 +5,8 @@ import { useState, useContext, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { DollarSign, Percent, Calendar, User } from 'lucide-react';
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { DollarSign, Percent, Calendar, User, TrendingUp, ShieldAlert, Bot } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 
@@ -13,6 +14,21 @@ const loansData = [
     { id: 'L001', name: 'homeLoan', principal: '₹50,00,000', nextEmi: '₹45,000', date: '05 Jul, 2024' },
     { id: 'L002', name: 'carLoan', principal: '₹8,00,000', nextEmi: '₹15,000', date: '10 Jul, 2024' },
     { id: 'L003', name: 'personalLoan', principal: '₹2,50,000', nextEmi: '₹8,500', date: '15 Jul, 2024' },
+];
+
+const emiPredictionData = [
+  { month: 'Jul', emi: 68500 },
+  { month: 'Aug', emi: 68500 },
+  { month: 'Sep', emi: 68500 },
+  { month: 'Oct', emi: 72000 },
+  { month: 'Nov', emi: 72000 },
+  { month: 'Dec', emi: 72000 },
+  { month: 'Jan', emi: 60000 },
+  { month: 'Feb', emi: 60000 },
+  { month: 'Mar', emi: 60000 },
+  { month: 'Apr', emi: 55000 },
+  { month: 'May', emi: 55000 },
+  { month: 'Jun', emi: 55000 },
 ];
 
 export default function DashboardPage() {
@@ -87,13 +103,11 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <div>
-              <CardTitle>{t.myLoanPortfolio}</CardTitle>
-              <CardDescription>{t.myLoanPortfolioDesc}</CardDescription>
-            </div>
+            <CardTitle>{t.myLoanPortfolio}</CardTitle>
+            <CardDescription>{t.myLoanPortfolioDesc}</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -117,6 +131,53 @@ export default function DashboardPage() {
               </TableBody>
             </Table>
           </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>{t.dashboard_predictiveAnalytics}</CardTitle>
+                <CardDescription>{t.dashboard_predictiveAnalyticsDesc}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                 <ResponsiveContainer width="100%" height={200}>
+                    <LineChart data={emiPredictionData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                        <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `₹${Number(value)/1000}k`} />
+                        <Tooltip
+                            contentStyle={{
+                            backgroundColor: "hsl(var(--background))",
+                            borderColor: "hsl(var(--border))"
+                            }}
+                        />
+                        <Line type="monotone" dataKey="emi" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} name="EMI" />
+                    </LineChart>
+                </ResponsiveContainer>
+                <div className="mt-4 space-y-3">
+                    <h4 className="font-semibold text-sm">{t.dashboard_keyInsights}</h4>
+                     <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                        <TrendingUp className="size-5 text-amber-500 mt-1 flex-shrink-0" />
+                        <div>
+                            <p className="font-medium text-sm">{t.dashboard_emiIncrease_title}</p>
+                            <p className="text-xs text-muted-foreground">{t.dashboard_emiIncrease_desc}</p>
+                        </div>
+                    </div>
+                     <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                        <ShieldAlert className="size-5 text-green-500 mt-1 flex-shrink-0" />
+                        <div>
+                            <p className="font-medium text-sm">{t.dashboard_stressIndicator_title}</p>
+                            <p className="text-xs text-muted-foreground">{t.dashboard_stressIndicator_desc}</p>
+                        </div>
+                    </div>
+                     <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                        <Bot className="size-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                            <p className="font-medium text-sm">{t.dashboard_earlyWarning_title}</p>
+                            <p className="text-xs text-muted-foreground">{t.dashboard_earlyWarning_desc}</p>
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
         </Card>
       </div>
     </div>
