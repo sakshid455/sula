@@ -91,7 +91,6 @@ function AppLayoutContent({ children }: PropsWithChildren) {
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => router.push('/personal-details')}>
-                                <User className="mr-2 h-4 w-4" />
                                 <span>{t.profile_title}</span>
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => router.push('/settings')}>
