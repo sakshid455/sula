@@ -11,10 +11,10 @@ import Image from 'next/image';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { getLoanOptionsAction, getCreditDecisionAction } from '@/lib/actions';
+
 import { Skeleton } from '@/components/ui/skeleton';
 import { ExternalLink, Loader2, CheckCircle2, XCircle, FileQuestion } from 'lucide-react';
-import { TextToSpeechButton } from '@/components/text-to-speech-button';
+
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -178,7 +178,7 @@ export default function LoansPage() {
     async function fetchLoanOptions() {
         setIsLoading(true);
         setError(null);
-        const result = await getLoanOptionsAction({});
+        
         if (result.success && result.data) {
             setAllLoanOptions(result.data.loans);
         } else {
