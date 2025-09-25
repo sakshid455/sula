@@ -1,4 +1,4 @@
-# **App Name**: Artha Sahayak
+# **App Name**: SULA Sahayak
 
 ## Core Features:
 

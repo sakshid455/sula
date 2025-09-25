@@ -20,7 +20,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <title>Artha Sahayak</title>
+        <title>SULA Sahayak</title>
         <meta name="description" content="Your personal guide to financial wellness." />
       </head>
       <body className={cn('antialiased', ptSans.variable)}>

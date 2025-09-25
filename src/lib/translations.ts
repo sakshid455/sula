@@ -2,7 +2,7 @@
 export const translations = {
   en: {
     // App General
-    appName: 'Artha Sahayak',
+    appName: 'SULA Sahayak',
     settings: 'Settings',
     logout: 'Logout',
     support: 'Support',
@@ -40,7 +40,7 @@ export const translations = {
     login_signUp: 'Sign Up',
 
     // Sign Up Page
-    signup_welcome: 'Welcome to Artha Sahayak',
+    signup_welcome: 'Welcome to SULA Sahayak',
     signup_createAccount: 'Create an account to get started.',
     signup_withEmail: 'Sign up with Email',
     signup_withPhone: 'Sign up with Phone',
