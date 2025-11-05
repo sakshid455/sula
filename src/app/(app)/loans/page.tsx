@@ -1,26 +1,40 @@
-
 'use client';
 
-import { useContext, useState, useEffect, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { AlertCircle, Building2, Percent, Clock, CheckCircle2, ExternalLink, Filter, Search } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import Image from 'next/image';
-import { LanguageContext } from '@/context/language-context';
-import { translations } from '@/lib/translations';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-
-import { Skeleton } from '@/components/ui/skeleton';
-import { ExternalLink, Loader2, CheckCircle2, XCircle, FileQuestion } from 'lucide-react';
-
+import { getLoanOptionsAction, getCreditDecisionAction } from '@/lib/actions';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useToast } from '@/hooks/use-toast';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { format, isValid } from 'date-fns';
-import { useToast } from '@/hooks/use-toast';
+import { FileQuestion, Loader2, XCircle } from 'lucide-react';
+import { TextToSpeechButton } from '@/components/ui/text-to-speech-button';
+import { translations } from '@/lib/translations';
+import { useContext } from 'react';
+import { LanguageContext } from '@/context/language-context';
 
 interface LoanOption {
     titleKey: string;
@@ -46,7 +60,6 @@ const applicationFormSchema = z.object({
 });
 
 type ApplicationFormValues = z.infer<typeof applicationFormSchema>;
-
 type DialogView = 'details' | 'form' | 'loading' | 'eligible' | 'ineligible' | 'needs_review';
 
 const bankLogos: { [key: string]: string } = {
@@ -129,18 +142,19 @@ export default function LoansPage() {
   const { toast } = useToast();
 
   const [allLoanOptions, setAllLoanOptions] = useState<LoanOption[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const [loanType, setLoanType] = useState('all');
-  const [loanAmount, setLoanAmount] = useState('');
-  const [tenure, setTenure] = useState('');
+  
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterLoanType, setFilterLoanType] = useState<string>('all');
+  const [providerType, setProviderType] = useState<'public' | 'private' | 'all'>('all');
+  const [sortBy, setSortBy] = useState<string>('interest-rate');
   
   const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [dialogView, setDialogView] = useState<DialogView>('details');
   const [aiMessage, setAiMessage] = useState('');
-
+  
   const form = useForm<ApplicationFormValues>({
       resolver: zodResolver(applicationFormSchema),
       defaultValues: {
@@ -176,56 +190,55 @@ export default function LoansPage() {
 
   useEffect(() => {
     async function fetchLoanOptions() {
-        setIsLoading(true);
-        setError(null);
-        
-        if (result.success && result.data) {
-            setAllLoanOptions(result.data.loans);
-        } else {
-            setError(result.error || 'Failed to fetch loan options.');
+        try {
+            setLoading(true);
+            setError(null);
+            
+            const result = await getLoanOptionsAction({ providerType: providerType });
+            
+            if (result && result.success && result.data) {
+                setAllLoanOptions(result.data.loans || []);
+            } else {
+                const errorMessage = result?.error || 'Failed to fetch loan options.';
+                setError(errorMessage);
+                setAllLoanOptions([]);
+            }
+        } catch (error) {
+            console.error('Error fetching loan options:', error);
+            setError('An unexpected error occurred while fetching loan options.');
+            setAllLoanOptions([]);
+        } finally {
+            setLoading(false);
         }
-        setIsLoading(false);
     }
+    
     fetchLoanOptions();
-  }, []);
+  }, [providerType]);
 
-  const filteredLoans = useMemo(() => {
-    return allLoanOptions.filter(loan => {
-        const matchesLoanType = loanType === 'all' || loan.titleKey === loanType;
-
-        const getNumericValue = (str: string) => {
-            const cleaned = str.replace(/[^0-9.]/g, '');
-            return parseFloat(cleaned);
-        }
-
-        const maxLoanAmount = getNumericValue(loan.maxAmount) * (loan.maxAmount.toLowerCase().includes('crore') || loan.maxAmount.toLowerCase().includes('cr') ? 10000000 : (loan.maxAmount.toLowerCase().includes('lakh') ? 100000 : 1));
-        const requestedAmount = parseFloat(loanAmount);
-        const matchesAmount = !loanAmount || isNaN(requestedAmount) || maxLoanAmount >= requestedAmount;
-
-        const maxTenureYears = getNumericValue(loan.tenure);
-        const requestedTenure = parseFloat(tenure);
-        const matchesTenure = !tenure || isNaN(requestedTenure) || maxTenureYears >= requestedTenure;
-
-        return matchesLoanType && matchesAmount && matchesTenure;
+  const filteredAndSortedLoans = React.useMemo(() => {
+    let filtered = allLoanOptions.filter(loan => {
+        const title = t[loan.titleKey as keyof typeof t] as string || '';
+        const provider = t[loan.providerKey as keyof typeof t] as string || '';
+        return title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+               provider.toLowerCase().includes(searchTerm.toLowerCase());
     });
-}, [allLoanOptions, loanType, loanAmount, tenure]);
+    
+    if (filterLoanType !== 'all') {
+      filtered = filtered.filter(loan => loan.titleKey === filterLoanType);
+    }
 
-  const handleDetailsClick = (loan: LoanOption) => {
-    setSelectedLoan(loan);
-    setIsDialogOpen(true);
-    setDialogView('details');
-  };
-  
-  const handleApplyClick = (loan: LoanOption) => {
-    setSelectedLoan(loan);
-    setIsDialogOpen(true);
-    form.reset();
-    setDay('');
-    setMonth('');
-    setYear('');
-    setDialogView('form');
-    setAiMessage('');
-  };
+    return filtered.sort((a, b) => {
+      switch (sortBy) {
+        case 'interest-rate':
+            const rateA = parseFloat(a.interestRate.split('%')[0]);
+            const rateB = parseFloat(b.interestRate.split('%')[0]);
+            return rateA - rateB;
+        default:
+          return 0;
+      }
+    });
+  }, [allLoanOptions, filterLoanType, sortBy, searchTerm, t]);
+
 
   const handleApplicationSubmit = async (values: ApplicationFormValues) => {
     if (!selectedLoan) return;
@@ -249,6 +262,23 @@ export default function LoansPage() {
     }
   };
 
+  const handleApplyNow = (loan: LoanOption) => {
+    setSelectedLoan(loan);
+    setIsDialogOpen(true);
+    form.reset();
+    setDay('');
+    setMonth('');
+    setYear('');
+    setDialogView('form');
+    setAiMessage('');
+  };
+
+  const handleDetailsClick = (loan: LoanOption) => {
+    setSelectedLoan(loan);
+    setIsDialogOpen(true);
+    setDialogView('details');
+  };
+  
   const handleProceedToBank = () => {
     setIsDialogOpen(false);
     toast({
@@ -260,7 +290,7 @@ export default function LoansPage() {
         window.open(selectedLoan.applicationUrl, '_blank', 'noopener,noreferrer');
     }
   };
-
+  
   const textToSpeakForLoan = useMemo(() => {
     if (!selectedLoan) return '';
     return `
@@ -273,126 +303,185 @@ export default function LoansPage() {
     `;
   }, [selectedLoan, t]);
 
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline">{t.loans_title}</h1>
-        <p className="text-muted-foreground">{t.loans_description}</p>
+  if (loading) {
+    return (
+      <div className="container mx-auto p-6">
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold mb-2">Bank Loan Offers</h1>
+          <p className="text-muted-foreground">Loading loan offers from various banks...</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <Card key={i}>
+              <CardHeader>
+                <Skeleton className="h-6 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-4 w-1/2" />
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Skeleton className="h-10 w-full" />
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
       </div>
-      
-      <Card>
-        <CardContent className="p-4 sm:p-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="grid gap-2">
-              <Label htmlFor="loan-type">{t.loans_loanType}</Label>
-              <Select onValueChange={setLoanType} defaultValue="all">
-                <SelectTrigger id="loan-type">
-                  <SelectValue placeholder={t.loans_selectLoanType} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t.compareLoans_allLoanTypes}</SelectItem>
-                  <SelectItem value="loanType_gold">{t.loanType_gold}</SelectItem>
-                  <SelectItem value="loanType_home">{t.loanType_home}</SelectItem>
-                  <SelectItem value="loanType_education">{t.loanType_education}</SelectItem>
-                  <SelectItem value="loanType_personal">{t.loanType_personal}</SelectItem>
-                  <SelectItem value="loanType_business">{t.loanType_business}</SelectItem>
-                  <SelectItem value="loanType_vehicle">{t.loanType_vehicle}</SelectItem>
-                  <SelectItem value="loanType_agriculture">{t.loanType_agriculture}</SelectItem>
-                  <SelectItem value="loanType_loanAgainstProperty">{t.loanType_loanAgainstProperty}</SelectItem>
-                  <SelectItem value="loanType_microfinance">{t.loanType_microfinance}</SelectItem>
-                </SelectContent>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container mx-auto p-6">
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto p-6">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold mb-2">Bank Loan Offers</h1>
+        <p className="text-muted-foreground">Compare and apply for personal loans from leading banks</p>
+      </div>
+
+       <div className="flex flex-col sm:flex-row gap-4 mb-6">
+        <div className="flex-grow relative">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input id="search" placeholder="Search by bank or loan type..." className="pl-8" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+        </div>
+        <div className="flex items-end">
+          <div className="grid w-full items-center gap-1.5">
+            <Label htmlFor="loan-type" className="flex items-center"><Filter className="h-3 w-3 mr-1.5" />Loan Type:</Label>
+            <Select value={filterLoanType} onValueChange={setFilterLoanType}>
+              <SelectTrigger className="w-full sm:w-48" id="loan-type">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Types</SelectItem>
+                <SelectItem value="loanType_personal">Personal Loan</SelectItem>
+                <SelectItem value="loanType_home">Home Loan</SelectItem>
+                <SelectItem value="loanType_vehicle">Vehicle Loan</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="flex items-end">
+          <div className="grid w-full items-center gap-1.5">
+              <Label htmlFor="provider-type" className="flex items-center"><Filter className="h-3 w-3 mr-1.5" />Provider Type:</Label>
+              <Select value={providerType} onValueChange={(v) => setProviderType(v as any)}>
+                  <SelectTrigger className="w-full sm:w-48" id="provider-type">
+                  <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                  <SelectItem value="all">All Banks</SelectItem>
+                  <SelectItem value="public">Public Sector</SelectItem>
+                  <SelectItem value="private">Private Sector</SelectItem>
+                  </SelectContent>
               </Select>
             </div>
-            <div className="grid gap-2">
-              <Label htmlFor="amount">{t.loans_loanAmount}</Label>
-              <Input id="amount" type="number" placeholder="e.g., 500000" value={loanAmount} onChange={(e) => setLoanAmount(e.target.value)} />
+        </div>
+        <div className="flex items-end">
+          <div className="grid w-full items-center gap-1.5">
+              <Label htmlFor="sort-by" className="flex items-center"><Filter className="h-3 w-3 mr-1.5" />Sort By:</Label>
+              <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-full sm:w-48" id="sort-by">
+                  <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                  <SelectItem value="interest-rate">Interest Rate</SelectItem>
+                  <SelectItem value="rating">Rating</SelectItem>
+                  <SelectItem value="processing-time">Processing Time</SelectItem>
+                  </SelectContent>
+              </Select>
             </div>
-            <div className="grid gap-2">
-              <Label htmlFor="tenure">{t.loans_tenure}</Label>
-              <Input id="tenure" type="number" placeholder="e.g., 5" value={tenure} onChange={(e) => setTenure(e.target.value)} />
-            </div>
-            <div className="flex items-end">
-              <Button className="w-full">{t.loans_searchLoans}</Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <div className="grid gap-6 md:grid-cols-2">
-        {isLoading ? (
-             Array.from({ length: 6 }).map((_, index) => (
-                <Card key={index}>
-                    <CardHeader>
-                        <div className="flex items-start justify-between">
-                            <div>
-                                <Skeleton className="h-5 w-32 mb-2" />
-                                <Skeleton className="h-4 w-24" />
-                            </div>
-                            <Skeleton className="size-10 rounded-full" />
-                        </div>
-                    </CardHeader>
-                    <CardContent className="grid grid-cols-3 gap-4 text-center">
-                        <div>
-                            <Skeleton className="h-4 w-full mb-2" />
-                            <Skeleton className="h-5 w-full" />
-                        </div>
-                        <div>
-                            <Skeleton className="h-4 w-full mb-2" />
-                            <Skeleton className="h-5 w-full" />
-                        </div>
-                        <div>
-                            <Skeleton className="h-4 w-full mb-2" />
-                            <Skeleton className="h-5 w-full" />
-                        </div>
-                    </CardContent>
-                    <CardFooter className="flex justify-end gap-2">
-                        <Skeleton className="h-10 w-24" />
-                        <Skeleton className="h-10 w-24" />
-                    </CardFooter>
-                </Card>
-            ))
-        ) : error ? (
-            <Card className="col-span-full">
-               <CardContent className="p-6 text-center text-destructive">
-                    <p>{error}</p>
-                </CardContent>
-            </Card>
-        ) : filteredLoans.map((loan, index) => (
-          <Card key={index} className="flex flex-col">
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredAndSortedLoans.map((loan) => (
+          <Card key={loan.providerKey + loan.titleKey} className="relative hover:shadow-lg transition-shadow flex flex-col">
             <CardHeader>
-              <div className="flex items-start justify-between gap-4">
-                <div className='flex-grow'>
-                  <CardTitle>{t[loan.providerKey as keyof typeof t]}</CardTitle>
-                  <CardDescription>{t[loan.titleKey as keyof typeof t]}</CardDescription>
-                </div>
-                 <div className="flex-shrink-0">
-                    <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                   <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
+                  <div>
+                    <CardTitle className="text-lg">{t[loan.providerKey as keyof typeof t]}</CardTitle>
+                    <CardDescription>{t[loan.titleKey as keyof typeof t]}</CardDescription>
                   </div>
+                </div>
               </div>
             </CardHeader>
-            <CardContent className="flex-grow grid grid-cols-3 gap-4 text-center">
-              <div>
-                <p className="text-sm text-muted-foreground">{t.loans_interestRate}</p>
-                <p className="font-semibold">{loan.interestRate}</p>
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">{t.loans_maxTenure}</p>
-                <p className="font-semibold">{loan.tenure}</p>
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">{t.compareLoans_maxAmount}</p>
-                <p className="font-semibold">{loan.maxAmount}</p>
+            
+            <CardContent className="space-y-4 flex-grow">
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <div className="flex items-center gap-1 text-muted-foreground">
+                    <Percent className="h-3 w-3" />
+                    Interest Rate
+                  </div>
+                  <div className="font-semibold">
+                    {loan.interestRate}
+                  </div>
+                </div>
+                
+                <div>
+                  <div className="flex items-center gap-1 text-muted-foreground">
+                    <Building2 className="h-3 w-3" />
+                    Loan Amount
+                  </div>
+                  <div className="font-semibold">
+                    {loan.maxAmount}
+                  </div>
+                </div>
+                
+                <div>
+                  <div className="flex items-center gap-1 text-muted-foreground">
+                    <Clock className="h-3 w-3" />
+                    Tenure
+                  </div>
+                  <div className="font-semibold">{loan.tenure}</div>
+                </div>
+                
+                <div>
+                  <div className="text-muted-foreground text-xs">Eligibility</div>
+                  <div className="font-semibold text-xs truncate">{loan.eligibility}</div>
+                </div>
               </div>
             </CardContent>
-            <CardFooter className="flex justify-end gap-2 pt-4">
-              <Button variant="outline" onClick={() => handleDetailsClick(loan)}>
-                {t.loans_details}
-              </Button>
-              <Button onClick={() => handleApplyClick(loan)}>{t.loans_applyNow}</Button>
+            
+            <CardFooter className="flex gap-2">
+                <Button 
+                    onClick={() => handleDetailsClick(loan)}
+                    variant="outline"
+                    className="flex-1"
+                >
+                    {t.loans_details}
+                </Button>
+                <Button 
+                    onClick={() => handleApplyNow(loan)}
+                    className="flex-1"
+                >
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    {t.loans_applyNow}
+                </Button>
             </CardFooter>
           </Card>
         ))}
       </div>
+
+      {filteredAndSortedLoans.length === 0 && (
+        <div className="text-center py-12">
+          <p className="text-muted-foreground">No loan offers found matching your criteria.</p>
+        </div>
+      )}
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-md">
@@ -424,8 +513,8 @@ export default function LoansPage() {
                     {dialogView === 'form' && (
                        <>
                         <DialogHeader>
-                            <DialogTitle>{t.loans_applyFor} {t[selectedLoan.titleKey as keyof typeof t]}</DialogTitle>
-                            <DialogDescription>{t.loans_eligibilityCheckDesc}</DialogDescription>
+                            <DialogTitle>Apply for {t[selectedLoan.titleKey as keyof typeof t]}</DialogTitle>
+                            <DialogDescription>This form is a simulation to check your eligibility. After submitting, you will be redirected to the bank's official website.</DialogDescription>
                         </DialogHeader>
                         <Form {...form}>
                             <form onSubmit={form.handleSubmit(handleApplicationSubmit)} className="space-y-4">
@@ -438,7 +527,7 @@ export default function LoansPage() {
                                     <FormField control={form.control} name="monthlyIncome" render={({ field }) => (<FormItem className="md:col-span-2"><FormLabel>Monthly Income (₹)</FormLabel><FormControl><Input type="number" placeholder="Enter your monthly income" {...field} /></FormControl><FormMessage /></FormItem>)} />
                                 </div>
                                 <DialogFooter>
-                                    <Button type="button" variant="ghost" onClick={() => setDialogView('details')}>{t.back}</Button>
+                                    <Button type="button" variant="ghost" onClick={() => setDialogView('details')}>Back</Button>
                                     <Button type="submit">Check Eligibility</Button>
                                 </DialogFooter>
                             </form>
