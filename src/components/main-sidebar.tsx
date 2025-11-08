@@ -38,11 +38,11 @@ export const MainSidebar = memo(function MainSidebar() {
   
   const menuItems = [
     { href: '/dashboard', label: t.sidebar_dashboard, icon: Home },
+    { href: '/loan-aggregation', label: t.sidebar_loanAggregation, icon: },
     { href: '/compare-loans', label: t.sidebar_compareLoans, icon: GitCompareArrows },
     { href: '/manage-loans', label: t.sidebar_manageLoans, icon: Wallet },
     { href: '/schemes', label: t.sidebar_governmentSchemes, icon: Presentation },
     { href: '/credit-score', label: t.sidebar_creditScore, icon: LineChart },
-    { href: '/financial-goals', label: 'Financial Goals', icon: KanbanSquare },
     { href: '/learn', label: t.sidebar_learn, icon: GraduationCap },
     { href: '/ai-assistant', label: t.sidebar_aiAssistant, icon: Sparkles },
   ];
