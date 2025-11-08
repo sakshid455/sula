@@ -1,40 +1,30 @@
+
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useContext, useEffect, useMemo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { AlertCircle, Building2, Percent, Clock, CheckCircle2, ExternalLink, Filter, Search } from 'lucide-react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { getLoanOptionsAction, getCreditDecisionAction } from '@/lib/actions';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Slider } from '@/components/ui/slider';
+import Image from 'next/image';
+import { Search, ExternalLink, CalendarIcon, Loader2, CheckCircle2, XCircle, FileQuestion, Sparkles } from 'lucide-react';
+import { LanguageContext } from '@/context/language-context';
+import { translations } from '@/lib/translations';
+import { getLoanOptionsAction, getCreditDecisionAction, getLiveDetailsAction } from '@/lib/actions';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Info } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useToast } from '@/hooks/use-toast';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { cn } from '@/lib/utils';
 import { format, isValid } from 'date-fns';
-import { FileQuestion, Loader2, XCircle } from 'lucide-react';
-import { TextToSpeechButton } from '@/components/ui/text-to-speech-button';
-import { translations } from '@/lib/translations';
-import { useContext } from 'react';
-import { LanguageContext } from '@/context/language-context';
+import type { GetLiveDetailsOutput } from '@/ai/flows/get-live-details-flow';
 
 interface LoanOption {
     titleKey: string;
@@ -60,7 +50,9 @@ const applicationFormSchema = z.object({
 });
 
 type ApplicationFormValues = z.infer<typeof applicationFormSchema>;
-type DialogView = 'details' | 'form' | 'loading' | 'eligible' | 'ineligible' | 'needs_review';
+
+type DialogView = 'form' | 'loading' | 'eligible' | 'ineligible' | 'needs_review' | 'live_details';
+
 
 const bankLogos: { [key: string]: string } = {
     provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
@@ -80,14 +72,18 @@ const bankLogos: { [key: string]: string } = {
     provider_cbi: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Central_Bank_of_India_logo.svg',
     provider_iob: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Indian_Overseas_Bank_logo.svg',
     provider_uco: 'https://upload.wikimedia.org/wikipedia/commons/8/84/UCO_Bank_logo.svg',
-    provider_bom: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Bank_of_Maharashtra_logo.svg'
+    provider_bom: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Bank_of_Maharashtra_logo.svg',
+    provider_idbi: 'https://media.lendingkart.com/images/bank-logos/idbi-bank.png',
+    provider_kvb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuvxo0xCFDChJ202dtP4OTJ5oO0Q8e4N0n_Q&s',
+    provider_federal: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAWh4L5j-35vBExw32yEOWc48D512x-YnS_A&s',
+    provider_south_indian: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh_7LpSBigs1z2nA24gP4NE1A_0pGrnDXtBQ&s',
 };
+
 
 const BankLogo = ({ bankKey, bankName }: { bankKey: string; bankName: string }) => {
     const logoUrl = bankLogos[bankKey] || 'https://placehold.co/60x60.png';
     const hint = `${bankKey.replace('provider_', '')} logo`;
-    const isSbi = bankKey === 'provider_sbi';
-    const size = isSbi ? 40 : 60;
+    const size = 60;
     return (
         <img
             src={logoUrl}
@@ -136,439 +132,448 @@ const DobInput = ({ day, setDay, month, setMonth, year, setYear }: {
 };
 
 
-export default function LoansPage() {
-  const { language } = useContext(LanguageContext);
-  const t = translations[language];
-  const { toast } = useToast();
+export default function CompareLoansPage() {
+    const { language } = useContext(LanguageContext);
+    const t = translations[language];
+    const { toast } = useToast();
 
-  const [allLoanOptions, setAllLoanOptions] = useState<LoanOption[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterLoanType, setFilterLoanType] = useState<string>('all');
-  const [providerType, setProviderType] = useState<'public' | 'private' | 'all'>('all');
-  const [sortBy, setSortBy] = useState<string>('interest-rate');
-  
-  const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [dialogView, setDialogView] = useState<DialogView>('details');
-  const [aiMessage, setAiMessage] = useState('');
-  
-  const form = useForm<ApplicationFormValues>({
-      resolver: zodResolver(applicationFormSchema),
-      defaultValues: {
-          fullName: "",
-          email: "",
-          phone: "",
-          monthlyIncome: '' as unknown as number,
-          dob: undefined,
-      },
-  });
-
-  const dobValue = form.watch('dob');
-  const [day, setDay] = useState(() => dobValue ? String(dobValue.getDate()) : '');
-  const [month, setMonth] = useState(() => dobValue ? String(dobValue.getMonth() + 1) : '');
-  const [year, setYear] = useState(() => dobValue ? String(dobValue.getFullYear()) : '');
-
-  useEffect(() => {
-    const d = parseInt(day, 10);
-    const m = parseInt(month, 10) - 1;
-    const y = parseInt(year, 10);
+    const [loanOptions, setLoanOptions] = useState<LoanOption[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     
-    if (!isNaN(d) && !isNaN(m) && !isNaN(y) && String(year).length === 4) {
-        const date = new Date(y, m, d);
-          if (isValid(date) && date.getFullYear() === y && date.getMonth() === m && date.getDate() === d) {
-            form.setValue('dob', date, { shouldValidate: true });
-        } else {
-            form.setValue('dob', undefined as any, { shouldValidate: true });
-        }
-    } else if (day || month || year) {
-          form.setValue('dob', undefined as any, { shouldValidate: true });
-    }
-  }, [day, month, year, form]);
+    const [selectedLoan, setSelectedLoan] = useState<LoanOption | null>(null);
+    const [isApplyDialogOpen, setIsApplyDialogOpen] = useState(false);
+    const [dialogView, setDialogView] = useState<DialogView>('form');
+    const [aiMessage, setAiMessage] = useState<string>('');
+    const [liveDetails, setLiveDetails] = useState<GetLiveDetailsOutput | null>(null);
+    const [isFetchingLiveDetails, setIsFetchingLiveDetails] = useState(false);
 
-  useEffect(() => {
-    async function fetchLoanOptions() {
-        try {
-            setLoading(true);
-            setError(null);
-            
-            const result = await getLoanOptionsAction({ providerType: providerType });
-            
-            if (result && result.success && result.data) {
-                setAllLoanOptions(result.data.loans || []);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [loanType, setLoanType] = useState('all');
+    const [providerType, setProviderType] = useState<'public' | 'private' | 'all'>('all');
+    const [interestRate, setInterestRate] = useState(40);
+    const [tenure, setTenure] = useState(30);
+    const [loanAmount, setLoanAmount] = useState(10000000);
+
+    const form = useForm<ApplicationFormValues>({
+        resolver: zodResolver(applicationFormSchema),
+        defaultValues: {
+            fullName: "",
+            email: "",
+            phone: "",
+            monthlyIncome: '' as unknown as number,
+            dob: undefined,
+        },
+    });
+
+    const dobValue = form.watch('dob');
+    const [day, setDay] = useState(() => dobValue ? String(dobValue.getDate()) : '');
+    const [month, setMonth] = useState(() => dobValue ? String(dobValue.getMonth() + 1) : '');
+    const [year, setYear] = useState(() => dobValue ? String(dobValue.getFullYear()) : '');
+
+    useEffect(() => {
+        const d = parseInt(day, 10);
+        const m = parseInt(month, 10) - 1;
+        const y = parseInt(year, 10);
+        
+        if (!isNaN(d) && !isNaN(m) && !isNaN(y) && String(year).length === 4) {
+            const date = new Date(y, m, d);
+             if (isValid(date) && date.getFullYear() === y && date.getMonth() === m && date.getDate() === d) {
+                form.setValue('dob', date, { shouldValidate: true });
             } else {
-                const errorMessage = result?.error || 'Failed to fetch loan options.';
-                setError(errorMessage);
-                setAllLoanOptions([]);
+                form.setValue('dob', undefined as any, { shouldValidate: true });
             }
-        } catch (error) {
-            console.error('Error fetching loan options:', error);
-            setError('An unexpected error occurred while fetching loan options.');
-            setAllLoanOptions([]);
-        } finally {
-            setLoading(false);
+        } else if (day || month || year) { // only set to invalid if user has started typing
+             form.setValue('dob', undefined as any, { shouldValidate: true });
         }
-    }
+    }, [day, month, year, form]);
+
+    useEffect(() => {
+        async function fetchLoanOptions() {
+            setIsLoading(true);
+            setError(null);
+            const result = await getLoanOptionsAction({ providerType: providerType, loanType: loanType });
+            if (result.success && result.data) {
+                setLoanOptions(result.data.loans);
+            } else {
+                setError(result.error || 'Failed to fetch loan options.');
+            }
+            setIsLoading(false);
+        }
+        fetchLoanOptions();
+    }, [providerType, loanType]);
+
+    const handleApplyClick = (loan: LoanOption) => {
+        setSelectedLoan(loan);
+        setIsApplyDialogOpen(true);
+        form.reset();
+        setDay('');
+        setMonth('');
+        setYear('');
+        setDialogView('form');
+        setAiMessage('');
+    };
+
+    const handleLiveDetailsClick = async (loan: LoanOption) => {
+        setSelectedLoan(loan);
+        setDialogView('live_details');
+        setIsApplyDialogOpen(true);
+        setIsFetchingLiveDetails(true);
+        setLiveDetails(null);
+
+        const result = await getLiveDetailsAction({
+            productName: t[loan.titleKey as keyof typeof t] as string,
+            provider: t[loan.providerKey as keyof typeof t] as string
+        });
+
+        if (result.success && result.data) {
+            setLiveDetails(result.data);
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Error fetching details',
+                description: result.error || 'Could not fetch live details at this time.'
+            });
+            setIsApplyDialogOpen(false);
+        }
+        setIsFetchingLiveDetails(false);
+    };
+
+    const handleApplicationSubmit = async (values: ApplicationFormValues) => {
+        if (!selectedLoan) return;
+
+        setDialogView('loading');
+
+        const result = await getCreditDecisionAction({
+            application: { ...values, dob: values.dob.toISOString().split('T')[0] },
+            loan: {
+                title: t[selectedLoan.titleKey as keyof typeof t] as string,
+                provider: t[selectedLoan.providerKey as keyof typeof t] as string,
+                interestRate: selectedLoan.interestRate,
+                eligibility: selectedLoan.eligibility,
+            }
+        });
     
-    fetchLoanOptions();
-  }, [providerType]);
+        if (result.success && result.data) {
+            setDialogView(result.data.decision as DialogView);
+            setAiMessage(result.data.reason);
+        } else {
+            setDialogView('ineligible');
+            setAiMessage(result.error || 'An unexpected error occurred during eligibility check.');
+        }
+    };
 
-  const filteredAndSortedLoans = React.useMemo(() => {
-    let filtered = allLoanOptions.filter(loan => {
-        const title = t[loan.titleKey as keyof typeof t] as string || '';
-        const provider = t[loan.providerKey as keyof typeof t] as string || '';
-        return title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-               provider.toLowerCase().includes(searchTerm.toLowerCase());
-    });
-    
-    if (filterLoanType !== 'all') {
-      filtered = filtered.filter(loan => loan.titleKey === filterLoanType);
-    }
+    const handleProceedToBank = () => {
+        setIsApplyDialogOpen(false);
+        toast({
+            title: 'Redirecting to Bank',
+            description: "You will now be redirected to the bank's official website to complete your application.",
+        });
 
-    return filtered.sort((a, b) => {
-      switch (sortBy) {
-        case 'interest-rate':
-            const rateA = parseFloat(a.interestRate.split('%')[0]);
-            const rateB = parseFloat(b.interestRate.split('%')[0]);
-            return rateA - rateB;
-        default:
-          return 0;
-      }
-    });
-  }, [allLoanOptions, filterLoanType, sortBy, searchTerm, t]);
+        if (selectedLoan?.applicationUrl) {
+            window.open(selectedLoan.applicationUrl, '_blank', 'noopener,noreferrer');
+        }
+    };
 
 
-  const handleApplicationSubmit = async (values: ApplicationFormValues) => {
-    if (!selectedLoan) return;
-    setDialogView('loading');
-    
-    // Simulate a brief loading delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // Simulate eligibility based on income
-    if (values.monthlyIncome > 30000) {
-        setDialogView('eligible');
-        setAiMessage('You are likely eligible!');
-    } else {
-        setDialogView('ineligible');
-        setAiMessage('Your income may not meet the minimum requirements.');
-    }
-  };
-  const handleApplyNow = (loan: LoanOption) => {
-    setSelectedLoan(loan);
-    setIsDialogOpen(true);
-    form.reset();
-    setDay('');
-    setMonth('');
-    setYear('');
-    setDialogView('form');
-    setAiMessage('');
-  };
-
-  const handleDetailsClick = (loan: LoanOption) => {
-    setSelectedLoan(loan);
-    setIsDialogOpen(true);
-    setDialogView('details');
-  };
-  
-  const handleProceedToBank = () => {
-    setIsDialogOpen(false);
-    toast({
-        title: 'Redirecting to Bank',
-        description: "You will now be redirected to the bank's official website to complete your application.",
-    });
-
-    if (selectedLoan?.applicationUrl) {
-        window.open(selectedLoan.applicationUrl, '_blank', 'noopener,noreferrer');
-    }
-  };
-  
-  const textToSpeakForLoan = useMemo(() => {
-    if (!selectedLoan) return '';
-    return `
-        Details for ${t[selectedLoan.providerKey as keyof typeof t]}: ${t[selectedLoan.titleKey as keyof typeof t]}.
-        Interest Rate: ${selectedLoan.interestRate}.
-        Maximum Amount: ${selectedLoan.maxAmount}.
-        Tenure: ${selectedLoan.tenure}.
-        Eligibility: ${selectedLoan.eligibility}.
-        Documents Required: ${selectedLoan.documents}.
-    `;
-  }, [selectedLoan, t]);
-
-  if (loading) {
-    return (
-      <div className="container mx-auto p-6">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold mb-2">Bank Loan Offers</h1>
-          <p className="text-muted-foreground">Loading loan offers from various banks...</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Card key={i}>
-              <CardHeader>
-                <Skeleton className="h-6 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-2/3" />
-                  <Skeleton className="h-4 w-1/2" />
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Skeleton className="h-10 w-full" />
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="container mx-auto p-6">
-        <Alert variant="destructive">
-          <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      </div>
-    );
-  }
-
-  return (
-    <div className="container mx-auto p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold mb-2">Bank Loan Offers</h1>
-        <p className="text-muted-foreground">Compare and apply for personal loans from leading banks</p>
-      </div>
-
-       <div className="flex flex-col sm:flex-row gap-4 mb-6">
-        <div className="flex-grow relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input id="search" placeholder="Search by bank or loan type..." className="pl-8" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
-        </div>
-        <div className="flex items-end">
-          <div className="grid w-full items-center gap-1.5">
-            <Label htmlFor="loan-type" className="flex items-center"><Filter className="h-3 w-3 mr-1.5" />Loan Type:</Label>
-            <Select value={filterLoanType} onValueChange={setFilterLoanType}>
-              <SelectTrigger className="w-full sm:w-48" id="loan-type">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Types</SelectItem>
-                <SelectItem value="loanType_personal">Personal Loan</SelectItem>
-                <SelectItem value="loanType_home">Home Loan</SelectItem>
-                <SelectItem value="loanType_vehicle">Vehicle Loan</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-        <div className="flex items-end">
-          <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="provider-type" className="flex items-center"><Filter className="h-3 w-3 mr-1.5" />Provider Type:</Label>
-              <Select value={providerType} onValueChange={(v) => setProviderType(v as any)}>
-                  <SelectTrigger className="w-full sm:w-48" id="provider-type">
-                  <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                  <SelectItem value="all">All Banks</SelectItem>
-                  <SelectItem value="public">Public Sector</SelectItem>
-                  <SelectItem value="private">Private Sector</SelectItem>
-                  </SelectContent>
-              </Select>
-            </div>
-        </div>
-        <div className="flex items-end">
-          <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="sort-by" className="flex items-center"><Filter className="h-3 w-3 mr-1.5" />Sort By:</Label>
-              <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-full sm:w-48" id="sort-by">
-                  <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                  <SelectItem value="interest-rate">Interest Rate</SelectItem>
-                  <SelectItem value="rating">Rating</SelectItem>
-                  <SelectItem value="processing-time">Processing Time</SelectItem>
-                  </SelectContent>
-              </Select>
-            </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredAndSortedLoans.map((loan) => (
-          <Card key={loan.providerKey + loan.titleKey} className="relative hover:shadow-lg transition-shadow flex flex-col">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                   <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
-                  <div>
-                    <CardTitle className="text-lg">{t[loan.providerKey as keyof typeof t]}</CardTitle>
-                    <CardDescription>{t[loan.titleKey as keyof typeof t]}</CardDescription>
-                  </div>
-                </div>
-              </div>
-            </CardHeader>
+    const filteredLoans = useMemo(() => {
+        return loanOptions.filter(loan => {
+            const title = t[loan.titleKey as keyof typeof t] as string;
+            const providerName = t[loan.providerKey as keyof typeof t] as string;
             
-            <CardContent className="space-y-4 flex-grow">
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <div className="flex items-center gap-1 text-muted-foreground">
-                    <Percent className="h-3 w-3" />
-                    Interest Rate
-                  </div>
-                  <div className="font-semibold">
-                    {loan.interestRate}
-                  </div>
-                </div>
-                
-                <div>
-                  <div className="flex items-center gap-1 text-muted-foreground">
-                    <Building2 className="h-3 w-3" />
-                    Loan Amount
-                  </div>
-                  <div className="font-semibold">
-                    {loan.maxAmount}
-                  </div>
-                </div>
-                
-                <div>
-                  <div className="flex items-center gap-1 text-muted-foreground">
-                    <Clock className="h-3 w-3" />
-                    Tenure
-                  </div>
-                  <div className="font-semibold">{loan.tenure}</div>
-                </div>
-                
-                <div>
-                  <div className="text-muted-foreground text-xs">Eligibility</div>
-                  <div className="font-semibold text-xs truncate">{loan.eligibility}</div>
-                </div>
-              </div>
-            </CardContent>
+            const matchesSearch = searchTerm === '' || title.toLowerCase().includes(searchTerm.toLowerCase()) || providerName.toLowerCase().includes(searchTerm.toLowerCase());
             
-            <CardFooter className="flex gap-2">
-                <Button 
-                    onClick={() => handleDetailsClick(loan)}
-                    variant="outline"
-                    className="flex-1"
-                >
-                    {t.loans_details}
-                </Button>
-                <Button 
-                    onClick={() => handleApplyNow(loan)}
-                    className="flex-1"
-                >
-                    <ExternalLink className="h-4 w-4 mr-2" />
-                    {t.loans_applyNow}
-                </Button>
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
+            const getNumericValue = (str: string) => {
+                const cleaned = str.replace(/[^0-9.]/g, '');
+                return parseFloat(cleaned);
+            }
 
-      {filteredAndSortedLoans.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-muted-foreground">No loan offers found matching your criteria.</p>
-        </div>
-      )}
+            const interestRateParts = loan.interestRate.split('-').map(part => getNumericValue(part.trim()));
+            const maxInterest = interestRateParts.length > 1 ? interestRateParts[1] : interestRateParts[0];
+            const matchesInterestRate = interestRate === 40 || maxInterest <= interestRate;
 
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-            {selectedLoan && (
-                <>
-                    {dialogView === 'details' && (
-                        <>
-                            <DialogHeader>
-                                <DialogTitle>{t[selectedLoan.providerKey as keyof typeof t]} - {t[selectedLoan.titleKey as keyof typeof t]}</DialogTitle>
-                                <DialogDescription>{t.loans_detailsDesc}</DialogDescription>
-                            </DialogHeader>
-                            <div className="grid gap-4 py-4 text-sm">
-                                <div className="grid grid-cols-[120px_1fr] items-center gap-4"><Label className="text-right text-muted-foreground">{t.compareLoans_interestRate}</Label><span>{selectedLoan.interestRate}</span></div>
-                                <div className="grid grid-cols-[120px_1fr] items-center gap-4"><Label className="text-right text-muted-foreground">{t.loans_maxTenure}</Label><span>{selectedLoan.tenure}</span></div>
-                                <div className="grid grid-cols-[120px_1fr] items-center gap-4"><Label className="text-right text-muted-foreground">{t.compareLoans_maxAmount}</Label><span>{selectedLoan.maxAmount}</span></div>
-                                <div className="grid grid-cols-[120px_1fr] items-start gap-4"><Label className="text-right text-muted-foreground">{t.compareLoans_eligibility}</Label><span className="break-words">{selectedLoan.eligibility}</span></div>
-                                <div className="grid grid-cols-[120px_1fr] items-start gap-4"><Label className="text-right text-muted-foreground">{t.compareLoans_documents}</Label><span className="break-words">{selectedLoan.documents}</span></div>
-                            </div>
-                            <DialogFooter className='sm:justify-between gap-2 items-center'>
-                                <TextToSpeechButton textToSpeak={textToSpeakForLoan} />
-                                <div className='flex gap-2'>
-                                    <Button type="button" variant="secondary" onClick={() => setIsDialogOpen(false)}>{t.close}</Button>
-                                    <Button onClick={() => setDialogView('form')}>{t.loans_proceedToApply}</Button>
+            const maxTenureYears = getNumericValue(loan.tenure);
+            const matchesTenure = tenure === 30 || maxTenureYears <= tenure;
+
+            const maxLoanAmount = getNumericValue(loan.maxAmount) * (loan.maxAmount.toLowerCase().includes('crore') || loan.maxAmount.toLowerCase().includes('cr') ? 10000000 : (loan.maxAmount.toLowerCase().includes('lakh') ? 100000 : 1));
+            const matchesLoanAmount = loanAmount === 10000000 || maxLoanAmount >= loanAmount;
+
+            return matchesSearch && matchesInterestRate && matchesTenure && matchesLoanAmount;
+        });
+    }, [loanOptions, searchTerm, interestRate, tenure, loanAmount, t]);
+
+
+    return (
+        <div className="flex flex-col gap-6">
+            <div className="space-y-1">
+                <h1 className="text-3xl font-bold font-headline">{t.compareLoans_title}</h1>
+                <p className="text-muted-foreground">
+                    {t.compareLoans_description}
+                </p>
+            </div>
+
+            <div className="relative">
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input type="search" placeholder={t.compareLoans_searchPlaceholder} className="pl-8 sm:w-full" onChange={(e) => setSearchTerm(e.target.value)} />
+            </div>
+
+            <div>
+                <h2 className="text-xl font-bold font-headline mb-4">{t.compareLoans_filterOptions}</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid gap-2">
+                        <Label htmlFor="loan-type">{t.compareLoans_loanType}</Label>
+                        <Select onValueChange={setLoanType} defaultValue="all">
+                            <SelectTrigger id="loan-type">
+                                <SelectValue placeholder={t.compareLoans_selectLoanType} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">{t.compareLoans_allLoanTypes}</SelectItem>
+                                <SelectItem value="loanType_gold">{t.loanType_gold}</SelectItem>
+                                <SelectItem value="loanType_home">{t.loanType_home}</SelectItem>
+                                <SelectItem value="loanType_education">{t.loanType_education}</SelectItem>
+                                <SelectItem value="loanType_personal">{t.loanType_personal}</SelectItem>
+                                <SelectItem value="loanType_business">{t.loanType_business}</SelectItem>
+                                <SelectItem value="loanType_vehicle">{t.loanType_vehicle}</SelectItem>
+                                <SelectItem value="loanType_agriculture">{t.loanType_agriculture}</SelectItem>
+                                <SelectItem value="loanType_loanAgainstProperty">{t.loanType_loanAgainstProperty}</SelectItem>
+                                <SelectItem value="loanType_microfinance">{t.loanType_microfinance}</SelectItem>
+                                <SelectItem value="loanType_consumerDurables">{t.loanType_consumerDurables}</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+
+                    <div className="grid gap-2">
+                        <Label htmlFor="provider">{t.compareLoans_provider}</Label>
+                        <Select onValueChange={(value) => setProviderType(value as any)} defaultValue="all">
+                            <SelectTrigger id="provider">
+                                <SelectValue placeholder={t.compareLoans_selectProvider} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">{t.compareLoans_allProviders}</SelectItem>
+                                <SelectItem value="public">Public Sector Banks</SelectItem>
+                                <SelectItem value="private">Private Sector Banks</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+
+                    <div className="grid gap-4 col-span-1 md:col-span-2 lg:col-span-3 lg:col-start-1">
+                        <div className="grid gap-2">
+                            <Label>{t.compareLoans_maxInterestRate}: {interestRate === 40 ? t.all : `${interestRate}%`}</Label>
+                            <Slider defaultValue={[interestRate]} max={40} step={1} onValueChange={(value) => setInterestRate(value[0])} />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label>{t.compareLoans_maxTenure}: {tenure === 30 ? t.all : `${tenure} ${t.compareLoans_years}`}</Label>
+                            <Slider defaultValue={[tenure]} max={30} step={1} onValueChange={(value) => setTenure(value[0])} />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label>{t.compareLoans_maxLoanAmount}: {loanAmount === 10000000 ? t.all : `₹${loanAmount.toLocaleString()}`}</Label>
+                            <Slider defaultValue={[loanAmount]} min={100000} max={10000000} step={100000} onValueChange={(value) => setLoanAmount(value[0])} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 className="text-xl font-bold font-headline mb-4">{t.compareLoans_loanOptions}</h2>
+                 <Alert className="mb-4">
+                    <Info className="h-4 w-4" />
+                    <AlertTitle>Disclaimer</AlertTitle>
+                    <AlertDescription>
+                       {t.compareLoans_dataSourceDisclaimer}
+                    </AlertDescription>
+                </Alert>
+                <div className="grid gap-6 md:grid-cols-1">
+                    {isLoading ? (
+                         Array.from({ length: 3 }).map((_, index) => (
+                            <Card key={index} className="flex flex-col md:flex-row items-stretch">
+                                <div className="md:w-1/3 p-6 flex items-center justify-center">
+                                     <Skeleton className="w-full h-[200px] rounded-md" />
                                 </div>
-                            </DialogFooter>
-                        </>
+                                <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
+                                    <div>
+                                        <Skeleton className="h-6 w-3/4 mb-4" />
+                                        <div className="space-y-2">
+                                            <Skeleton className="h-4 w-1/2" />
+                                            <Skeleton className="h-4 w-1/2" />
+                                            <Skeleton className="h-4 w-1/2" />
+                                        </div>
+                                        <Skeleton className="h-10 w-full mt-4" />
+                                         <Skeleton className="h-10 w-full mt-2" />
+                                    </div>
+                                    <CardFooter className="p-0">
+                                         <Skeleton className="h-10 w-24" />
+                                    </CardFooter>
+                                </CardContent>
+                            </Card>
+                        ))
+                    ) : error ? (
+                        <Card>
+                           <CardContent className="p-6 text-center text-destructive">
+                                <p>{error}</p>
+                            </CardContent>
+                        </Card>
+                    ) : filteredLoans.length > 0 ? filteredLoans.map((loan, index) => (
+                        <Card key={index} className="flex flex-col md:flex-row items-stretch overflow-hidden">
+                            <div className="md:w-1/3 p-6 flex items-center justify-center bg-muted/30">
+                                <div className="relative aspect-square w-full max-w-[250px]">
+                                    <Image src={loan.image} alt={t[loan.titleKey as keyof typeof t] as string} fill style={{objectFit: 'cover'}} className="rounded-md" data-ai-hint={loan.hint} />
+                                </div>
+                            </div>
+                            <CardContent className="p-6 flex-grow flex flex-col justify-between gap-4">
+                                <div>
+                                    <div className="flex justify-between items-start gap-4">
+                                        <CardTitle className="text-lg flex-grow pr-2">{t[loan.titleKey as keyof typeof t]} {t.compareLoans_by} {t[loan.providerKey as keyof typeof t]}</CardTitle>
+                                        <div className='flex items-center'>
+                                            <BankLogo bankKey={loan.providerKey} bankName={t[loan.providerKey as keyof typeof t] as string} />
+                                        </div>
+                                    </div>
+                                    <div className="text-sm text-muted-foreground mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+                                       <span>{t.compareLoans_interestRate}:</span> <strong>{loan.interestRate}</strong>
+                                       <span>{t.compareLoans_maxAmount}:</span> <strong>{loan.maxAmount}</strong>
+                                       <span>{t.compareLoans_tenure}:</span> <strong>{loan.tenure}</strong>
+                                    </div>
+                                    <CardDescription className="mt-4">
+                                        <strong className='text-card-foreground'>{t.compareLoans_eligibility}:</strong> {loan.eligibility}
+                                     </CardDescription>
+                                     <CardDescription className="mt-2">
+                                        <strong className='text-card-foreground'>{t.compareLoans_documents}:</strong> {loan.documents}
+                                     </CardDescription>
+                                </div>
+                                <CardFooter className="p-0">
+                                    <div className="flex items-center gap-2">
+                                        <Button onClick={() => handleApplyClick(loan)}>{t.compareLoans_applyNow}</Button>
+                                        <Button variant="outline" asChild>
+                                            <a href={loan.applicationUrl} target="_blank" rel="noopener noreferrer">{t.loans_details} <ExternalLink className='ml-2 h-4 w-4'/></a>
+                                        </Button>
+                                        <Button variant="secondary" onClick={() => handleLiveDetailsClick(loan)}><Sparkles className="mr-2 h-4 w-4" /> Get Live Details</Button>
+                                    </div>
+                                </CardFooter>
+                            </CardContent>
+                        </Card>
+                    )) : (
+                        <Card>
+                            <CardContent className="p-6 text-center">
+                                <p>{t.compareLoans_noLoansFound}</p>
+                            </CardContent>
+                        </Card>
                     )}
+                </div>
+            </div>
+
+            <Dialog open={isApplyDialogOpen} onOpenChange={setIsApplyDialogOpen}>
+                <DialogContent className="sm:max-w-lg">
+                    <DialogHeader>
+                        <DialogTitle>
+                             {dialogView === 'live_details' 
+                                ? `Live Details for ${selectedLoan ? t[selectedLoan.titleKey as keyof typeof t] : ''}` 
+                                : `Apply for ${selectedLoan ? t[selectedLoan.titleKey as keyof typeof t] : ''}`}
+                        </DialogTitle>
+                        <DialogDescription>
+                            {dialogView === 'live_details' 
+                                ? "AI-powered live details from the web. Information may not be 100% accurate."
+                                : "This form is a simulation to check your eligibility. After submitting, you will be redirected to the bank's official website."}
+                        </DialogDescription>
+                    </DialogHeader>
 
                     {dialogView === 'form' && (
-                       <>
-                        <DialogHeader>
-                            <DialogTitle>Apply for {t[selectedLoan.titleKey as keyof typeof t]}</DialogTitle>
-                            <DialogDescription>This form is a simulation to check your eligibility. After submitting, you will be redirected to the bank's official website.</DialogDescription>
-                        </DialogHeader>
                         <Form {...form}>
                             <form onSubmit={form.handleSubmit(handleApplicationSubmit)} className="space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <FormField control={form.control} name="fullName" render={({ field }) => (<FormItem><FormLabel>Full Name</FormLabel><FormControl><Input placeholder="Enter your full name" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                                    <FormField control={form.control} name="email" render={({ field }) => (<FormItem><FormLabel>Email Address</FormLabel><FormControl><Input type="email" placeholder="Enter your email" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                                    <FormField control={form.control} name="phone" render={({ field }) => (<FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input type="tel" placeholder="Enter your phone number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                                    <FormField control={form.control} name="dob" render={({ field }) => (<FormItem><FormLabel>Date of Birth</FormLabel><FormControl><DobInput day={day} setDay={setDay} month={month} setMonth={setMonth} year={year} setYear={setYear} /></FormControl><FormMessage /></FormItem>)} />
-                                    <FormField control={form.control} name="employmentType" render={({ field }) => (<FormItem className="md:col-span-2"><FormLabel>Employment Type</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select employment type" /></SelectTrigger></FormControl><SelectContent><SelectItem value="salaried">Salaried</SelectItem><SelectItem value="self_employed">Self-Employed</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
-                                    <FormField control={form.control} name="monthlyIncome" render={({ field }) => (<FormItem className="md:col-span-2"><FormLabel>Monthly Income (₹)</FormLabel><FormControl><Input type="number" placeholder="Enter your monthly income" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                                    <FormField control={form.control} name="fullName" render={({ field }) => ( <FormItem> <FormLabel>Full Name</FormLabel> <FormControl> <Input placeholder="Enter your full name" {...field} /> </FormControl> <FormMessage /> </FormItem> )} />
+                                    <FormField control={form.control} name="email" render={({ field }) => ( <FormItem> <FormLabel>Email Address</FormLabel> <FormControl> <Input type="email" placeholder="Enter your email" {...field} /> </FormControl> <FormMessage /> </FormItem> )} />
+                                    <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem> <FormLabel>Phone Number</FormLabel> <FormControl> <Input type="tel" placeholder="Enter your phone number" {...field} /> </FormControl> <FormMessage /> </FormItem> )} />
+                                    <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem> <FormLabel>Date of Birth</FormLabel> <FormControl> <DobInput day={day} setDay={setDay} month={month} setMonth={setMonth} year={year} setYear={setYear} /> </FormControl> <FormMessage /> </FormItem> )} />
+                                    <FormField control={form.control} name="employmentType" render={({ field }) => ( <FormItem className="md:col-span-2"> <FormLabel>Employment Type</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl> <SelectTrigger> <SelectValue placeholder="Select employment type" /> </SelectTrigger> </FormControl> <SelectContent> <SelectItem value="salaried">Salaried</SelectItem> <SelectItem value="self_employed">Self-Employed</SelectItem> </SelectContent> </Select> <FormMessage /> </FormItem> )} />
+                                    <FormField control={form.control} name="monthlyIncome" render={({ field }) => ( <FormItem className="md:col-span-2"> <FormLabel>Monthly Income (₹)</FormLabel> <FormControl> <Input type="number" placeholder="Enter your monthly income" {...field} /> </FormControl> <FormMessage /> </FormItem> )} />
                                 </div>
                                 <DialogFooter>
-                                    <Button type="button" variant="ghost" onClick={() => setDialogView('details')}>Back</Button>
-                                    <Button type="submit">Check Eligibility</Button>
+                                    <Button type="button" variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
+                                    <Button type="submit">Check Eligibility & Proceed</Button>
                                 </DialogFooter>
                             </form>
                         </Form>
-                       </>
                     )}
 
                     {dialogView === 'loading' && (
-                        <div className="flex flex-col items-center justify-center space-y-4 p-8 min-h-[300px]">
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8">
                             <Loader2 className="h-12 w-12 animate-spin text-primary" />
                             <p className="text-lg font-medium">Checking your eligibility...</p>
                         </div>
                     )}
+                    
+                    {dialogView === 'live_details' && (
+                         <div className="flex flex-col items-center justify-center space-y-4 p-8">
+                            {isFetchingLiveDetails ? (
+                                <>
+                                    <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                                    <p className="text-lg font-medium">Fetching live details from Google...</p>
+                                </>
+                            ) : liveDetails ? (
+                                <div className='text-left w-full space-y-4'>
+                                    <p className="text-sm text-muted-foreground whitespace-pre-wrap">{liveDetails.summary}</p>
+                                    {liveDetails.interestRate && <p><strong>Interest Rate:</strong> {liveDetails.interestRate}</p>}
+                                    {liveDetails.eligibility && <p><strong>Eligibility:</strong> {liveDetails.eligibility}</p>}
+                                    {liveDetails.documents && <p><strong>Documents:</strong> {liveDetails.documents}</p>}
+                                    {liveDetails.source && <Button asChild variant="link" className='p-0'><a href={liveDetails.source} target="_blank" rel="noopener noreferrer">Visit Source <ExternalLink className='ml-2 h-4 w-4'/></a></Button>}
+                                     <DialogFooter className="w-full !justify-end pt-4">
+                                        <Button onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
+                                    </DialogFooter>
+                                </div>
+                            ) : (
+                                 <p>Could not fetch details.</p>
+                            )}
+                         </div>
+                    )}
+
 
                     {dialogView === 'eligible' && (
-                        <div className="flex flex-col items-center justify-center space-y-4 p-8 min-h-[300px] text-center">
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
                             <CheckCircle2 className="h-16 w-16 text-green-500" />
                             <h3 className="text-2xl font-bold">Congratulations!</h3>
-                            <p className="text-muted-foreground">{aiMessage || `You are likely eligible for the ${t[selectedLoan.titleKey as keyof typeof t]}.`}</p>
-                            <DialogFooter className="w-full flex-row !justify-center pt-4"><Button onClick={handleProceedToBank}>Proceed to Bank</Button></DialogFooter>
+                            <p className="text-muted-foreground">
+                                {aiMessage || `You are likely eligible for the ${selectedLoan ? t[selectedLoan.titleKey as keyof typeof t] : ''}. You can now proceed to the bank's website to complete your application.`}
+                            </p>
+                            <DialogFooter className="w-full flex-row !justify-center pt-4">
+                                <Button onClick={handleProceedToBank}>Proceed to Bank</Button>
+                            </DialogFooter>
                         </div>
                     )}
                     
                     {dialogView === 'ineligible' && (
-                        <div className="flex flex-col items-center justify-center space-y-4 p-8 min-h-[300px] text-center">
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
                             <XCircle className="h-16 w-16 text-destructive" />
                             <h3 className="text-2xl font-bold">Eligibility Check</h3>
-                             <p className="text-muted-foreground">{aiMessage || "Based on the information provided, you may not meet the eligibility criteria for this loan."}</p>
+                             <p className="text-muted-foreground">
+                                {aiMessage || "Based on the information provided, you may not meet the eligibility criteria for this loan. You can still visit the bank's website for more details."}
+                            </p>
                             <DialogFooter className="w-full flex-row !justify-center pt-4 gap-4">
-                                <Button variant="secondary" onClick={() => setIsDialogOpen(false)}>{t.close}</Button>
+                                 <Button variant="secondary" onClick={() => setIsApplyDialogOpen(false)}>{t.close}</Button>
                                 <Button onClick={handleProceedToBank}>Visit Bank's Website</Button>
                             </DialogFooter>
                         </div>
                     )}
 
                     {dialogView === 'needs_review' && (
-                        <div className="flex flex-col items-center justify-center space-y-4 p-8 min-h-[300px] text-center">
+                        <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
                             <FileQuestion className="h-16 w-16 text-amber-500" />
                             <h3 className="text-2xl font-bold">Application Needs Review</h3>
-                             <p className="text-muted-foreground">{aiMessage || "Your application requires further review. You can proceed to the bank's website to provide additional details."}</p>
-                            <DialogFooter className="w-full flex-row !justify-center pt-4"><Button onClick={handleProceedToBank}>Proceed to Bank</Button></DialogFooter>
+                             <p className="text-muted-foreground">
+                                {aiMessage || "Your application requires further review. You can proceed to the bank's website to provide additional details and complete your application."}
+                            </p>
+                            <DialogFooter className="w-full flex-row !justify-center pt-4">
+                                <Button onClick={handleProceedToBank}>Proceed to Bank</Button>
+                            </DialogFooter>
                         </div>
                     )}
-                </>
-            )}
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
+
+
+                </DialogContent>
+            </Dialog>
+        </div>
+    );
 }
+
+    
+
+    
+
