@@ -12,7 +12,7 @@ import Image from 'next/image';
 import { Search, ExternalLink, CalendarIcon, Loader2, CheckCircle2, XCircle, FileQuestion, Sparkles } from 'lucide-react';
 import { LanguageContext } from '@/context/language-context';
 import { translations } from '@/lib/translations';
-import { getLoanOptionsAction, getCreditDecisionAction, getLiveDetailsAction } from '@/lib/actions';
+import { getLoanOptionsAction, getCreditScoreAction } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Info } from 'lucide-react';
