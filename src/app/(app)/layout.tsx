@@ -114,11 +114,9 @@ function AppLayoutContent({ children }: PropsWithChildren) {
 }
 
 export default function AppLayout({ children }: PropsWithChildren) {
-  return (
-        <AuthProvider>
-            <LanguageProvider>
-                <AppLayoutContent>{children}</AppLayoutContent>
-            </LanguageProvider>
-        </AuthProvider>
+    return (
+        <LanguageProvider>
+            <AppLayoutContent>{children}</AppLayoutContent>
+        </LanguageProvider>
   );
 }

@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/sidebar';
 import {
   Home,
-  HandCoins,
   Presentation,
   GraduationCap,
   Settings,
@@ -24,8 +23,7 @@ import {
   Sparkles,
   Languages,
   Award,
-  Star,
-  User,
+  KanbanSquare,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -40,11 +38,11 @@ export const MainSidebar = memo(function MainSidebar() {
   
   const menuItems = [
     { href: '/dashboard', label: t.sidebar_dashboard, icon: Home },
-    { href: '/loans', label: t.sidebar_loanAggregation, icon: HandCoins },
     { href: '/compare-loans', label: t.sidebar_compareLoans, icon: GitCompareArrows },
     { href: '/manage-loans', label: t.sidebar_manageLoans, icon: Wallet },
     { href: '/schemes', label: t.sidebar_governmentSchemes, icon: Presentation },
     { href: '/credit-score', label: t.sidebar_creditScore, icon: LineChart },
+    { href: '/financial-goals', label: 'Financial Goals', icon: KanbanSquare },
     { href: '/learn', label: t.sidebar_learn, icon: GraduationCap },
     { href: '/ai-assistant', label: t.sidebar_aiAssistant, icon: Sparkles },
   ];

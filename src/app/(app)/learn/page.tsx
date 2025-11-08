@@ -1,12 +1,13 @@
+
 'use client';
 
 import { useContext, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Loader2, Volume2 } from "lucide-react"
+import { DollarSign, FileText, Percent, ShieldCheck, History, CreditCard, Home, Briefcase, GraduationCap, PiggyBank, LineChart, Calendar, Loader2, Leaf, HeartHand, Gauge, ArrowRight } from "lucide-react"
 import { LanguageContext, Language } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import { Button } from '@/components/ui/button';
-import { getAssistantResponseAction, textToSpeechAction } from '@/lib/actions';
+import { getAssistantResponseAction } from '@/lib/actions';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +15,8 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog"
+import { TextToSpeechButton } from '@/components/ui/text-to-speech-button';
+import { ArticleCard, type Article } from '@/components/article-card';
 
 interface LearnItem {
     title: string;
@@ -35,15 +38,12 @@ export default function LearnPage() {
     const [selectedTopic, setSelectedTopic] = useState<LearnItem | null>(null);
     const [detailedExplanation, setDetailedExplanation] = useState<string>('');
     const [isLoadingExplanation, setIsLoadingExplanation] = useState(false);
-    const [audioDataUri, setAudioDataUri] = useState<string | null>(null);
-    const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
     
     const handleCardClick = async (item: LearnItem) => {
         setSelectedTopic(item);
         setIsDialogOpen(true);
         setIsLoadingExplanation(true);
         setDetailedExplanation('');
-        setAudioDataUri(null);
 
         const languageName = languageMap[language];
         const prompt = `Explain the concept of "${item.title}" in simple terms for someone new to finance. The current description is: "${item.description}". Elaborate on this. Please respond in ${languageName}.`;
@@ -56,17 +56,27 @@ export default function LearnPage() {
         }
         setIsLoadingExplanation(false);
     };
-
-    const handleListenClick = async () => {
-        if (!detailedExplanation) return;
-        setIsGeneratingAudio(true);
-        setAudioDataUri(null);
-        const result = await textToSpeechAction({ text: detailedExplanation });
-        if (result.success && result.data?.audioDataUri) {
-            setAudioDataUri(result.data.audioDataUri);
+    
+    const articles: Article[] = [
+        {
+            title: 'How to Reduce Your EMI Burden',
+            description: 'Practical strategies for managing multiple loans and reducing your monthly EMI burden.',
+            updated: '12 Oct 2023',
+            href: '#'
+        },
+        {
+            title: 'Government Schemes You Might Qualify For',
+            description: 'List of government financial assistance programs for students, farmers, and small businesses.',
+            updated: '5 Oct 2023',
+            href: '#'
+        },
+        {
+            title: 'Difference Between Gold Loan and Personal Loan',
+            description: 'Detailed comparison to help you choose the right loan type for your needs.',
+            updated: '28 Sep 2023',
+            href: '#'
         }
-        setIsGeneratingAudio(false);
-    };
+    ];
 
 
     const understandingLoans = [
@@ -141,6 +151,24 @@ export default function LearnPage() {
         }
     ];
 
+    const sustainableFinance = [
+        {
+            title: t.learn_greenLoans,
+            description: t.learn_greenLoansDesc,
+            icon: <Leaf className="size-6" />
+        },
+        {
+            title: t.learn_impactInvesting,
+            description: t.learn_impactInvestingDesc,
+            icon: <HeartHand className="size-6" />
+        },
+        {
+            title: t.learn_esgScores,
+            description: t.learn_esgScoresDesc,
+            icon: <Gauge className="size-6" />
+        }
+    ];
+
     const renderCard = (item: LearnItem, index: number) => (
         <Card key={index} className="flex flex-col cursor-pointer hover:shadow-lg transition-shadow" onClick={() => handleCardClick(item)}>
             <CardHeader>
@@ -154,10 +182,19 @@ export default function LearnPage() {
     );
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-8">
             <div className="space-y-1">
                 <h1 className="text-3xl font-bold font-headline">{t.learn_title}</h1>
                 <p className="text-muted-foreground">{t.learn_description}</p>
+            </div>
+            
+            <div>
+                <h2 className="text-2xl font-bold font-headline mb-4">Articles</h2>
+                <div className="space-y-4">
+                    {articles.map((article, index) => (
+                        <ArticleCard key={index} article={article} />
+                    ))}
+                </div>
             </div>
 
             <div>
@@ -188,6 +225,13 @@ export default function LearnPage() {
                 </div>
             </div>
 
+             <div>
+                <h2 className="text-2xl font-bold font-headline mb-4">{t.learn_sustainableFinance}</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {sustainableFinance.map(renderCard)}
+                </div>
+            </div>
+
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogContent className="sm:max-w-[600px]">
                     <DialogHeader>
@@ -207,21 +251,10 @@ export default function LearnPage() {
                             </p>
                         )}
                     </div>
-                    <DialogFooter className='sm:justify-between gap-2'>
-                        <div>
-                             {!isLoadingExplanation && detailedExplanation && (
-                                <Button onClick={handleListenClick} variant="outline" disabled={isGeneratingAudio}>
-                                    {isGeneratingAudio ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Volume2 className="mr-2 h-4 w-4" />}
-                                    {isGeneratingAudio ? t.loading : t.listen}
-                                </Button>
-                            )}
-                             {audioDataUri && (
-                                <audio controls autoPlay className="mt-2 w-full">
-                                    <source src={audioDataUri} type="audio/wav" />
-                                    Your browser does not support the audio element.
-                                </audio>
-                            )}
-                        </div>
+                    <DialogFooter className='sm:justify-between gap-2 items-center'>
+                         {!isLoadingExplanation && detailedExplanation ? (
+                                <TextToSpeechButton textToSpeak={detailedExplanation} />
+                            ) : <div />}
                         <Button onClick={() => setIsDialogOpen(false)}>{t.close}</Button>
                     </DialogFooter>
                 </DialogContent>

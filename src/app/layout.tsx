@@ -22,6 +22,9 @@ export default function RootLayout({ children }: PropsWithChildren) {
       <head>
         <title>SULA Sahayak</title>
         <meta name="description" content="Your personal guide to financial wellness." />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#F2F4F4" />
+        <link rel="apple-touch-icon" href="/icon-192x192.png" />
       </head>
       <body className={cn('antialiased', ptSans.variable)}>
         <AuthProvider>
