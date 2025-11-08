@@ -243,25 +243,19 @@ export default function LoansPage() {
   const handleApplicationSubmit = async (values: ApplicationFormValues) => {
     if (!selectedLoan) return;
     setDialogView('loading');
-    const result = await getCreditDecisionAction({
-        application: { ...values, dob: values.dob.toISOString().split('T')[0] },
-        loan: {
-            title: t[selectedLoan.titleKey as keyof typeof t] as string,
-            provider: t[selectedLoan.providerKey as keyof typeof t] as string,
-            interestRate: selectedLoan.interestRate,
-            eligibility: selectedLoan.eligibility,
-        }
-    });
-
-    if (result.success && result.data) {
-        setDialogView(result.data.decision as DialogView);
-        setAiMessage(result.data.reason);
+    
+    // Simulate a brief loading delay
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    // Simulate eligibility based on income
+    if (values.monthlyIncome > 30000) {
+        setDialogView('eligible');
+        setAiMessage('You are likely eligible!');
     } else {
         setDialogView('ineligible');
-        setAiMessage(result.error || 'An unexpected error occurred during eligibility check.');
+        setAiMessage('Your income may not meet the minimum requirements.');
     }
   };
-
   const handleApplyNow = (loan: LoanOption) => {
     setSelectedLoan(loan);
     setIsDialogOpen(true);
