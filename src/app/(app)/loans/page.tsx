@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AlertCircle, Building2, Percent, Clock, CheckCircle2, ExternalLink, Filter, Search } from 'lucide-react';
+import { AlertCircle, Building2, Percent, Clock, CheckCircle2, ExternalLink, Filter, Search, History } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
   Dialog,
@@ -35,6 +35,10 @@ import { TextToSpeechButton } from '@/components/ui/text-to-speech-button';
 import { translations } from '@/lib/translations';
 import { useContext } from 'react';
 import { LanguageContext } from '@/context/language-context';
+import { Badge } from '@/components/ui/badge';
+
+// Firestore imports
+import { addLoanApplication, getUserLoanApplications, updateLoanApplication } from '@/lib/firestore';
 
 interface LoanOption {
     titleKey: string;
@@ -50,6 +54,18 @@ interface LoanOption {
     locationKey: string;
 }
 
+interface LoanApplication {
+    id: string;
+    loanType: string;
+    provider: string;
+    status: 'eligible' | 'ineligible' | 'pending' | 'applied';
+    amount?: number;
+    interestRate: string;
+    applicationData: any;
+    createdAt: any;
+    updatedAt: any;
+}
+
 const applicationFormSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
@@ -60,7 +76,7 @@ const applicationFormSchema = z.object({
 });
 
 type ApplicationFormValues = z.infer<typeof applicationFormSchema>;
-type DialogView = 'details' | 'form' | 'loading' | 'eligible' | 'ineligible' | 'needs_review';
+type DialogView = 'details' | 'form' | 'loading' | 'eligible' | 'ineligible' | 'needs_review' | 'applications';
 
 const bankLogos: { [key: string]: string } = {
     provider_sbi: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/SBI-logo.svg',
@@ -145,6 +161,10 @@ export default function LoansPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
+  // Firestore state
+  const [myApplications, setMyApplications] = useState<LoanApplication[]>([]);
+  const [loadingApplications, setLoadingApplications] = useState(false);
+  
   const [searchTerm, setSearchTerm] = useState('');
   const [filterLoanType, setFilterLoanType] = useState<string>('all');
   const [providerType, setProviderType] = useState<'public' | 'private' | 'all'>('all');
@@ -188,6 +208,7 @@ export default function LoansPage() {
     }
   }, [day, month, year, form]);
 
+  // Load loan options
   useEffect(() => {
     async function fetchLoanOptions() {
         try {
@@ -214,6 +235,28 @@ export default function LoansPage() {
     
     fetchLoanOptions();
   }, [providerType]);
+
+  // Load user's loan applications from Firestore
+  useEffect(() => {
+    loadMyApplications();
+  }, []);
+
+  async function loadMyApplications() {
+    try {
+      setLoadingApplications(true);
+      // TODO: Replace 'user123' with actual authenticated user ID
+      const userId = 'user123';
+      const result = await getUserLoanApplications(userId);
+      
+      if (result.success && result.applications) {
+        setMyApplications(result.applications);
+      }
+    } catch (error) {
+      console.error('Error loading applications:', error);
+    } finally {
+      setLoadingApplications(false);
+    }
+  }
 
   const filteredAndSortedLoans = React.useMemo(() => {
     let filtered = allLoanOptions.filter(loan => {
@@ -247,15 +290,58 @@ export default function LoansPage() {
     // Simulate a brief loading delay
     await new Promise(resolve => setTimeout(resolve, 1500));
     
-    // Simulate eligibility based on income
+    // Determine eligibility based on income
+    let status: 'eligible' | 'ineligible' | 'pending' = 'pending';
+    let message = '';
+    
     if (values.monthlyIncome > 30000) {
+        status = 'eligible';
+        message = 'You are likely eligible!';
         setDialogView('eligible');
-        setAiMessage('You are likely eligible!');
     } else {
+        status = 'ineligible';
+        message = 'Your income may not meet the minimum requirements.';
         setDialogView('ineligible');
-        setAiMessage('Your income may not meet the minimum requirements.');
+    }
+    
+    setAiMessage(message);
+
+    // Save application to Firestore
+    try {
+      // TODO: Replace 'user123' with actual authenticated user ID
+      const userId = 'user123';
+      
+      const applicationData = {
+        loanType: selectedLoan.titleKey,
+        provider: selectedLoan.providerKey,
+        status: status,
+        interestRate: selectedLoan.interestRate,
+        maxAmount: selectedLoan.maxAmount,
+        tenure: selectedLoan.tenure,
+        applicationData: values,
+      };
+
+      const result = await addLoanApplication(userId, applicationData);
+      
+      if (result.success) {
+        // Reload applications
+        await loadMyApplications();
+        
+        toast({
+          title: 'Application Saved',
+          description: 'Your loan application has been saved successfully.',
+        });
+      }
+    } catch (error) {
+      console.error('Error saving application:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to save your application. Please try again.',
+        variant: 'destructive',
+      });
     }
   };
+
   const handleApplyNow = (loan: LoanOption) => {
     setSelectedLoan(loan);
     setIsDialogOpen(true);
@@ -272,8 +358,31 @@ export default function LoansPage() {
     setIsDialogOpen(true);
     setDialogView('details');
   };
+
+  const handleViewApplications = () => {
+    setSelectedLoan(null);
+    setIsDialogOpen(true);
+    setDialogView('applications');
+  };
   
-  const handleProceedToBank = () => {
+  const handleProceedToBank = async () => {
+    // Update application status to 'applied'
+    if (selectedLoan) {
+      try {
+        const userId = 'user123'; // TODO: Replace with actual user ID
+        const app = myApplications.find(
+          a => a.loanType === selectedLoan.titleKey && a.provider === selectedLoan.providerKey
+        );
+        
+        if (app) {
+          await updateLoanApplication(app.id, { status: 'applied' });
+          await loadMyApplications();
+        }
+      } catch (error) {
+        console.error('Error updating application:', error);
+      }
+    }
+
     setIsDialogOpen(false);
     toast({
         title: 'Redirecting to Bank',
@@ -341,9 +450,22 @@ export default function LoansPage() {
 
   return (
     <div className="container mx-auto p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold mb-2">Bank Loan Offers</h1>
-        <p className="text-muted-foreground">Compare and apply for personal loans from leading banks</p>
+      <div className="mb-6 flex justify-between items-start">
+        <div>
+          <h1 className="text-3xl font-bold mb-2">Bank Loan Offers</h1>
+          <p className="text-muted-foreground">Compare and apply for personal loans from leading banks</p>
+        </div>
+        <Button 
+          variant="outline" 
+          onClick={handleViewApplications}
+          className="flex items-center gap-2"
+        >
+          <History className="h-4 w-4" />
+          My Applications
+          {myApplications.length > 0 && (
+            <Badge variant="secondary">{myApplications.length}</Badge>
+          )}
+        </Button>
       </div>
 
        <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -478,7 +600,55 @@ export default function LoansPage() {
       )}
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
+            {dialogView === 'applications' && (
+              <>
+                <DialogHeader>
+                  <DialogTitle>My Loan Applications</DialogTitle>
+                  <DialogDescription>View all your saved loan applications</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                  {loadingApplications ? (
+                    <div className="text-center py-8">
+                      <Loader2 className="h-8 w-8 animate-spin mx-auto text-muted-foreground" />
+                    </div>
+                  ) : myApplications.length === 0 ? (
+                    <div className="text-center py-8 text-muted-foreground">
+                      <p>No applications yet</p>
+                      <p className="text-sm mt-2">Apply for a loan to see it here</p>
+                    </div>
+                  ) : (
+                    myApplications.map((app) => (
+                      <Card key={app.id} className="p-4">
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <h4 className="font-semibold">{t[app.provider as keyof typeof t]}</h4>
+                            <p className="text-sm text-muted-foreground">{t[app.loanType as keyof typeof t]}</p>
+                          </div>
+                          <Badge variant={
+                            app.status === 'eligible' ? 'default' :
+                            app.status === 'applied' ? 'secondary' :
+                            app.status === 'ineligible' ? 'destructive' : 'outline'
+                          }>
+                            {app.status}
+                          </Badge>
+                        </div>
+                        <div className="text-sm space-y-1">
+                          <p>Interest Rate: {app.interestRate}</p>
+                          <p className="text-xs text-muted-foreground">
+                            Applied: {app.createdAt?.toDate?.()?.toLocaleDateString() || 'N/A'}
+                          </p>
+                        </div>
+                      </Card>
+                    ))
+                  )}
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Close</Button>
+                </DialogFooter>
+              </>
+            )}
+
             {selectedLoan && (
                 <>
                     {dialogView === 'details' && (
