@@ -1,8 +1,7 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
-import { getAuth, connectAuthEmulator } from 'firebase/auth';
+import { initializeApp, getApps } from 'firebase/app';
+import { getFirestore } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBw8KNtRXLryAsu7PFObIDzUK2gTeaRzQ8",
   authDomain: "artha-sahayak-l33tx.firebaseapp.com",
@@ -13,28 +12,28 @@ const firebaseConfig = {
   measurementId: "G-KT1SC2BJ93"
 };
 
-// Initialize Firebase
+// Initialize Firebase only once
 let app;
-try {
-  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-} catch (error) {
-  console.error('Error initializing Firebase:', error);
+if (typeof window !== 'undefined' && !getApps().length) {
   app = initializeApp(firebaseConfig);
+} else if (typeof window !== 'undefined') {
+  app = getApps()[0];
+} else {
+  // Server-side: create a dummy app reference
+  app = null as any;
 }
 
-// Initialize Firestore with error handling
+// Initialize services only on client-side
 let db;
 let auth;
 
-try {
+if (typeof window !== 'undefined' && app) {
   db = getFirestore(app);
   auth = getAuth(app);
-} catch (error) {
-  console.error('Error initializing Firebase services:', error);
-  // Create dummy exports to prevent runtime errors
+} else {
+  // Server-side: export null values
   db = null as any;
   auth = null as any;
 }
-
 
 export { db, auth, app as default };
