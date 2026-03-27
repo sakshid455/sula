@@ -1,4 +1,3 @@
-
 export const translations = {
   en: {
     // App General
@@ -825,7 +824,7 @@ export const translations = {
     dataPrivacy_dataSharingDesc: 'विश्वसनीय भागीदारों के साथ अज्ञात डेटा साझा करें।',
     dataPrivacy_dataDeletion: 'डेटा हटाना',
     dataPrivacy_dataDeletionDesc: 'अपना खाता और सभी संबंधित डेटा स्थायी रूप से हटाएं।',
-    dataPrivacy_requestDeletion: 'डेटा हटाने का अनुरोध करें',
+    dataPrivacy_requestDeletion: 'डेटा हटाना का अनुरोध करें',
     dataPrivacy_deletionConfirmTitle: 'क्या आप बिल्कुल निश्चित हैं?',
     dataPrivacy_deletionConfirmDesc: 'यह क्रिया पूर्ववत नहीं की जा सकती। यह आपके खाते को स्थायी रूप से हटा देगा और हमारे सर्वर से आपका डेटा हटा देगा।',
     dataPrivacy_cancel: 'रद्द करें',
@@ -833,7 +832,7 @@ export const translations = {
   },
   ta: {
     // App General
-    appName: 'அர்த்த સહાયક',
+    appName: 'அர்த்த સહாயக்',
     settings: 'அமைப்புகள்',
     logout: 'வெளியேறு',
     support: 'ஆதரவு',
@@ -871,7 +870,7 @@ export const translations = {
     login_signUp: 'பதிவுபெறுக',
 
     // Sign Up Page
-    signup_welcome: 'அர்த்த સહાયકக்கு வரவேற்கிறோம்',
+    signup_welcome: 'அர்த்த સહாயக்-க்கு வரவேற்கிறோம்',
     signup_createAccount: 'தொடங்குவதற்கு ஒரு கணக்கை உருவாக்கவும்.',
     signup_withEmail: 'மின்னஞ்சல் மூலம் பதிவுபெறுக',
     signup_withPhone: 'தொலைபேசி மூலம் பதிவுபெறுக',
@@ -891,7 +890,7 @@ export const translations = {
     signup_english: 'English',
     signup_hindi: 'हिंदी',
     signup_tamil: 'தமிழ்',
-    signup_marathi: 'मराठी',
+    signup_marathi: 'மராठी',
     signup_signUp: 'பதிவுபெறுக',
     signup_phoneNumber: 'தொலைபேசி எண்',
     signup_otp: 'OTP',
@@ -1212,7 +1211,7 @@ export const translations = {
 
     // Profile Settings Page
     profile_title: 'தனிப்பட்ட விவரங்கள்',
-    profile_description: 'உங்கள் தனிப்பட்ட தகவல் மற்றும் விருப்பங்களைப் புதுப்பிக்கவும்.',
+    profile_description: 'Update your personal information and preferences.',
     profile_picture: 'சுயவிவரப் படம்',
     profile_uploadNew: 'புதியதைப் பதிவேற்று',
     profile_remove: 'நீக்கு',
@@ -1232,7 +1231,7 @@ export const translations = {
     // Data Privacy Page
     dataPrivacy_title: 'தரவு மற்றும் தனியுரிமை',
     dataPrivacy_description: 'உங்கள் தரவு மற்றும் தனியுரிமை அமைப்புகளை நிர்வகிக்கவும்.',
-    dataPrivacy_menuDesc: 'உங்கள் தரவு எவ்வாறு பயன்படுத்தப்படுகிறது என்பதைக் கட்டுப்படுத்தவும்',
+    dataPrivacy_menuDesc: 'உங்கள் தரவு எவ்வாறு பயன்படுத்தப்படுகிறது என்பதைக் கட்டுப்படுத்தவும் மற்றும் அறிவிப்புகளை நிர்வகிக்கவும்',
     dataPrivacy_consentManagement: 'சம்மத மேலாண்மை',
     dataPrivacy_consentManagementDesc: 'பயன்பாட்டு அம்சங்களுக்கு உங்கள் தரவு எவ்வாறு பயன்படுத்தப்படுகிறது என்பதைத் தேர்வுசெய்க.',
     dataPrivacy_personalizedAds: 'தனிப்பயனாக்கப்பட்ட பரிந்துரைகள்',
@@ -1381,7 +1380,7 @@ export const translations = {
     loanType_business: 'व्यवसाय कर्ज',
     loanType_vehicle: 'वाहन कर्ज',
     loanType_agriculture: 'कृषी कर्ज',
-    loanType_loanAgainstProperty: 'मालमत्तेवर कर्ज',
+    loanType_loanAgainstProperty: 'संपत्तीवर कर्ज',
     loanType_microfinance: 'मायक्रोफायनान्स',
     loanType_consumerDurables: 'ग्राहक टिकाऊ वस्तू कर्ज',
 
@@ -1407,7 +1406,7 @@ export const translations = {
 
     // Locations
     location_ny: 'न्यूयॉर्क',
-    location_la: 'लॉस एंजेलिस',
+    location_la: 'लॉस एंजिल्स',
     location_chicago: 'शिकागो',
     location_national: 'राष्ट्रीय',
     location_bihar: 'बिहार',
@@ -1509,9 +1508,9 @@ export const translations = {
     creditScore_advisory: 'क्रेडिट सल्ला',
     creditScore_advisoryTip1: 'तुमची बिले वेळेवर भरा, प्रत्येक वेळी.',
     creditScore_advisoryTip2: 'तुमचा क्रेडिट वापर 30% पेक्षा कमी ठेवा.',
-    creditScore_advisoryTip3: 'एकाच वेळी अनेक नवीन खाती उघडणे टाळा.',
+    creditScore_advisoryTip3: 'एकयाच वेळी अनेक नवीन खाती उघडणे टाळा.',
     creditScore_advisoryTip4: 'तुमच्या क्रेडिट रिपोर्टमध्ये त्रुटींसाठी नियमितपणे तपासा.',
-    creditScore_advisoryTip5: 'विविध प्रकारच्या क्रेडिटचे मिश्रण ठेवा.',
+    creditScore_advisoryTip5: 'विभिन्न प्रकारच्या क्रेडिटचे मिश्रण ठेवा.',
     creditScore_loanImpact: 'कर्ज अर्जांचा परिणाम',
     creditScore_loanImpactDesc: 'थोड्या वेळात अनेक कर्जांसाठी अर्ज केल्याने तुमच्या क्रेडिट स्कोरवर नकारात्मक परिणाम होऊ शकतो. प्रत्येक अर्जामुळे एक हार्ड इन्क्वायरी होते, ज्यामुळे तुमचा स्कोर कमी होऊ शकतो. हा परिणाम कमी करण्यासाठी तुमच्या कर्ज अर्जांमध्ये अंतर ठेवण्याचा सल्ला दिला जातो.',
 
@@ -1523,7 +1522,7 @@ export const translations = {
     creditScoreForm_getTips: 'टिपा मिळवा',
     creditScoreForm_generating: 'तयार करत आहे...',
     creditScoreForm_personalizedTips: 'तुमच्या वैयक्तिकृत टिपा',
-    creditScoreForm_error: 'त्रुटी',
+    creditScoreForm_error: 'त्रुटि',
     creditScoreForm_disclaimer: 'प्रदान केलेल्या टिपा एआय-व्युत्पन्न सूचना आहेत आणि व्यावसायिक आर्थिक सल्ला नाहीत. वैयक्तिकृत मार्गदर्शनासाठी कृपया पात्र आर्थिक सल्लागाराचा सल्ला घ्या.',
 
     // Loan Advisor
@@ -1627,28 +1626,28 @@ export const translations = {
     notifications_newRelevantProductsDesc: 'तुमच्या प्रोफाइलसाठी संबंधित नवीन आर्थिक उत्पादने शोधा.',
 
     // Profile Settings Page
-    profile_title: 'वैयक्तिक तपशील',
-    profile_description: 'तुमची वैयक्तिक माहिती आणि प्राधान्ये अद्यतनित करा.',
-    profile_picture: 'प्रोफाइल चित्र',
-    profile_uploadNew: 'नवीन अपलोड करा',
-    profile_remove: 'काढा',
-    profile_userProfile: 'वापरकर्ता प्रोफाइल',
-    profile_userProfileDesc: 'तुमची वैयक्तिक आणि व्यावसायिक माहिती व्यवस्थापित करा.',
-    profile_fullName: 'पूर्ण नाव',
-    profile_email: 'ईमेल',
-    profile_phone: 'फोन नंबर',
-    profile_age: 'वय',
-    profile_annualIncome: 'वार्षिक उत्पन्न (₹)',
-    profile_profession: 'व्यवसाय',
-    profile_selectProfession: 'व्यवसाय निवडा',
-    profile_location: 'स्थान',
-    profile_language: 'भाषा',
-    profile_selectLanguage: 'भाषा निवडा',
+    profile_title: 'தனிப்பட்ட விவரங்கள்',
+    profile_description: 'View and manage your personal and financial information.',
+    profile_picture: 'சுயவிவரப் படம்',
+    profile_uploadNew: 'புதியதைப் பதிவேற்று',
+    profile_remove: 'நீக்கு',
+    profile_userProfile: 'பயனர் சுயவிவரம்',
+    profile_userProfileDesc: 'உங்கள் தனிப்பட்ட மற்றும் தொழில்முறை தகவல்களை நிர்வகிக்கவும்.',
+    profile_fullName: 'முழு பெயர்',
+    profile_email: 'மின்னஞ்சல்',
+    profile_phone: 'தொலைபேசி எண்',
+    profile_age: 'வயது',
+    profile_annualIncome: 'ஆண்டு வருமானம் (₹)',
+    profile_profession: 'தொழில்',
+    profile_selectProfession: 'தொழிலைத் தேர்ந்தெடுக்கவும்',
+    profile_location: 'இடம்',
+    profile_language: 'மொழி',
+    profile_selectLanguage: 'மொழியைத் தேர்ந்தெடுக்கவும்',
     
     // Data Privacy Page
     dataPrivacy_title: 'डेटा आणि गोपनीयता',
     dataPrivacy_description: 'तुमचा डेटा आणि गोपनीयता सेटिंग्ज व्यवस्थापित करा.',
-    dataPrivacy_menuDesc: 'तुमचा डेटा कसा वापरला जातो ते नियंत्रित करा',
+    dataPrivacy_menuDesc: 'तुमचा डेटा कसा वापरला जातो ते नियंत्रित करा आणि सूचना व्यवस्थापित करा',
     dataPrivacy_consentManagement: 'संमती व्यवस्थापन',
     dataPrivacy_consentManagementDesc: 'अॅप वैशिष्ट्यांसाठी तुमचा डेटा कसा वापरला जातो ते निवडा.',
     dataPrivacy_personalizedAds: 'वैयक्तिकृत शिफारसी',

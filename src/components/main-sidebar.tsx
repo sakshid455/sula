@@ -61,7 +61,7 @@ export const MainSidebar = memo(function MainSidebar() {
               <Link href={item.href} className="w-full">
                 <SidebarMenuButton
                   isActive={pathname === item.href}
-                  tooltip={item.label}
+                  tooltip={{ children: item.label }}
                 >
                   <item.icon className="size-4" />
                   <span>{item.label}</span>
@@ -94,7 +94,7 @@ export const MainSidebar = memo(function MainSidebar() {
              <Link href="/settings" className="w-full">
                 <SidebarMenuButton 
                   isActive={pathname.startsWith('/settings')}
-                  tooltip={t.settings}
+                  tooltip={{ children: t.settings }}
                 >
                     <Settings className="size-4" />
                     <span>{t.settings}</span>

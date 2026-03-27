@@ -10,13 +10,13 @@
     --card-foreground: 210 14% 21%;
     --popover: 180 10% 97%;
     --popover-foreground: 210 14% 21%;
-    --primary: 173 25% 55%; /* #79A8A3 - Desaturated Greenish-Blue */
+    --primary: 173 25% 55%; /* #79A8A3 */
     --primary-foreground: 210 40% 98%;
     --secondary: 180 10% 95%;
     --secondary-foreground: 210 14% 21%;
     --muted: 180 10% 95%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 173 18% 44%; /* #5A8782 - Accent Blue-Green */
+    --accent: 173 18% 44%; /* #5A8782 */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -83,10 +83,10 @@
     @apply bg-background text-foreground;
   }
   .font-headline {
-    font-family: var(--font-pt-sans), sans-serif;
+    font-family: var(--font-pt-sans);
   }
   .font-body {
-    font-family: var(--font-pt-sans), sans-serif;
+    font-family: var(--font-pt-sans);
   }
 }
 
