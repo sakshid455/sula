@@ -36,7 +36,7 @@ import { translations } from '@/lib/translations';
 import { useContext } from 'react';
 import { LanguageContext } from '@/context/language-context';
 import { Badge } from '@/components/ui/badge';
-
+import { useAuth } from '@/hooks/use-auth';  // Add this import
 // Firestore imports
 import { addLoanApplication, getUserLoanApplications, updateLoanApplication } from '@/lib/firestore';
 
@@ -156,6 +156,9 @@ export default function LoansPage() {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
   const { toast } = useToast();
+  
+  // 🔥 ADD THIS LINE 🔥
+  const { user } = useAuth(); 
 
   const [allLoanOptions, setAllLoanOptions] = useState<LoanOption[]>([]);
   const [loading, setLoading] = useState(true);
@@ -244,8 +247,8 @@ export default function LoansPage() {
   async function loadMyApplications() {
     try {
       setLoadingApplications(true);
-      // TODO: Replace 'user123' with actual authenticated user ID
-      const userId = 'user123';
+      // 🔥 CHANGE THIS 🔥
+      const userId = user?.uid || 'guest';  // Use real user ID
       const result = await getUserLoanApplications(userId);
       
       if (result.success && result.applications) {
@@ -308,8 +311,8 @@ export default function LoansPage() {
 
     // Save application to Firestore
     try {
-      // TODO: Replace 'user123' with actual authenticated user ID
-      const userId = 'user123';
+      // 🔥 CHANGE THIS 🔥
+      const userId = user?.uid || 'guest';  // Use real user ID
       
       const applicationData = {
         loanType: selectedLoan.titleKey,
@@ -320,7 +323,7 @@ export default function LoansPage() {
         tenure: selectedLoan.tenure,
         applicationData: values,
       };
-
+  
       const result = await addLoanApplication(userId, applicationData);
       
       if (result.success) {
@@ -369,7 +372,8 @@ export default function LoansPage() {
     // Update application status to 'applied'
     if (selectedLoan) {
       try {
-        const userId = 'user123'; // TODO: Replace with actual user ID
+        // 🔥 CHANGE THIS 🔥
+        const userId = user?.uid || 'guest';  // Use real user ID
         const app = myApplications.find(
           a => a.loanType === selectedLoan.titleKey && a.provider === selectedLoan.providerKey
         );
@@ -382,6 +386,7 @@ export default function LoansPage() {
         console.error('Error updating application:', error);
       }
     }
+    // ... rest of code
 
     setIsDialogOpen(false);
     toast({

@@ -10,20 +10,20 @@
     --card-foreground: 210 14% 21%;
     --popover: 180 10% 97%;
     --popover-foreground: 210 14% 21%;
-    --primary: 217 91% 60%; /* Blue */
+    --primary: 173 25% 55%; /* #79A8A3 - Desaturated Greenish-Blue */
     --primary-foreground: 210 40% 98%;
     --secondary: 180 10% 95%;
     --secondary-foreground: 210 14% 21%;
     --muted: 180 10% 95%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 173 18% 44%; /* #5A8782 */
+    --accent: 173 18% 44%; /* #5A8782 - Accent Blue-Green */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 180 10% 90%;
     --input: 180 10% 90%;
-    --ring: 217 91% 60%;
-    --chart-1: 217 91% 60%;
+    --ring: 173 25% 55%;
+    --chart-1: 173 25% 55%;
     --chart-2: 173 18% 44%;
     --chart-3: 173 25% 35%;
     --chart-4: 173 15% 70%;
@@ -31,12 +31,12 @@
     --radius: 0.5rem;
     --sidebar-background: 210 14% 15%;
     --sidebar-foreground: 180 10% 98%;
-    --sidebar-primary: 217 91% 70%;
+    --sidebar-primary: 173 25% 65%;
     --sidebar-primary-foreground: 210 14% 15%;
     --sidebar-accent: 210 14% 25%;
     --sidebar-accent-foreground: 180 10% 98%;
     --sidebar-border: 210 14% 25%;
-    --sidebar-ring: 217 91% 60%;
+    --sidebar-ring: 173 25% 55%;
   }
 
   .dark {
@@ -46,62 +46,32 @@
     --card-foreground: 180 10% 98%;
     --popover: 210 14% 10%;
     --popover-foreground: 180 10% 98%;
-    --primary: 217 91% 60%;
+    --primary: 173 25% 55%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 14% 20%;
     --secondary-foreground: 180 10% 98%;
     --muted: 210 14% 20%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 173 18% 54%;
+    --accent: 173 18% 44%;
     --accent-foreground: 210 14% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 210 14% 20%;
     --input: 210 14% 20%;
-    --ring: 217 91% 60%;
-    --chart-1: 217 91% 60%;
-    --chart-2: 173 18% 54%;
-    --chart-3: 173 25% 45%;
-    --chart-4: 173 15% 80%;
-    --chart-5: 173 10% 90%;
+    --ring: 173 25% 55%;
+    --chart-1: 173 25% 55%;
+    --chart-2: 173 18% 44%;
+    --chart-3: 173 25% 35%;
+    --chart-4: 173 15% 70%;
+    --chart-5: 173 10% 80%;
     --sidebar-background: 210 14% 10%;
     --sidebar-foreground: 180 10% 98%;
-    --sidebar-primary: 217 91% 70%;
+    --sidebar-primary: 173 25% 65%;
     --sidebar-primary-foreground: 210 14% 10%;
     --sidebar-accent: 210 14% 20%;
     --sidebar-accent-foreground: 180 10% 98%;
     --sidebar-border: 210 14% 20%;
-    --sidebar-ring: 217 91% 60%;
-  }
-
-  .high-contrast {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 60 95% 50%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 20%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 80%;
-    --accent: 0 0% 30%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 0 0% 0%;
-    --border: 0 0% 40%;
-    --input: 0 0% 40%;
-    --ring: 60 95% 50%;
-    --sidebar-background: 0 0% 0%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 60 95% 50%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 20%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 0 0% 30%;
-    --sidebar-ring: 60 95% 50%;
+    --sidebar-ring: 173 25% 55%;
   }
 }
 
@@ -113,10 +83,10 @@
     @apply bg-background text-foreground;
   }
   .font-headline {
-    font-family: var(--font-pt-sans);
+    font-family: var(--font-pt-sans), sans-serif;
   }
   .font-body {
-    font-family: var(--font-pt-sans);
+    font-family: var(--font-pt-sans), sans-serif;
   }
 }
 
@@ -128,17 +98,9 @@
   .emi-button:hover {
     background-color: #ea580c !important; /* orange-600 */
   }
-  .dark .emi-button {
-    background-color: #fb923c !important; /* orange-400 */
-    color: #431407 !important; /* orange-950 */
-  }
-  .dark .emi-button:hover {
-    background-color: #f97316 !important; /* orange-500 */
-  }
 }
 
 @layer utilities {
-  /* Hide spinners from number inputs */
   input[type=number]::-webkit-inner-spin-button,
   input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;

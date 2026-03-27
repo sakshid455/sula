@@ -23,8 +23,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    // Call auth as a function to get the instance
-    const authInstance = auth();
+    // auth is already the instance, not a function
+    const authInstance = auth;
     
     const unsubscribe = onAuthStateChanged(authInstance, (user) => {
       setUser(user);
@@ -36,7 +36,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = async () => {
     try {
-      await signOut(auth());
+      // Change auth() to just auth
+      await signOut(auth);
       router.push('/login');
     } catch (error) {
       console.error('Error signing out:', error);

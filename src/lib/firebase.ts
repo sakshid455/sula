@@ -12,28 +12,16 @@ const firebaseConfig = {
   measurementId: "G-KT1SC2BJ93"
 };
 
-// Initialize Firebase only once
 let app;
-if (typeof window !== 'undefined' && !getApps().length) {
+try {
+  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+} catch (error) {
+  console.error('Error initializing Firebase:', error);
   app = initializeApp(firebaseConfig);
-} else if (typeof window !== 'undefined') {
-  app = getApps()[0];
-} else {
-  // Server-side: create a dummy app reference
-  app = null as any;
 }
 
-// Initialize services only on client-side
-let db;
-let auth;
+// Initialize services
+export const db = getFirestore(app);
+export const auth = getAuth(app);
 
-if (typeof window !== 'undefined' && app) {
-  db = getFirestore(app);
-  auth = getAuth(app);
-} else {
-  // Server-side: export null values
-  db = null as any;
-  auth = null as any;
-}
-
-export { db, auth, app as default };
+export default app;

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useContext, memo } from 'react';
@@ -24,9 +23,6 @@ import {
   Sparkles,
   Languages,
   Award,
-  Star,
-  User,
-  KanbanSquare,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -41,7 +37,7 @@ export const MainSidebar = memo(function MainSidebar() {
   
   const menuItems = [
     { href: '/dashboard', label: t.sidebar_dashboard, icon: Home },
-    { href: '/loans', label: t.sidebar_loanAggregation, icon: HandCoins },
+    { href: '/loan-aggregation', label: t.sidebar_loanAggregation, icon: HandCoins },
     { href: '/compare-loans', label: t.sidebar_compareLoans, icon: GitCompareArrows },
     { href: '/manage-loans', label: t.sidebar_manageLoans, icon: Wallet },
     { href: '/schemes', label: t.sidebar_governmentSchemes, icon: Presentation },
@@ -53,7 +49,7 @@ export const MainSidebar = memo(function MainSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 p-2">
           <Award className="h-6 w-6 text-primary" />
           <span className="text-lg font-semibold font-headline">{t.appName}</span>
         </div>
@@ -65,10 +61,10 @@ export const MainSidebar = memo(function MainSidebar() {
               <Link href={item.href} className="w-full">
                 <SidebarMenuButton
                   isActive={pathname === item.href}
-                  icon={<item.icon />}
-                  tooltip={{ children: item.label }}
+                  tooltip={item.label}
                 >
-                  {item.label}
+                  <item.icon className="size-4" />
+                  <span>{item.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -98,10 +94,10 @@ export const MainSidebar = memo(function MainSidebar() {
              <Link href="/settings" className="w-full">
                 <SidebarMenuButton 
                   isActive={pathname.startsWith('/settings')}
-                  icon={<Settings />}
-                  tooltip={{ children: t.settings }}
+                  tooltip={t.settings}
                 >
-                    {t.settings}
+                    <Settings className="size-4" />
+                    <span>{t.settings}</span>
                 </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
